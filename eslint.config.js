@@ -95,7 +95,7 @@ export default tseslint.config([
       "@typescript-eslint/no-unsafe-member-access": "off",
       "@typescript-eslint/no-unsafe-return": "off",
 
-      "arrow-body-style": ["error", "as-needed"],
+      "arrow-body-style": ["error", "as-needed", { requireReturnForObjectLiteral: true }],
       "consistent-return": "error",
       "curly": "error",
       "eqeqeq": ["error", "smart"],
