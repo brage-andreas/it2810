@@ -1,8 +1,12 @@
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    emptyOutDir: true,
+    outDir: "../../dist/web",
+  },
   plugins: [
     react({
       babel: {
@@ -10,4 +14,15 @@ export default defineConfig({
       },
     }),
   ],
-})
+  publicDir: "../../public",
+  root: "src/web",
+  server: {
+    port: 5173,
+    proxy: {
+      "/graphql": {
+        changeOrigin: true,
+        target: "http://localhost:4000",
+      },
+    },
+  },
+});

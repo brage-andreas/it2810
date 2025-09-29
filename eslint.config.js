@@ -13,10 +13,10 @@ import { builtinModules } from "node:module";
 import { globalIgnores } from "eslint/config";
 
 export default tseslint.config([
-  globalIgnores(["dist", "node_modules"]),
+  globalIgnores(["dist", "node_modules", "src/types"]),
 
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx}", "codegen.ts"],
 
     extends: [
       js.configs.recommended,
@@ -95,7 +95,7 @@ export default tseslint.config([
       "@typescript-eslint/no-unsafe-member-access": "off",
       "@typescript-eslint/no-unsafe-return": "off",
 
-      "arrow-body-style": ["error", "as-needed", { requireReturnForObjectLiteral: true }],
+      "arrow-body-style": ["error", "always"],
       "consistent-return": "error",
       "curly": "error",
       "eqeqeq": ["error", "smart"],
