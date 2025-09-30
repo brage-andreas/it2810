@@ -7,7 +7,7 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "dev": "concurrently -k -n api,web \"pnpm:dev:api\" \"pnpm:dev:web\"",
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "tsx watch src/api/server.ts",
     "dev:web": "vite",
     "vite:build": "tsc -b && vite build",
@@ -16,9 +16,11 @@
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
+    "@tailwindcss/vite": "^4.1.13",
     "dataloader": "^2.2.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.13",
     "urql": "^5.0.1",
     "zod": "^4.1.11"
   },
