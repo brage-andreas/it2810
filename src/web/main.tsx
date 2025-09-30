@@ -9,7 +9,11 @@ import App from "./pages/Page.tsx";
 createRoot(document.querySelector("#root")!).render(
   <StrictMode>
     <Provider value={client}>
-      <App />
+      <div className="min-h-screen w-full px-4 sm:px-6 lg:px-8 bg-zinc-50 py-8 dark:bg-zinc-900">
+        <div className="container max-w-3xl mx-auto">
+          <App />
+        </div>
+      </div>
     </Provider>
   </StrictMode>
 );

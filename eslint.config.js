@@ -13,7 +13,7 @@ import { builtinModules } from "node:module";
 import { globalIgnores } from "eslint/config";
 
 export default tseslint.config([
-  globalIgnores(["dist", "node_modules", "src/types"]),
+  globalIgnores(["dist", "node_modules", "src/types", "src/web/components/catalyst-ui"]),
 
   {
     files: ["**/*.{ts,tsx}", "codegen.ts"],
