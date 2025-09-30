@@ -1,5 +1,5 @@
 import { useQuery } from "urql";
-import { type Song } from "../../types/gql/graphql.ts";
+import { type Song } from "../../types/graphql.ts";
 import { queries } from "../client/queries.ts";
 
 // TODO: Delete this

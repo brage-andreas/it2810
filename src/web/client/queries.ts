@@ -1,4 +1,4 @@
-import { graphql } from "../../types/gql/index.ts";
+import { graphql } from "../../types/index.ts";
 
 const songs = (limit: number) => {
   const query = graphql(`
