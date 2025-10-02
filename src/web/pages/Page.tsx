@@ -1,22 +1,8 @@
 import { useQuery } from "urql";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
+import { SongCard } from "../components/SongCard.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
-import { type Song } from "../../types/graphql.ts";
 import { queries } from "../client/queries.ts";
-
-// TODO: Delete this
-function MockSongDisplay({ song }: { song: Song }) {
-  return (
-    <div className="flex flex-col gap-1 p-2 border border-zinc-300 rounded-md">
-      <div className="flex flex-row items-center gap-6">
-        <Text>{song.title}</Text>
-        <Text>Average rating: {song.averageRating ? `${song.averageRating.toFixed(2)}/5` : "No ratings yet"}</Text>
-        <Text>Reviews: {song.reviews.length}</Text>
-      </div>
-      <pre className="text-xs">{JSON.stringify(song, null, 2)}</pre>
-    </div>
-  );
-}
 
 function Page() {
   const [{ data, error, fetching }] = useQuery(queries.songs(10));
@@ -31,11 +17,13 @@ function Page() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Heading>Hello, World!</Heading>
+      <Heading>Songs</Heading>
 
-      {data.songs.map((song) => {
-        return <MockSongDisplay key={song.id} song={song} />;
-      })}
+      <div className="grid grid-cols-3 gap-6">
+        {data.songs.map((song) => {
+          return <SongCard fill key={song.id} song={song} />;
+        })}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type React from "react";
 import * as Headless from "@headlessui/react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 import { Text } from "./Text";
 
 const sizes = {
@@ -35,10 +35,9 @@ export function Dialog({
       <div className="fixed inset-0 w-screen overflow-y-auto pt-6 sm:pt-0">
         <div className="grid min-h-full grid-rows-[1fr_auto] justify-items-center sm:grid-rows-[1fr_auto_3fr] sm:p-4">
           <Headless.DialogPanel
-            className={clsx(
-              className,
+            className={cn(
               sizes[size],
-              "row-start-2 w-full min-w-0 rounded-t-3xl bg-white p-(--gutter) shadow-lg ring-1 ring-zinc-950/10 [--gutter:--spacing(8)] sm:mb-auto sm:rounded-2xl dark:bg-zinc-900 dark:ring-white/10 forced-colors:outline",
+              "row-start-2 w-full min-w-0 rounded-t-3xl bg-white p-(--gutter,className) shadow-lg ring-1 ring-zinc-950/10 [--gutter:--spacing(8)] sm:mb-auto sm:rounded-2xl dark:bg-zinc-900 dark:ring-white/10 forced-colors:outline",
               "transition duration-100 will-change-transform data-closed:translate-y-12 data-closed:opacity-0 data-enter:ease-out data-leave:ease-in sm:data-closed:translate-y-0 sm:data-closed:data-enter:scale-95"
             )}
             transition
@@ -55,23 +54,23 @@ export function DialogActions({ className, ...props }: React.ComponentPropsWitho
   return (
     <div
       {...props}
-      className={clsx(
-        className,
-        "mt-8 flex flex-col-reverse items-center justify-end gap-3 *:w-full sm:flex-row sm:*:w-auto"
+      className={cn(
+        "mt-8 flex flex-col-reverse items-center justify-end gap-3 *:w-full sm:flex-row sm:*:w-auto",
+        className
       )}
     />
   );
 }
 
 export function DialogBody({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
-  return <div {...props} className={clsx(className, "mt-6")} />;
+  return <div {...props} className={cn("mt-6", className)} />;
 }
 
 export function DialogDescription({
   className,
   ...props
 }: Omit<Headless.DescriptionProps<typeof Text>, "as" | "className"> & { className?: string }) {
-  return <Headless.Description as={Text} {...props} className={clsx(className, "mt-2 text-pretty")} />;
+  return <Headless.Description as={Text} {...props} className={cn("mt-2 text-pretty", className)} />;
 }
 
 export function DialogTitle({
@@ -81,7 +80,7 @@ export function DialogTitle({
   return (
     <Headless.DialogTitle
       {...props}
-      className={clsx(className, "text-lg/6 font-semibold text-balance text-zinc-950 sm:text-base/6 dark:text-white")}
+      className={cn("text-lg/6 font-semibold text-balance text-zinc-950 sm:text-base/6 dark:text-white", className)}
     />
   );
 }

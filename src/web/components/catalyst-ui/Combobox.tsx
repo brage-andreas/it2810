@@ -2,7 +2,7 @@
 
 import * as Headless from "@headlessui/react";
 import { useState } from "react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 
 export function Combobox<T>({
   anchor = "bottom",
@@ -44,7 +44,7 @@ export function Combobox<T>({
       virtual={{ options: filteredOptions }}
     >
       <span
-        className={clsx([
+        className={cn([
           className,
           // Basic layout
           "relative block w-full",
@@ -64,7 +64,7 @@ export function Combobox<T>({
         <Headless.ComboboxInput
           aria-label={ariaLabel}
           autoFocus={autoFocus}
-          className={clsx([
+          className={cn([
             className,
             // Basic layout
             "relative block w-full appearance-none rounded-lg py-[calc(--spacing(2.5)-1px)] sm:py-[calc(--spacing(1.5)-1px)]",
@@ -108,7 +108,7 @@ export function Combobox<T>({
       </span>
       <Headless.ComboboxOptions
         anchor={anchor}
-        className={clsx(
+        className={cn(
           // Anchor positioning
           "[--anchor-gap:--spacing(2)] [--anchor-padding:--spacing(4)] sm:data-[anchor~=start]:[--anchor-offset:-4px]",
           // Base styles,
@@ -138,9 +138,9 @@ export function ComboboxDescription({ children, className, ...props }: React.Com
   return (
     <span
       {...props}
-      className={clsx(
-        className,
-        "flex flex-1 overflow-hidden text-zinc-500 group-data-focus/option:text-white before:w-2 before:min-w-0 before:shrink dark:text-zinc-400"
+      className={cn(
+        "flex flex-1 overflow-hidden text-zinc-500 group-data-focus/option:text-white before:w-2 before:min-w-0 before:shrink dark:text-zinc-400",
+        className
       )}
     >
       <span className="flex-1 truncate">{children}</span>
@@ -149,7 +149,7 @@ export function ComboboxDescription({ children, className, ...props }: React.Com
 }
 
 export function ComboboxLabel({ className, ...props }: React.ComponentPropsWithoutRef<"span">) {
-  return <span {...props} className={clsx(className, "ml-2.5 truncate first:ml-0 sm:ml-2 sm:first:ml-0")} />;
+  return <span {...props} className={cn("ml-2.5 truncate first:ml-0 sm:ml-2 sm:first:ml-0", className)} />;
 }
 
 export function ComboboxOption<T>({
@@ -160,7 +160,7 @@ export function ComboboxOption<T>({
   children?: React.ReactNode;
   className?: string;
 }) {
-  const sharedClasses = clsx(
+  const sharedClasses = cn(
     // Base
     "flex min-w-0 items-center",
     // Icons
@@ -174,7 +174,7 @@ export function ComboboxOption<T>({
   return (
     <Headless.ComboboxOption
       {...props}
-      className={clsx(
+      className={cn(
         // Basic layout
         "group/option grid w-full cursor-default grid-cols-[1fr_--spacing(5)] items-baseline gap-x-2 rounded-lg py-2.5 pr-2 pl-3.5 sm:grid-cols-[1fr_--spacing(4)] sm:py-1.5 sm:pr-2 sm:pl-3",
         // Typography
@@ -187,7 +187,7 @@ export function ComboboxOption<T>({
         "data-disabled:opacity-50"
       )}
     >
-      <span className={clsx(className, sharedClasses)}>{children}</span>
+      <span className={cn(sharedClasses, className)}>{children}</span>
       <svg
         aria-hidden="true"
         className="relative col-start-2 hidden size-5 self-center stroke-current group-data-selected/option:inline sm:size-4"

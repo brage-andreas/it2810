@@ -1,1 +1,1 @@
-These are Tailwind UI components. We have not written or edited these files.
+The components located in `/catalyst-ui` are downloaded from Tailwind UI, and are not created by us. They are minimally modified.

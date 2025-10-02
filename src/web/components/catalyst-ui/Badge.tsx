@@ -1,6 +1,6 @@
 import * as Headless from "@headlessui/react";
 import React, { forwardRef } from "react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 import { TouchTarget } from "./Button";
 import { Link } from "./Link";
 
@@ -42,10 +42,10 @@ export function Badge({ className, color = "zinc", ...props }: BadgeProps & Reac
   return (
     <span
       {...props}
-      className={clsx(
-        className,
+      className={cn(
         "inline-flex items-center gap-x-1.5 rounded-md px-1.5 py-0.5 text-sm/5 font-medium sm:text-xs/5 forced-colors:outline",
-        colors[color]
+        colors[color],
+        className
       )}
     />
   );
@@ -64,9 +64,9 @@ export const BadgeButton = forwardRef(
       ),
     ref: React.ForwardedRef<HTMLElement>
   ) => {
-    const classes = clsx(
-      className,
-      "group relative inline-flex rounded-md focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-blue-500"
+    const classes = cn(
+      "group relative inline-flex rounded-md focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-blue-500",
+      className
     );
 
     return typeof props.href === "string" ? (

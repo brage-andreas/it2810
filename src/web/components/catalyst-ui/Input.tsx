@@ -1,11 +1,11 @@
 import * as Headless from "@headlessui/react";
 import React, { forwardRef } from "react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 
 export function InputGroup({ children }: React.ComponentPropsWithoutRef<"span">) {
   return (
     <span
-      className={clsx(
+      className={cn(
         "relative isolate block",
         "has-[[data-slot=icon]:first-child]:[&_input]:pl-10 has-[[data-slot=icon]:last-child]:[&_input]:pr-10 sm:has-[[data-slot=icon]:first-child]:[&_input]:pl-8 sm:has-[[data-slot=icon]:last-child]:[&_input]:pr-8",
         "*:data-[slot=icon]:pointer-events-none *:data-[slot=icon]:absolute *:data-[slot=icon]:top-3 *:data-[slot=icon]:z-10 *:data-[slot=icon]:size-5 sm:*:data-[slot=icon]:top-2.5 sm:*:data-[slot=icon]:size-4",
@@ -35,7 +35,7 @@ export const Input = forwardRef(
   ) => {
     return (
       <span
-        className={clsx([
+        className={cn([
           className,
           // Basic layout
           "relative block w-full",
@@ -53,7 +53,7 @@ export const Input = forwardRef(
         <Headless.Input
           ref={ref}
           {...props}
-          className={clsx([
+          className={cn([
             // Date classes
             props.type &&
               dateTypes.includes(props.type) && [

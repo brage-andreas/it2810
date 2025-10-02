@@ -1,6 +1,6 @@
 import * as Headless from "@headlessui/react";
 import React, { forwardRef } from "react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 
 export const Select = forwardRef(
   (
@@ -9,7 +9,7 @@ export const Select = forwardRef(
   ) => {
     return (
       <span
-        className={clsx([
+        className={cn([
           className,
           // Basic layout
           "group relative block w-full",
@@ -28,7 +28,7 @@ export const Select = forwardRef(
           multiple={multiple}
           ref={ref}
           {...props}
-          className={clsx([
+          className={cn([
             // Basic layout
             "relative block w-full appearance-none rounded-lg py-[calc(--spacing(2.5)-1px)] sm:py-[calc(--spacing(1.5)-1px)]",
             // Horizontal padding

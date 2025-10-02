@@ -1,6 +1,6 @@
 import * as Headless from "@headlessui/react";
 import React, { forwardRef } from "react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 import { Link } from "./Link";
 
 const styles = {
@@ -170,10 +170,9 @@ type ButtonProps = { children: React.ReactNode; className?: string } & (
 
 export const Button = forwardRef(
   ({ children, className, color, outline, plain, ...props }: ButtonProps, ref: React.ForwardedRef<HTMLElement>) => {
-    const classes = clsx(
-      className,
+    const classes = cn(
       styles.base,
-      outline ? styles.outline : plain ? styles.plain : clsx(styles.solid, styles.colors[color ?? "dark/zinc"])
+      outline ? styles.outline : plain ? styles.plain : cn(styles.solid, styles.colors[color ?? "dark/zinc"], className)
     );
 
     return typeof props.href === "string" ? (
@@ -181,7 +180,7 @@ export const Button = forwardRef(
         <TouchTarget>{children}</TouchTarget>
       </Link>
     ) : (
-      <Headless.Button {...props} className={clsx(classes, "cursor-default")} ref={ref}>
+      <Headless.Button {...props} className={cn(classes, "cursor-default")} ref={ref}>
         <TouchTarget>{children}</TouchTarget>
       </Headless.Button>
     );

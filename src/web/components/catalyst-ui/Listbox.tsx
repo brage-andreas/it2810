@@ -2,7 +2,7 @@
 
 import * as Headless from "@headlessui/react";
 import { Fragment } from "react";
-import clsx from "clsx";
+import { cn } from "../../utils/cn.ts";
 
 export function Listbox<T>({
   "aria-label": ariaLabel,
@@ -23,7 +23,7 @@ export function Listbox<T>({
       <Headless.ListboxButton
         aria-label={ariaLabel}
         autoFocus={autoFocus}
-        className={clsx([
+        className={cn([
           className,
           // Basic layout
           "group relative block w-full",
@@ -42,7 +42,7 @@ export function Listbox<T>({
       >
         <Headless.ListboxSelectedOption
           as="span"
-          className={clsx([
+          className={cn([
             // Basic layout
             "relative block w-full appearance-none rounded-lg py-[calc(--spacing(2.5)-1px)] sm:py-[calc(--spacing(1.5)-1px)]",
             // Set minimum height for when no value is selected
@@ -77,7 +77,7 @@ export function Listbox<T>({
       </Headless.ListboxButton>
       <Headless.ListboxOptions
         anchor="selection start"
-        className={clsx(
+        className={cn(
           // Anchor positioning
           "[--anchor-offset:-1.625rem] [--anchor-padding:--spacing(4)] sm:[--anchor-offset:-1.375rem]",
           // Base styles
@@ -105,9 +105,9 @@ export function ListboxDescription({ children, className, ...props }: React.Comp
   return (
     <span
       {...props}
-      className={clsx(
-        className,
-        "flex flex-1 overflow-hidden text-zinc-500 group-data-focus/option:text-white before:w-2 before:min-w-0 before:shrink dark:text-zinc-400"
+      className={cn(
+        "flex flex-1 overflow-hidden text-zinc-500 group-data-focus/option:text-white before:w-2 before:min-w-0 before:shrink dark:text-zinc-400",
+        className
       )}
     >
       <span className="flex-1 truncate">{children}</span>
@@ -116,7 +116,7 @@ export function ListboxDescription({ children, className, ...props }: React.Comp
 }
 
 export function ListboxLabel({ className, ...props }: React.ComponentPropsWithoutRef<"span">) {
-  return <span {...props} className={clsx(className, "ml-2.5 truncate first:ml-0 sm:ml-2 sm:first:ml-0")} />;
+  return <span {...props} className={cn("ml-2.5 truncate first:ml-0 sm:ml-2 sm:first:ml-0", className)} />;
 }
 
 export function ListboxOption<T>({
@@ -127,7 +127,7 @@ export function ListboxOption<T>({
   children?: React.ReactNode;
   className?: string;
 }) {
-  const sharedClasses = clsx(
+  const sharedClasses = cn(
     // Base
     "flex min-w-0 items-center",
     // Icons
@@ -142,12 +142,12 @@ export function ListboxOption<T>({
     <Headless.ListboxOption as={Fragment} {...props}>
       {({ selectedOption }) => {
         if (selectedOption) {
-          return <div className={clsx(className, sharedClasses)}>{children}</div>;
+          return <div className={cn(sharedClasses, className)}>{children}</div>;
         }
 
         return (
           <div
-            className={clsx(
+            className={cn(
               // Basic layout
               "group/option grid cursor-default grid-cols-[--spacing(5)_1fr] items-baseline gap-x-2 rounded-lg py-2.5 pr-3.5 pl-2 sm:grid-cols-[--spacing(4)_1fr] sm:py-1.5 sm:pr-3 sm:pl-1.5",
               // Typography
@@ -168,7 +168,7 @@ export function ListboxOption<T>({
             >
               <path d="M4 8.5l3 3L12 4" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
             </svg>
-            <span className={clsx(className, sharedClasses, "col-start-2")}>{children}</span>
+            <span className={cn(sharedClasses, "col-start-2", className)}>{children}</span>
           </div>
         );
       }}
