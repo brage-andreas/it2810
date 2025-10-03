@@ -1,77 +1,28 @@
-# React + TypeScript + Vite
+# Rate Your Songs - a music rating webside
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web page for finding, browsing and reviewing all kinds of music. It uses the spotify API to allow user's to input the song link directly from spotify in their review. This makes it so the user doesn't have to find the song they just listened to, and increased the user experience. In addition this means that you can browse and review all songs that are on spotify.
 
-Currently, two official plugins are available:
+The page is available at `http://it2810-29.idi.ntnu.no/project2` if you're on NTNU network.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+If you want to run the page locally, you can follow these steps:
 
-## React Compiler
+Clone the repository:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+git clone https://git.ntnu.no/IT2810-H25/T29-Project-2.git
+cd T29-Project-2
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Install dependensies: `npm install`
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+And deploy using: `npm run dev`
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+## Choices
 
-# T29-Project-2
+For the first delivery we have decided to focus on setting up the GraphQL api, aswell as starting to form the general layout as the page. The final page will have a list based presentation for songs and reviews, with the possibility at reading more details about one specific song/review. User generated reviews are added when user writes a review with the spotify link.
+
+We have decided to use tailwind-css for styling of the webside. We find that this helps with keeping a clean file structure, as well being nice for readability. A major upside is how easy it is to use. We also use premade components downloaded for tailwind UI, so we can avoid rewriting components that already exist.
+
+## Use of AI
+
+In this project most of the code was written manually by each member, often with help from AI to suggest how features could be implemented. AI was also used to helped with general bug fixing. Some of Tailwind css is written with AI.
