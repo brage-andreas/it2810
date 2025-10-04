@@ -1,21 +1,38 @@
-import { useQuery } from "urql";
 import { Heading, Subheading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import ReviewCard from "../components/ReviewCard.tsx";
-import { queries } from "../client/queries.ts";
 import { cn } from "../utils/cn.ts";
 
 function SongPage() {
-  const [{ data, error, fetching }] = useQuery(queries.songs(1));
+  // const [{ data, error, fetching }] = useQuery(queries.songs(1));
 
-  if (fetching || data === undefined) {
-    return <Text>Loading...</Text>;
-  }
+  // if (fetching || data === undefined) {
+  //   return <Text>Loading...</Text>;
+  // }
 
-  if (error) {
-    return <Text>Error: {error.message}</Text>;
-  }
+  // if (error) {
+  //   return <Text>Error: {error.message}</Text>;
+  // }
+
+  // Mocking data until the backend is up
+  const data = {
+    songs: [
+      {
+        averageRating: 4,
+        id: "1",
+        reviews: [
+          {
+            id: "1",
+            rating: 4,
+            songId: "1",
+            text: "Great song!",
+          },
+        ],
+        title: "Song 1",
+      },
+    ],
+  };
 
   const song = data.songs[0];
   const placeholderImage =

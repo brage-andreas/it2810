@@ -1,23 +1,32 @@
 import { useState } from "react";
-import { useQuery } from "urql";
 import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
-import { Text } from "../components/catalyst-ui/Text.tsx";
 import { SongCard } from "../components/SongCard.tsx";
-import { queries } from "../client/queries.ts";
 
 function Page() {
-  const [{ data, error, fetching }] = useQuery(queries.songs(10));
+  // const [{ data, error, fetching }] = useQuery(queries.songs(10));
   const [isOpen, setIsOpen] = useState(false);
 
-  if (fetching || data === undefined) {
-    return <Text>Loading...</Text>;
-  }
+  // if (fetching || data === undefined) {
+  //   return <Text>Loading...</Text>;
+  // }
 
-  if (error) {
-    return <Text>Error: {error.message}</Text>;
-  }
+  // if (error) {
+  //   return <Text>Error: {error.message}</Text>;
+  // }
+
+  // Mocking data until the backend is up
+  const data = {
+    songs: [
+      {
+        averageRating: 4,
+        id: "1",
+        reviews: [],
+        title: "Song 1",
+      },
+    ],
+  };
 
   return (
     <div className="flex flex-col gap-4">
