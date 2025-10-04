@@ -4,7 +4,7 @@ import { StrictMode } from "react";
 import { Provider } from "urql";
 import { client } from "./client/client.ts";
 import "./index.css";
-import App from "./pages/Page.tsx";
+import App from "./pages/App.tsx";
 
 const queryClient = new QueryClient();
 

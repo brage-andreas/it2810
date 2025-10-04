@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { type Song } from "../../types/graphql.ts";
 import { Text } from "./catalyst-ui/Text.tsx";
@@ -25,27 +26,29 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
     : `w-[calc(var(--spacing)*(${width.slice(2)}-4))]`;
 
   return (
-    <section className="relative">
-      <img
-        alt={`Album cover for ${song.title}`}
-        className={cn("aspect-square object-cover rounded-md", h, w)}
-        src={placeholderImage}
-      />
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute bottom-0 left-0 bg-gradient-to-t from-black/35 via-black/35 to-transparent h-16 rounded-md",
-          w
-        )}
-      />
-      <div className={cn("absolute bottom-2 left-2 flex flex-col overflow-hidden", textContainerWidth)}>
-        <Subheading className="text-white text-lg max-w-full truncate drop-shadow-lg" level={3} title={song.title}>
-          {song.title}
-        </Subheading>
-        <Text className="text-white dark:text-white max-w-full truncate drop-shadow-md" title={placeholderArtist}>
-          {placeholderArtist}
-        </Text>
-      </div>
-    </section>
+    <Link to={`/song/${song.id}`}>
+      <section className="relative">
+        <img
+          alt={`Album cover for ${song.title}`}
+          className={cn("aspect-square object-cover rounded-md", h, w)}
+          src={placeholderImage}
+        />
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute bottom-0 left-0 bg-gradient-to-t from-black/35 via-black/35 to-transparent h-16 rounded-md",
+            w
+          )}
+        />
+        <div className={cn("absolute bottom-2 left-2 flex flex-col overflow-hidden", textContainerWidth)}>
+          <Subheading className="text-white text-lg max-w-full truncate drop-shadow-lg" level={3} title={song.title}>
+            {song.title}
+          </Subheading>
+          <Text className="text-white dark:text-white max-w-full truncate drop-shadow-md" title={placeholderArtist}>
+            {placeholderArtist}
+          </Text>
+        </div>
+      </section>
+    </Link>
   );
 };
