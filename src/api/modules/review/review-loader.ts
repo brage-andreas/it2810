@@ -4,30 +4,28 @@ import { type SongId } from "../song/song-types.ts";
 import { type DbReview } from "./review-types.ts";
 
 export interface ReviewLoader {
-  averageRatingBySongId: DataLoader<SongId, number>;
+  averageRatingBySongId: DataLoader<SongId, null | number>;
   reviewsBySongId: DataLoader<SongId, Array<DbReview>>;
 }
 
 export function getReviewLoader(reviewService: ReviewService): ReviewLoader {
   return {
     averageRatingBySongId: new DataLoader(async (songIds) => {
-      const rows = await Promise.all(
-        songIds.map(async (id) => {
-          return reviewService.averageRatingBySongId(id);
-        })
-      );
+      const map = await reviewService.averageRatingsBySongIds(songIds as Array<SongId>);
+      const res = songIds.map((id) => {
+        return map.get(id) ?? null;
+      });
 
-      return rows;
+      return res;
     }),
 
     reviewsBySongId: new DataLoader(async (songIds) => {
-      const rows = await Promise.all(
-        songIds.map(async (id) => {
-          return reviewService.findBySongId(id);
-        })
-      );
+      const map = await reviewService.findBySongIds(songIds as Array<SongId>);
+      const res = songIds.map((id) => {
+        return map.get(id) ?? [];
+      });
 
-      return rows;
+      return res;
     }),
   };
 }
