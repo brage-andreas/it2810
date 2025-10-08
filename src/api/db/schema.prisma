@@ -1,0 +1,26 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Song {
+    id      String   @id @default(uuid())
+    title   String
+    reviews Review[]
+
+    @@map("song")
+}
+
+model Review {
+    id     String  @id @default(uuid())
+    rating Int
+    text   String?
+    song   Song    @relation(fields: [songId], references: [id])
+    songId String  @map("song_id")
+
+    @@map("review")
+}
