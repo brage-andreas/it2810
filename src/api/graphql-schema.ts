@@ -3,7 +3,7 @@ export const typeDefs = `#graphql
     id: ID!
     title: String!
     reviews: [Review!]!
-    averageRating: Float!
+    averageRating: Float
   }
 
   type Review {
@@ -17,6 +17,6 @@ export const typeDefs = `#graphql
     song(id: ID!): Song
     songs(limit: Int = 50): [Song!]!
     reviews(songId: ID!): [Review!]!
-    averageRating(songId: ID!): Float!
+    averageRating(songId: ID!): Float
   }
 `;

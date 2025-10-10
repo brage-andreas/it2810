@@ -1,3 +1,4 @@
+import { type ReviewRepository } from "./review-repository.ts";
 import { type SongId } from "../song/song-types.ts";
 import { type DbReview } from "./review-types.ts";
 
@@ -6,37 +7,42 @@ export interface ReviewService {
   findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<DbReview>>>;
 }
 
-export const getReviewService = (): ReviewService => {
+function averageRating(reviews: Array<DbReview>): null | number {
+  if (reviews.length === 0) {
+    return null;
+  }
+
+  const total = reviews.reduce((sum, review) => {
+    return sum + review.rating;
+  }, 0);
+
+  return total / reviews.length;
+}
+
+export const getReviewService = (reviewRepository: ReviewRepository): ReviewService => {
   return {
-    // eslint-disable-next-line @typescript-eslint/require-await
     averageRatingsBySongIds: async (songIds) => {
-      // Mock implementation
-      const res = new Map<SongId, number>();
+      const result = new Map<SongId, null | number>();
 
       for (const songId of songIds) {
-        res.set(songId, 3.5);
+        const reviews = await reviewRepository.findBySongId(songId);
+
+        result.set(songId, averageRating(reviews));
       }
 
-      return res;
+      return result;
     },
 
-    // eslint-disable-next-line @typescript-eslint/require-await
     findBySongIds: async (songIds) => {
-      // Mock implementation
-      const res = new Map<SongId, Array<DbReview>>();
+      const result = new Map<SongId, Array<DbReview>>();
 
       for (const songId of songIds) {
-        res.set(songId, [
-          {
-            id: crypto.randomUUID(),
-            rating: 5,
-            songId,
-            text: "Great song!",
-          },
-        ]);
+        const reviews = await reviewRepository.findBySongId(songId);
+
+        result.set(songId, reviews);
       }
 
-      return res;
+      return result;
     },
   };
 };

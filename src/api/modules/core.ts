@@ -1,10 +1,16 @@
+import { getReviewRepository } from "./review/review-repository.ts";
 import { getReviewService } from "./review/review-service.ts";
+import { getSongRepository } from "./song/song-repository.ts";
 import { getReviewLoader } from "./review/review-loader.ts";
 import { getSongService } from "./song/song-service.ts";
+import { prisma } from "../db/prisma.ts";
 
 export const createContext = () => {
-  const songService = getSongService();
-  const reviewService = getReviewService();
+  const songRepository = getSongRepository(prisma);
+  const reviewRepository = getReviewRepository(prisma);
+
+  const songService = getSongService(songRepository);
+  const reviewService = getReviewService(reviewRepository);
 
   const service = {
     review: reviewService,

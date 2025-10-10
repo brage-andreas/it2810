@@ -2,11 +2,11 @@ import { type DbSong as SongType } from "./song-types.ts";
 import { type Ctx } from "../core.ts";
 
 export const Query = {
-  song: (_: unknown, { id }: { id: string }, ctx: Ctx) => {
+  song: async (_: unknown, { id }: { id: string }, ctx: Ctx) => {
     return ctx.service.song.getById(id);
   },
 
-  songs: (_: unknown, { limit }: { limit: number }, ctx: Ctx) => {
+  songs: async (_: unknown, { limit }: { limit: number }, ctx: Ctx) => {
     return ctx.service.song.list({ limit });
   },
 };

@@ -18,7 +18,7 @@ export type Scalars = {
 
 export type Query = {
   __typename?: 'Query';
-  averageRating: Scalars['Float']['output'];
+  averageRating?: Maybe<Scalars['Float']['output']>;
   reviews: Array<Review>;
   song?: Maybe<Song>;
   songs: Array<Song>;
@@ -54,7 +54,7 @@ export type Review = {
 
 export type Song = {
   __typename?: 'Song';
-  averageRating: Scalars['Float']['output'];
+  averageRating?: Maybe<Scalars['Float']['output']>;
   id: Scalars['ID']['output'];
   reviews: Array<Review>;
   title: Scalars['String']['output'];
@@ -65,14 +65,14 @@ export type QueryQueryVariables = Exact<{
 }>;
 
 
-export type QueryQuery = { __typename?: 'Query', songs: Array<{ __typename?: 'Song', id: string, title: string, averageRating: number, reviews: Array<{ __typename?: 'Review', id: string, songId: string, rating: number, text?: string | null }> }> };
+export type QueryQuery = { __typename?: 'Query', songs: Array<{ __typename?: 'Song', id: string, title: string, averageRating?: number | null, reviews: Array<{ __typename?: 'Review', id: string, songId: string, rating: number, text?: string | null }> }> };
 
 export type SongQueryVariables = Exact<{
   songId: Scalars['ID']['input'];
 }>;
 
 
-export type SongQuery = { __typename?: 'Query', song?: { __typename?: 'Song', id: string, title: string, averageRating: number, reviews: Array<{ __typename?: 'Review', id: string, songId: string, rating: number, text?: string | null }> } | null };
+export type SongQuery = { __typename?: 'Query', song?: { __typename?: 'Song', id: string, title: string, averageRating?: number | null, reviews: Array<{ __typename?: 'Review', id: string, songId: string, rating: number, text?: string | null }> } | null };
 
 
 export const QueryDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Query"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"songs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"averageRating"}},{"kind":"Field","name":{"kind":"Name","value":"reviews"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"songId"}},{"kind":"Field","name":{"kind":"Name","value":"rating"}},{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]} as unknown as DocumentNode<QueryQuery, QueryQueryVariables>;

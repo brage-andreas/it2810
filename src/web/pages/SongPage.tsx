@@ -1,38 +1,21 @@
+import { useQuery } from "urql";
 import { Heading, Subheading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import ReviewCard from "../components/ReviewCard.tsx";
+import { queries } from "../client/queries.ts";
 import { cn } from "../utils/cn.ts";
 
 function SongPage() {
-  // const [{ data, error, fetching }] = useQuery(queries.songs(1));
+  const [{ data, error, fetching }] = useQuery(queries.songs(1));
 
-  // if (fetching || data === undefined) {
-  //   return <Text>Loading...</Text>;
-  // }
+  if (fetching || data === undefined) {
+    return <Text>Loading...</Text>;
+  }
 
-  // if (error) {
-  //   return <Text>Error: {error.message}</Text>;
-  // }
-
-  // Mocking data until the backend is up
-  const data = {
-    songs: [
-      {
-        averageRating: 4,
-        id: "1",
-        reviews: [
-          {
-            id: "1",
-            rating: 4,
-            songId: "1",
-            text: "Great song!",
-          },
-        ],
-        title: "Song 1",
-      },
-    ],
-  };
+  if (error) {
+    return <Text>Error: {error.message}</Text>;
+  }
 
   const song = data.songs[0];
   const placeholderImage =
@@ -51,14 +34,14 @@ function SongPage() {
         <div className="flex flex-2 flex-col justify-center">
           <Heading>{song.title}</Heading>
           <Subheading>{placeholderArtist}</Subheading>
-          <Text> Average score {song.averageRating}/5 🔥</Text>
+          {song.averageRating ? <Text> Average score {song.averageRating}/5 🔥</Text> : <Text>No reviews yet</Text>}
         </div>
         <Button className="h-9" color="blue">
           Review this song
         </Button>
       </div>
 
-      <Subheading> Reviews </Subheading>
+      <Subheading>Reviews</Subheading>
       {song.reviews.map((review) => {
         return <ReviewCard key={review.id} review={review} />;
       })}
