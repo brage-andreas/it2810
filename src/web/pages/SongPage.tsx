@@ -1,3 +1,4 @@
+import { useParams } from "react-router-dom";
 import { useQuery } from "urql";
 import { Heading, Subheading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
@@ -7,7 +8,8 @@ import { queries } from "../client/queries.ts";
 import { cn } from "../utils/cn.ts";
 
 function SongPage() {
-  const [{ data, error, fetching }] = useQuery(queries.songs(1));
+  const { id: songId } = useParams<{ id: string }>();
+  const [{ data, error, fetching }] = useQuery(queries.song(songId ?? ""));
 
   if (fetching || data === undefined) {
     return <Text>Loading...</Text>;
@@ -17,11 +19,15 @@ function SongPage() {
     return <Text>Error: {error.message}</Text>;
   }
 
-  const song = data.songs[0];
+  const song = data.song;
   const placeholderImage =
     "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344-460-Lorde-Melodrama.jpg?w=1000";
 
   const placeholderArtist = "Unknown artist";
+
+  if (!song) {
+    return <Text>Song not found.</Text>;
+  }
 
   return (
     <section>
