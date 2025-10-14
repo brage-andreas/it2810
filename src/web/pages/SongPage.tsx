@@ -40,7 +40,11 @@ function SongPage() {
         <div className="flex flex-2 flex-col justify-center">
           <Heading>{song.title}</Heading>
           <Subheading>{placeholderArtist}</Subheading>
-          {song.averageRating ? <Text> Average score {song.averageRating}/5 🔥</Text> : <Text>No reviews yet</Text>}
+          {song.averageRating ? (
+            <Text>Average score {Math.round(song.averageRating * 100) / 100}/5 🔥</Text>
+          ) : (
+            <Text>No reviews yet</Text>
+          )}
         </div>
         <Button className="h-9" color="blue">
           Review this song

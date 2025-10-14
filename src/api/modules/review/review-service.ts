@@ -7,27 +7,13 @@ export interface ReviewService {
   findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<DbReview>>>;
 }
 
-function averageRating(reviews: Array<DbReview>): null | number {
-  if (reviews.length === 0) {
-    return null;
-  }
-
-  const total = reviews.reduce((sum, review) => {
-    return sum + review.rating;
-  }, 0);
-
-  return total / reviews.length;
-}
-
 export const getReviewService = (reviewRepository: ReviewRepository): ReviewService => {
   return {
     averageRatingsBySongIds: async (songIds) => {
       const result = new Map<SongId, null | number>();
 
       for (const songId of songIds) {
-        const reviews = await reviewRepository.findBySongId(songId);
-
-        result.set(songId, averageRating(reviews));
+        result.set(songId, await reviewRepository.averageRatingBySongId(songId));
       }
 
       return result;
