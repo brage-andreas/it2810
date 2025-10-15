@@ -1,18 +1,25 @@
-import { type SongId } from "../../api/modules/song/song-types.ts";
+import { type SongFilter, type SongId } from "../../api/modules/song/song-types.ts";
+import { type Page } from "../../types/pagination.ts";
 import { graphql } from "../../types/index.ts";
 
-const songs = (limit: number) => {
+const songs = (filter: SongFilter, page: Page) => {
   const query = graphql(`
-    query Query($limit: Int) {
-      songs(limit: $limit) {
-        id
-        title
-        averageRating
-        reviews {
+    query Query($searchTerm: String, $first: Int!, $after: String) {
+      songs(searchTerm: $searchTerm, first: $first, after: $after) {
+        nodes {
           id
-          songId
-          rating
-          text
+          title
+          averageRating
+          reviews {
+            id
+            songId
+            rating
+            text
+          }
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
         }
       }
     }
@@ -20,7 +27,7 @@ const songs = (limit: number) => {
 
   return {
     query,
-    variables: { limit },
+    variables: { ...filter, ...page },
   };
 };
 

@@ -1,9 +1,10 @@
+import { type DbSong, type SongFilter, type SongId } from "./song-types.ts";
 import { type SongRepository } from "./song-repository.ts";
-import { type DbSong, type SongId } from "./song-types.ts";
+import { type Page } from "../../../types/pagination.ts";
 
 export interface SongService {
   getById: (id: SongId) => Promise<DbSong>;
-  list: (options: { limit: number }) => Promise<Array<DbSong>>;
+  list: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
 }
 
 export const getSongService = (songRepository: SongRepository): SongService => {
@@ -18,10 +19,8 @@ export const getSongService = (songRepository: SongRepository): SongService => {
       return song;
     },
 
-    list: async (options) => {
-      const songs = await songRepository.findAll();
-
-      return songs.slice(0, options.limit);
+    list: async (filter, page) => {
+      return await songRepository.findMany(filter, page);
     },
   };
 };

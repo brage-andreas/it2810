@@ -14,11 +14,11 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
-    "\n    query Query($limit: Int) {\n      songs(limit: $limit) {\n        id\n        title\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  ": typeof types.QueryDocument,
+    "\n    query Query($searchTerm: String, $first: Int!, $after: String) {\n      songs(searchTerm: $searchTerm, first: $first, after: $after) {\n        nodes {\n          id\n          title\n          averageRating\n          reviews {\n            id\n            songId\n            rating\n            text\n          }\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  ": typeof types.QueryDocument,
     "\n    query Song($songId: ID!) {\n      song(id: $songId) {\n        id\n        title\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  ": typeof types.SongDocument,
 };
 const documents: Documents = {
-    "\n    query Query($limit: Int) {\n      songs(limit: $limit) {\n        id\n        title\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  ": types.QueryDocument,
+    "\n    query Query($searchTerm: String, $first: Int!, $after: String) {\n      songs(searchTerm: $searchTerm, first: $first, after: $after) {\n        nodes {\n          id\n          title\n          averageRating\n          reviews {\n            id\n            songId\n            rating\n            text\n          }\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  ": types.QueryDocument,
     "\n    query Song($songId: ID!) {\n      song(id: $songId) {\n        id\n        title\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  ": types.SongDocument,
 };
 
@@ -39,7 +39,7 @@ export function graphql(source: string): unknown;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    query Query($limit: Int) {\n      songs(limit: $limit) {\n        id\n        title\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  "): (typeof documents)["\n    query Query($limit: Int) {\n      songs(limit: $limit) {\n        id\n        title\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  "];
+export function graphql(source: "\n    query Query($searchTerm: String, $first: Int!, $after: String) {\n      songs(searchTerm: $searchTerm, first: $first, after: $after) {\n        nodes {\n          id\n          title\n          averageRating\n          reviews {\n            id\n            songId\n            rating\n            text\n          }\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  "): (typeof documents)["\n    query Query($searchTerm: String, $first: Int!, $after: String) {\n      songs(searchTerm: $searchTerm, first: $first, after: $after) {\n        nodes {\n          id\n          title\n          averageRating\n          reviews {\n            id\n            songId\n            rating\n            text\n          }\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  "];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

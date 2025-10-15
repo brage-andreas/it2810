@@ -1,17 +1,49 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "urql";
 import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
+import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
+import { SongFilters } from "../components/SongFilters.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import { SongCard } from "../components/SongCard.tsx";
 import { queries } from "../client/queries.ts";
 
 function Page() {
-  const [{ data, error, fetching }] = useQuery(queries.songs(10));
   const [isOpen, setIsOpen] = useState(false);
+  const [filter, setFilter] = useState<SongFilter>({});
+  const [cursor, setCursor] = useState<null | string>(null);
 
-  if (fetching || data === undefined) {
+  const [{ data, error, fetching }] = useQuery(queries.songs(filter, { after: cursor, first: 20 }));
+
+  const songs = data?.songs.nodes ?? [];
+  const hasNextPage = data?.songs.pageInfo.hasNextPage ?? false;
+  const endCursor = data?.songs.pageInfo.endCursor ?? null;
+
+  const loaderRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      if (fetching || !hasNextPage) {
+        return;
+      }
+
+      setCursor(endCursor);
+    });
+
+    if (loaderRef.current) {
+      observer.observe(loaderRef.current);
+    }
+
+    return () => {
+      return observer.disconnect();
+    };
+  }, [fetching, hasNextPage, endCursor]);
+
+  if (data === undefined) {
     return <Text>Loading...</Text>;
   }
 
@@ -40,10 +72,23 @@ function Page() {
         }}
       />
 
+      <SongFilters
+        onChange={(values) => {
+          return setFilter((prev) => {
+            return {
+              ...prev,
+              searchTerm: values,
+            };
+          });
+        }}
+      />
+
       <div className="grid grid-cols-3 gap-6">
-        {data.songs.map((song) => {
+        {songs.map((song) => {
           return <SongCard fill key={song.id} song={song} />;
         })}
+
+        <div ref={loaderRef} />
       </div>
     </div>
   );

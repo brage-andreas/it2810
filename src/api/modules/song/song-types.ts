@@ -12,3 +12,9 @@ export const DbSongWriteSchema = DbSongSchema.pick({
 export type DbSong = z.infer<typeof DbSongSchema>;
 export type DbSongWrite = z.infer<typeof DbSongWriteSchema>;
 export type SongId = DbSong["id"];
+
+export const SongFilterSchema = z.object({
+  searchTerm: z.string().optional(),
+});
+
+export type SongFilter = z.infer<typeof SongFilterSchema>;

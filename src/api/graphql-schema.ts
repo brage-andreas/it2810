@@ -15,8 +15,18 @@ export const typeDefs = `#graphql
 
   type Query {
     song(id: ID!): Song
-    songs(limit: Int = 50): [Song!]!
+    songs(searchTerm: String, first: Int = 50, after: String = null): SongConnection!
     reviews(songId: ID!): [Review!]!
     averageRating(songId: ID!): Float
+  }
+
+  type PageInfo {
+    endCursor: String
+    hasNextPage: Boolean!
+  }
+
+  type SongConnection {
+    nodes: [Song!]!
+    pageInfo: PageInfo!
   }
 `;
