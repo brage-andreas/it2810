@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "urql";
+import { useMutation, useQuery } from "urql";
 import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
@@ -7,6 +7,7 @@ import { Button } from "../components/catalyst-ui/Button.tsx";
 import { SongFilters } from "../components/SongFilters.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import { SongCard } from "../components/SongCard.tsx";
+import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
 
 function Page() {
@@ -15,6 +16,8 @@ function Page() {
   const [cursor, setCursor] = useState<null | string>(null);
 
   const [{ data, error, fetching }] = useQuery(queries.songs(filter, { after: cursor, first: 20 }));
+  const [, createSong] = useMutation(mutations.createSong);
+  const [, createReview] = useMutation(mutations.createReview);
 
   const songs = data?.songs.nodes ?? [];
   const hasNextPage = data?.songs.pageInfo.hasNextPage ?? false;
@@ -66,6 +69,8 @@ function Page() {
       </div>
 
       <CreateReviewModal
+        createReview={createReview}
+        createSong={createSong}
         isOpen={isOpen}
         onClose={() => {
           return setIsOpen(false);

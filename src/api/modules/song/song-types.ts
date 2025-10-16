@@ -10,7 +10,7 @@ export type DbArtist = z.infer<typeof DbArtistSchema>;
 export const DbSongSchema = z.object({
   artists: DbArtistSchema.array(),
   audioPreviewUrl: z.url().nullable(),
-  date: z.date().nullable(),
+  date: z.iso.datetime(),
   embedUrl: z.url(),
   id: z
     .string()
@@ -26,6 +26,13 @@ export const DbSongWriteSchema = DbSongSchema.pick({
   embedUrl: true,
   thumbnailUrl: true,
   title: true,
+});
+
+// For validating GraphQL input
+export const SongInputSchema = z.object({
+  artists: DbSongSchema.shape.artists,
+  data: DbSongWriteSchema,
+  id: DbSongSchema.shape.id,
 });
 
 export type DbSong = z.infer<typeof DbSongSchema>;

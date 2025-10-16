@@ -1,6 +1,6 @@
 import { type SongFilter, type SongId } from "../../api/modules/song/song-types.ts";
 import { type Page } from "../../types/pagination.ts";
-import { graphql } from "../../types/index.ts";
+import { graphql } from "../../types/client.ts";
 
 const songs = (filter: SongFilter, page: Page) => {
   const query = graphql(`

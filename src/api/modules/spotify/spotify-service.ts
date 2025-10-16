@@ -1,11 +1,12 @@
-import { type EmbedNextData, EmbedNextDataSchema, type SpotifyTrack, SpotifyTrackSchema } from "./spotify-types.ts";
+import { type EmbedNextData, EmbedNextDataSchema } from "./spotify-types.ts";
+import { type DbSong, DbSongSchema } from "../song/song-types.ts";
 
 const NEXT_DATA_REGEX = /<script id="__NEXT_DATA__"[^>]*>(?<data>[\s\S]*?)<\/script>/;
 const TRACK_URI_ID_REGEX = /(?:track\/|spotify:track:)(?<id>[A-Za-z0-9]{22})/;
 const ARTIST_URI_ID_REGEX = /(?:artist\/|spotify:artist:)(?<id>[A-Za-z0-9]{22})/;
 
 export interface SpotifyService {
-  getByTrackUrl: (trackUrl: string) => Promise<null | SpotifyTrack>;
+  getByTrackUrl: (trackUrl: string) => Promise<DbSong | null>;
 }
 
 function extractTrackId(input: string): string {
@@ -51,7 +52,6 @@ function parseSpotifyTrack(html: string, embedUrl: string) {
 
   const audioPreviewUrl = data.audioPreview?.url ?? null;
   const thumbnailUrl = getLargestImage(data.visualIdentity?.image);
-  const date = data.releaseDate?.isoString ?? null;
 
   const artists = data.artists.map((artist) => {
     const id = ARTIST_URI_ID_REGEX.exec(artist.uri)?.[1] ?? null;
@@ -59,10 +59,10 @@ function parseSpotifyTrack(html: string, embedUrl: string) {
     return { id, name: artist.name };
   });
 
-  return SpotifyTrackSchema.parse({
+  return DbSongSchema.parse({
     artists,
     audioPreviewUrl,
-    date: date ? new Date(date) : null,
+    date: data.releaseDate?.isoString,
     embedUrl,
     id: data.id,
     thumbnailUrl,

@@ -9,6 +9,7 @@ export const typeDefs = `#graphql
     date: String!
   }
 
+  # Queries
   type Review {
     id: ID!
     songId: ID!
@@ -21,7 +22,7 @@ export const typeDefs = `#graphql
     name: String!
   }
 
-  type SpotifyTrack implements Track {
+  type BaseSong implements Track {
     id: String!
     artists: [Artist!]!
     audioPreviewUrl: String
@@ -44,14 +45,6 @@ export const typeDefs = `#graphql
     averageRating: Float
   }
 
-  type Query {
-    song(id: ID!): Song
-    songs(searchTerm: String, first: Int = 50, after: String = null): SongConnection!
-    reviews(songId: ID!): [Review!]!
-    averageRating(songId: ID!): Float
-    spotifyTrack(trackUrl: String!): SpotifyTrack
-  }
-
   type PageInfo {
     endCursor: String
     hasNextPage: Boolean!
@@ -60,5 +53,48 @@ export const typeDefs = `#graphql
   type SongConnection {
     nodes: [Song!]!
     pageInfo: PageInfo!
+  }
+
+  type Query {
+    song(id: ID!): Song
+    songs(searchTerm: String, first: Int = 50, after: String = null): SongConnection!
+    reviews(songId: ID!): [Review!]!
+    averageRating(songId: ID!): Float
+    spotifyTrack(trackUrl: String!): BaseSong
+  }
+
+  # Mutations
+  input ArtistWriteInput {
+    id: String!
+    name: String!
+  }
+
+  input SongWriteInput {
+    title: String!
+    thumbnailUrl: String!
+    embedUrl: String!
+    audioPreviewUrl: String
+    date: String!
+  }
+
+  input ReviewWriteInput {
+    rating: Int!
+    text: String
+  }
+
+  input CreateSongInput {
+    id: ID!
+    artists: [ArtistWriteInput!]!
+    data: SongWriteInput!
+  }
+
+  input CreateReviewInput {
+    songId: ID!
+    data: ReviewWriteInput!
+  }
+
+  type Mutation {
+    createSong(input: CreateSongInput!): BaseSong!
+    createReview(input: CreateReviewInput!): Review!
   }
 `;

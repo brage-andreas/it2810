@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
-import { type Song } from "../../types/graphql.ts";
+import { type Song } from "../../types/client.ts";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { cn } from "../utils/cn.ts";
 

@@ -4,6 +4,7 @@ import { CloseButton } from "@headlessui/react";
 import { useDebounce } from "use-debounce";
 import { useQuery } from "urql";
 import { z } from "zod";
+import { type UseCreateReviewMutation, type UseCreateSongMutation } from "../client/mutations.ts";
 import { Description, ErrorMessage, Field, Label } from "../components/catalyst-ui/Fieldset";
 import { Dialog, DialogBody, DialogTitle } from "./catalyst-ui/Dialog";
 import { Textarea } from "../components/catalyst-ui/Textarea";
@@ -24,11 +25,13 @@ const FormSchema = z.object({
 type FormResult = z.infer<typeof FormSchema>;
 
 interface Props {
+  createReview: UseCreateReviewMutation;
+  createSong: UseCreateSongMutation;
   isOpen?: boolean;
   onClose: () => void;
 }
 
-export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
+export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose }: Props) => {
   const form = useForm<FormResult>({
     defaultValues: {
       spotifyUrl: "",
@@ -49,7 +52,7 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
 
   const spotifyTrack = data?.spotifyTrack;
 
-  const onSubmit = (data: FormResult) => {
+  const onSubmit = async (result: FormResult) => {
     // This should never happen
     if (!spotifyTrack) {
       form.setError("spotifyUrl", { message: "Invalid Spotify URL" });
@@ -57,14 +60,26 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
       return;
     }
 
-    const result = {
-      rating: data.rating,
-      review: data.review,
-      spotifyTrack,
-    };
+    const { artists, id: spotifyId, ...data } = spotifyTrack;
 
-    // Should be posted to the backend
-    console.log({ result });
+    await createSong({
+      input: {
+        artists,
+        data,
+        id: spotifyId,
+      },
+    });
+
+    await createReview({
+      input: {
+        data: {
+          rating: result.rating,
+          text: result.review ?? null,
+        },
+        songId: spotifyId,
+      },
+    });
+
     form.reset();
     onClose();
   };
@@ -89,10 +104,8 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
       </div>
 
       <DialogBody className="grid gap-6 md:grid-cols-2">
-        <form
-          // eslint-disable-next-line @typescript-eslint/no-misused-promises
-          onSubmit={form.handleSubmit(onSubmit)}
-        >
+        {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
+        <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-4">
             <Field>
               <Label>Spotify link</Label>

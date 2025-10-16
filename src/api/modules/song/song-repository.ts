@@ -16,13 +16,14 @@ export interface SongRepository {
 }
 
 function parseSong(song: Prisma.SongGetPayload<{ include: { songArtist: { include: { artist: true } } } }>): DbSong {
-  const { songArtist, ...data } = song;
+  const { date, songArtist, ...data } = song;
 
   return DbSongSchema.parse({
     ...data,
     artists: songArtist.map((sa) => {
       return sa.artist;
     }),
+    date: date.toISOString(),
   });
 }
 
@@ -39,6 +40,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
           audioPreviewUrl: data.audioPreviewUrl,
           date: data.date,
           embedUrl: data.embedUrl,
+          id,
           songArtist: {
             createMany: {
               data: artists.map((artist) => {
@@ -50,7 +52,6 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
           },
           thumbnailUrl: data.thumbnailUrl,
           title: data.title,
-          trackId: id,
         },
         include: { songArtist: { include: { artist: true } } },
       });

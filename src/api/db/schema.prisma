@@ -8,8 +8,8 @@ datasource db {
 }
 
 model Artist {
-    id   String @id @default(uuid())
-    name String @unique
+    id   String @id
+    name String
 
     songArtist SongArtist[]
 
@@ -27,13 +27,12 @@ model SongArtist {
 }
 
 model Song {
-    id              String    @id @default(uuid())
+    id              String   @id
     title           String
-    trackId         String    @unique @map("track_id")
-    date            DateTime?
-    embedUrl        String    @map("embed_url")
-    thumbnailUrl    String    @map("thumbnail_url")
-    audioPreviewUrl String?   @map("audio_preview_url")
+    date            DateTime
+    embedUrl        String   @map("embed_url")
+    thumbnailUrl    String   @map("thumbnail_url")
+    audioPreviewUrl String?  @map("audio_preview_url")
 
     reviews    Review[]
     songArtist SongArtist[]
