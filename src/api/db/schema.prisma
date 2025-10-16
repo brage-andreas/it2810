@@ -7,10 +7,36 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
+model Artist {
+    id   String @id @default(uuid())
+    name String @unique
+
+    songArtist SongArtist[]
+
+    @@map("artist")
+}
+
+model SongArtist {
+    songId   String @map("song_id")
+    song     Song   @relation(fields: [songId], references: [id])
+    artistId String @map("artist_id")
+    artist   Artist @relation(fields: [artistId], references: [id])
+
+    @@id([songId, artistId])
+    @@map("song_artist")
+}
+
 model Song {
-    id      String   @id @default(uuid())
-    title   String
-    reviews Review[]
+    id              String    @id @default(uuid())
+    title           String
+    trackId         String    @unique @map("track_id")
+    date            DateTime?
+    embedUrl        String    @map("embed_url")
+    thumbnailUrl    String    @map("thumbnail_url")
+    audioPreviewUrl String?   @map("audio_preview_url")
+
+    reviews    Review[]
+    songArtist SongArtist[]
 
     @@map("song")
 }

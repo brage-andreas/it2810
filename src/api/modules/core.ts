@@ -1,4 +1,5 @@
 import { getReviewRepository } from "./review/review-repository.ts";
+import { getSpotifyService } from "./spotify/spotify-service.ts";
 import { getReviewService } from "./review/review-service.ts";
 import { getSongRepository } from "./song/song-repository.ts";
 import { getReviewLoader } from "./review/review-loader.ts";
@@ -11,10 +12,12 @@ export const createContext = () => {
 
   const songService = getSongService(songRepository);
   const reviewService = getReviewService(reviewRepository);
+  const spotifyService = getSpotifyService();
 
   const service = {
     review: reviewService,
     song: songService,
+    spotify: spotifyService,
   };
 
   const loader = {

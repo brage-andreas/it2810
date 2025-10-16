@@ -1,14 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
 import { CloseButton } from "@headlessui/react";
 import { useDebounce } from "use-debounce";
+import { useQuery } from "urql";
 import { z } from "zod";
 import { Description, ErrorMessage, Field, Label } from "../components/catalyst-ui/Fieldset";
 import { Dialog, DialogBody, DialogTitle } from "./catalyst-ui/Dialog";
 import { Textarea } from "../components/catalyst-ui/Textarea";
 import { Button } from "../components/catalyst-ui/Button";
 import { Input } from "../components/catalyst-ui/Input";
+import { queries } from "../client/queries.ts";
 import { Text } from "./catalyst-ui/Text";
 
 const FormSchema = z.object({
@@ -41,7 +42,12 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
   });
 
   const [debouncedSpotifyUrl] = useDebounce(spotifyUrl, 300);
-  const { spotifyTrack } = useGetSpotifyTrackQuery(debouncedSpotifyUrl);
+  const [{ data }] = useQuery({
+    ...queries.spotifyTrack(debouncedSpotifyUrl),
+    pause: !debouncedSpotifyUrl,
+  });
+
+  const spotifyTrack = data?.spotifyTrack;
 
   const onSubmit = (data: FormResult) => {
     // This should never happen
@@ -54,11 +60,7 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
     const result = {
       rating: data.rating,
       review: data.review,
-      spotifyTrack: {
-        iframe_url: spotifyTrack.iframe_url,
-        thumbnail_url: spotifyTrack.thumbnail_url,
-        title: spotifyTrack.title,
-      },
+      spotifyTrack,
     };
 
     // Should be posted to the backend
@@ -69,8 +71,8 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
 
   return (
     <Dialog onClose={onClose} open={isOpen} size="4xl">
-      <div className="flex flex-row !justify-between">
-        <DialogTitle>Create a Review</DialogTitle>
+      <div className="flex flex-row justify-between">
+        <DialogTitle>Create a review</DialogTitle>
 
         <CloseButton aria-label="Close" className="dark:text-white cursor-pointer" onClick={onClose} type="button">
           <svg
@@ -95,11 +97,7 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
             <Field>
               <Label>Spotify link</Label>
               <Description>Link to the Spotify track you want to review.</Description>
-              <Input
-                className="mt-3"
-                placeholder="https://open.spotify.com/track/2GpBrAoCwt48fxjgjlzMd4"
-                {...form.register("spotifyUrl")}
-              />
+              <Input placeholder="https://open.spotify.com/track/abc12..." {...form.register("spotifyUrl")} />
               <ErrorMessage role="alert">{form.formState.errors.spotifyUrl?.message}</ErrorMessage>
             </Field>
 
@@ -122,47 +120,25 @@ export const CreateReviewModal = ({ isOpen, onClose }: Props) => {
             </Field>
           </div>
 
-          <Button className="mt-6" color="blue" type="submit">
+          <Button color="blue" type="submit">
             Submit Review
           </Button>
         </form>
 
-        {spotifyTrack ? (
-          <iframe
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            className="h-[152px] w-full min-w-[280px] rounded-lg"
-            loading="lazy"
-            src={spotifyTrack.iframe_url}
-            title={`${spotifyTrack.title} preview`}
-          />
-        ) : (
-          <Text>Input a Spotify link to preview the track.</Text>
-        )}
+        <div className="flex flex-col">
+          {spotifyTrack ? (
+            <iframe
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              className="h-[152px] w-full min-w-[280px] rounded-lg"
+              loading="lazy"
+              src={spotifyTrack.embedUrl}
+              title={`${spotifyTrack.title} preview`}
+            />
+          ) : (
+            <Text>Input a Spotify link to preview the track.</Text>
+          )}
+        </div>
       </DialogBody>
     </Dialog>
   );
-};
-
-const SpotifyOembedTrackSchema = z.object({
-  iframe_url: z.url(),
-  thumbnail_url: z.url(),
-  title: z.string(),
-});
-
-const useGetSpotifyTrackQuery = (trackUrl?: string) => {
-  // We can use the full trackUrl instead to allow reviewing albums too if we want that later
-  const trackId = trackUrl?.split("/").pop();
-
-  const { data: spotifyTrack, ...query } = useQuery({
-    enabled: Boolean(trackId),
-    queryFn: async () => {
-      const res = await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${trackId}`);
-      const json = await res.json();
-
-      return SpotifyOembedTrackSchema.parse(json);
-    },
-    queryKey: ["spotifyTrack", trackId],
-  });
-
-  return { spotifyTrack, ...query };
 };

@@ -12,11 +12,6 @@ interface SongCardProps {
 }
 
 export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCardProps) => {
-  const placeholderImage =
-    "https://www.rollingstone.com/wp-content/uploads/2020/09/R1344-460-Lorde-Melodrama.jpg?w=1000";
-
-  const placeholderArtist = "Unknown artist";
-
   const w = fill ? "w-full" : width;
   const h = fill ? "h-fit" : height;
 
@@ -31,7 +26,7 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
         <img
           alt={`Album cover for ${song.title}`}
           className={cn("aspect-square object-cover rounded-md", h, w)}
-          src={placeholderImage}
+          src={song.thumbnailUrl}
         />
         <div
           aria-hidden="true"
@@ -44,9 +39,18 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
           <Subheading className="text-white text-lg max-w-full truncate drop-shadow-lg" level={3} title={song.title}>
             {song.title}
           </Subheading>
-          <Text className="text-white dark:text-white max-w-full truncate drop-shadow-md" title={placeholderArtist}>
-            {placeholderArtist}
-          </Text>
+          <div className="flex flex-row gap-3" />
+          {song.artists.map((artist) => {
+            return (
+              <Text
+                className="text-white dark:text-white max-w-full truncate drop-shadow-md"
+                key={artist.id}
+                title={artist.name}
+              >
+                {artist.name}
+              </Text>
+            );
+          })}
         </div>
       </section>
     </Link>

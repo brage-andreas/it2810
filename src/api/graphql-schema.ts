@@ -1,9 +1,12 @@
 export const typeDefs = `#graphql
-  type Song {
-    id: ID!
+  interface Track {
+    id: String!
+    artists: [Artist!]!
+    audioPreviewUrl: String
+    embedUrl: String!
+    thumbnailUrl: String!
     title: String!
-    reviews: [Review!]!
-    averageRating: Float
+    date: String!
   }
 
   type Review {
@@ -13,11 +16,40 @@ export const typeDefs = `#graphql
     text: String
   }
 
+  type Artist {
+    id: String!
+    name: String!
+  }
+
+  type SpotifyTrack implements Track {
+    id: String!
+    artists: [Artist!]!
+    audioPreviewUrl: String
+    embedUrl: String!
+    thumbnailUrl: String!
+    title: String!
+    date: String!
+  }
+
+  type Song implements Track {
+    id: String!
+    artists: [Artist!]!
+    audioPreviewUrl: String
+    embedUrl: String!
+    thumbnailUrl: String!
+    title: String!
+    date: String!
+
+    reviews: [Review!]!
+    averageRating: Float
+  }
+
   type Query {
     song(id: ID!): Song
     songs(searchTerm: String, first: Int = 50, after: String = null): SongConnection!
     reviews(songId: ID!): [Review!]!
     averageRating(songId: ID!): Float
+    spotifyTrack(trackUrl: String!): SpotifyTrack
   }
 
   type PageInfo {

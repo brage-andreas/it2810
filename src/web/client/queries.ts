@@ -8,7 +8,16 @@ const songs = (filter: SongFilter, page: Page) => {
       songs(searchTerm: $searchTerm, first: $first, after: $after) {
         nodes {
           id
+          artists {
+            id
+            name
+          }
+          audioPreviewUrl
+          date
+          embedUrl
+          thumbnailUrl
           title
+
           averageRating
           reviews {
             id
@@ -36,7 +45,16 @@ const song = (songId: SongId) => {
     query Song($songId: ID!) {
       song(id: $songId) {
         id
+        artists {
+          id
+          name
+        }
+        audioPreviewUrl
+        date
+        embedUrl
+        thumbnailUrl
         title
+
         averageRating
         reviews {
           id
@@ -54,7 +72,32 @@ const song = (songId: SongId) => {
   };
 };
 
+const spotifyTrack = (trackUrl: string) => {
+  const query = graphql(`
+    query SpotifyTrack($trackUrl: String!) {
+      spotifyTrack(trackUrl: $trackUrl) {
+        id
+        artists {
+          id
+          name
+        }
+        audioPreviewUrl
+        date
+        embedUrl
+        thumbnailUrl
+        title
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { trackUrl },
+  };
+};
+
 export const queries = {
   song,
   songs,
+  spotifyTrack,
 };
