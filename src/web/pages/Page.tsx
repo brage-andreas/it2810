@@ -16,6 +16,7 @@ function Page() {
   const [cursor, setCursor] = useState<null | string>(null);
 
   const [{ data, error, fetching }] = useQuery(queries.songs(filter, { after: cursor, first: 20 }));
+
   const [, createSong] = useMutation(mutations.createSong);
   const [, createReview] = useMutation(mutations.createReview);
 

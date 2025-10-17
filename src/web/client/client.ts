@@ -10,6 +10,20 @@ export const client = createClient({
           songs: relayPagination(),
         },
       },
+      updates: {
+        Mutation: {
+          createSong: (_result, _args, cache) => {
+            const all = cache.inspectFields("Query");
+            const targets = all.filter((f) => {
+              return f.fieldName === "songs";
+            });
+
+            for (const t of targets) {
+              cache.invalidate("Query", "songs", t.arguments || {});
+            }
+          },
+        },
+      },
     }),
     fetchExchange,
   ],

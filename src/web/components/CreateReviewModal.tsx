@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { CloseButton } from "@headlessui/react";
+import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useQuery } from "urql";
 import { z } from "zod";
@@ -50,7 +51,11 @@ export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose }:
     pause: !debouncedSpotifyUrl,
   });
 
-  const spotifyTrack = data?.spotifyTrack;
+  const [spotifyTrack, setSpotifyTrack] = useState(data?.spotifyTrack);
+
+  useEffect(() => {
+    setSpotifyTrack(data?.spotifyTrack ?? null);
+  }, [data]);
 
   const onSubmit = async (result: FormResult) => {
     // This should never happen
@@ -81,6 +86,8 @@ export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose }:
     });
 
     form.reset();
+    setSpotifyTrack(null);
+
     onClose();
   };
 
