@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
+import { Text, TextLink } from "./catalyst-ui/Text.tsx";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { type Song } from "../../types/client.ts";
-import { Text } from "./catalyst-ui/Text.tsx";
 import { cn } from "../utils/cn.ts";
 
 interface SongCardProps {
@@ -39,18 +39,28 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
           <Subheading className="text-white text-lg max-w-full truncate drop-shadow-lg" level={3} title={song.title}>
             {song.title}
           </Subheading>
-          <div className="flex flex-row gap-3" />
-          {song.artists.map((artist) => {
-            return (
-              <Text
-                className="text-white dark:text-white max-w-full truncate drop-shadow-md"
-                key={artist.id}
-                title={artist.name}
-              >
-                {artist.name}
-              </Text>
-            );
-          })}
+          <Text className="max-w-full truncate drop-shadow-md text-zinc-300">
+            {song.artists.map((artist, index) => {
+              const isLast = index === song.artists.length - 1;
+
+              /* TODO: replace link with artist page url */
+              const artistUrl = "#";
+
+              return (
+                <>
+                  <TextLink
+                    className="truncate drop-shadow-md decoration-white/0 text-zinc-300 data-hover:decoration-white data-hover:text-white"
+                    href={artistUrl}
+                    key={artist.id}
+                    title={artist.name}
+                  >
+                    {artist.name}
+                  </TextLink>
+                  {!isLast && ", "}
+                </>
+              );
+            })}
+          </Text>
         </div>
       </section>
     </Link>
