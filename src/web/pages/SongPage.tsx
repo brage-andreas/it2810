@@ -31,7 +31,7 @@ function SongPage() {
 
   return (
     <section>
-      <div className="flex row-1 gap-4 pb-10">
+      <div className="flex sm:flex-row flex-col row-1 gap-4 pb-10">
         <img
           alt={`Album cover for ${song.title}`}
           className={cn("aspect-square object-cover rounded-md", "h-48", "w-48")}
@@ -46,12 +46,12 @@ function SongPage() {
             <Text>No reviews yet</Text>
           )}
         </div>
-        <Button className="h-9" color="blue">
-          Review this song
-        </Button>
       </div>
 
-      <Subheading>Reviews</Subheading>
+      <div className="flex justify-between items-center">
+        <Subheading>Reviews</Subheading>
+        <Button color="blue">Review this song</Button>
+      </div>
       {song.reviews.map((review) => {
         return <ReviewCard key={review.id} review={review} />;
       })}

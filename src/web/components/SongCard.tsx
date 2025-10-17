@@ -21,8 +21,8 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
     : `w-[calc(var(--spacing)*(${width.slice(2)}-4))]`;
 
   return (
-    <Link to={`/song/${song.id}`}>
-      <section className="relative">
+    <Link className="w-fit" to={`/song/${song.id}`}>
+      <section className="relative w-fit">
         <img
           alt={`Album cover for ${song.title}`}
           className={cn("aspect-square object-cover rounded-md", h, w)}

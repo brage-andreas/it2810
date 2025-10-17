@@ -88,11 +88,10 @@ function Page() {
         }}
       />
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
         {songs.map((song) => {
           return <SongCard fill key={song.id} song={song} />;
         })}
-
         <div ref={loaderRef} />
       </div>
     </div>
