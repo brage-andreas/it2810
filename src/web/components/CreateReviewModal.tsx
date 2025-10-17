@@ -30,12 +30,13 @@ interface Props {
   createSong: UseCreateSongMutation;
   isOpen?: boolean;
   onClose: () => void;
+  spotifyUrlProp?: string;
 }
 
-export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose }: Props) => {
+export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose, spotifyUrlProp = "" }: Props) => {
   const form = useForm<FormResult>({
     defaultValues: {
-      spotifyUrl: "",
+      spotifyUrl: spotifyUrlProp,
     },
     resolver: zodResolver(FormSchema),
   });

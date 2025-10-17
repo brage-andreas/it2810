@@ -8,7 +8,7 @@ interface ReviewCardProps {
 
 const ReviewCard = ({ review }: ReviewCardProps) => {
   return (
-    <div className="border border-zinc-200 rounded-md p-4" key={review.id}>
+    <div className="bg-white rounded-md p-6 shadow-sm" key={review.id}>
       <div className="flex flex-row justify-between">
         <Subheading level={4}>Rating: {review.rating}/5</Subheading>
       </div>
