@@ -1,7 +1,11 @@
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { Text, TextLink } from "./catalyst-ui/Text.tsx";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
+import { FavoriteButton } from "./FavoriteButton.tsx";
 import { type Song } from "../../types/client.ts";
+import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
 
 interface SongCardProps {
@@ -20,9 +24,21 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
     ? "w-[calc(100%-var(--spacing)*4)]"
     : `w-[calc(var(--spacing)*(${width.slice(2)}-4))]`;
 
+  const dispatch = useDispatch();
+  const isFavorite = useSelector((s: RootState) => {
+    return s.favorites.ids.includes(song.id);
+  });
+
   return (
     <Link className="w-fit" to={`/song/${song.id}`}>
       <section className="relative w-fit">
+        <FavoriteButton
+          className="absolute top-2 right-2"
+          isFavorite={isFavorite}
+          toggle={() => {
+            dispatch(toggleFavorite(song.id));
+          }}
+        />
         <img
           alt={`Album cover for ${song.title}`}
           className={cn("aspect-square object-cover rounded-md", h, w)}
