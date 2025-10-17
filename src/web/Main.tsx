@@ -6,12 +6,16 @@ import { client } from "./client/client.ts";
 import "./index.css";
 import App from "./pages/App.tsx";
 
+document.documentElement.classList.remove("dark");
+
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-createRoot(document.querySelector("#root")!).render(
+const element = document.querySelector("#root")!;
+
+createRoot(element).render(
   <StrictMode>
     <Provider value={client}>
       <NuqsAdapter>
-        <div className="min-h-screen w-full px-4 sm:px-6 lg:px-8 bg-zinc-50 py-8 dark:bg-zinc-900">
+        <div className="min-h-screen w-full px-4 sm:px-6 lg:px-8 bg-amber-50 py-8">
           <div className="container max-w-3xl mx-auto">
             <App />
           </div>

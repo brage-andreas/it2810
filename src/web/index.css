@@ -1,12 +1,23 @@
 @import "tailwindcss";
 @import "@fontsource/inter";
 
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: oklch(14.1% 0.005 285.823); /* tailwind zinc-950 */
+  }
+}
+
+/* This overrides the dark mode selector >:] */
+@custom-variant dark (&:where(.___never_dark___));
+
 @theme {
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Times New Roman", serif;
   --font-mono: Consolas, monospace;
-}
-
-html {
-  font-family: var(--font-sans);
 }
