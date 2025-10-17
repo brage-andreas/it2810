@@ -7,7 +7,7 @@ interface Props {
   onChange: (search: string) => void;
 }
 
-export const SongFilters = ({ onChange }: Props) => {
+export const SongSearch = ({ onChange }: Props) => {
   const [search, setSearch] = useQueryState("search", {
     defaultValue: "",
   });
@@ -19,10 +19,11 @@ export const SongFilters = ({ onChange }: Props) => {
 
   return (
     <Input
+      aria-label="Search songs"
       onChange={(e) => {
         void setSearch(e.target.value);
       }}
-      placeholder="Search songs..."
+      placeholder="Search songs&hellip;"
       type="text"
       value={search}
     />

@@ -4,7 +4,7 @@ import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
-import { SongFilters } from "../components/SongFilters.tsx";
+import { SongSearch } from "../components/SongSearch.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import { SongCard } from "../components/SongCard.tsx";
 import { mutations } from "../client/mutations.ts";
@@ -57,17 +57,7 @@ function Page() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-row justify-between">
-        <Heading>Songs</Heading>
-        <Button
-          color="blue"
-          onClick={() => {
-            return setIsOpen(true);
-          }}
-        >
-          Create Review
-        </Button>
-      </div>
+      <Heading level={1}>Rate Your Songs</Heading>
 
       <CreateReviewModal
         createReview={createReview}
@@ -78,23 +68,41 @@ function Page() {
         }}
       />
 
-      <SongFilters
-        onChange={(values) => {
-          return setFilter((prev) => {
-            return {
-              ...prev,
-              searchTerm: values,
-            };
-          });
-        }}
-      />
-
-      <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-        {songs.map((song) => {
-          return <SongCard fill key={song.id} song={song} />;
-        })}
-        <div ref={loaderRef} />
+      <div className="flex flex-row gap-3">
+        <SongSearch
+          onChange={(values) => {
+            return setFilter((prev) => {
+              return {
+                ...prev,
+                searchTerm: values,
+              };
+            });
+          }}
+        />
+        <Button
+          className="shrink-0"
+          color="blue"
+          onClick={() => {
+            return setIsOpen(true);
+          }}
+        >
+          Add song
+        </Button>
       </div>
+
+      {songs.length > 0 ? (
+        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+          {songs.map((song) => {
+            return <SongCard fill key={song.id} song={song} />;
+          })}
+          <div ref={loaderRef} />
+        </div>
+      ) : (
+        <div className="flex flex-col gap-1">
+          <Text className="">No songs found.</Text>
+          <Text className="text-xs">Try adjusting your search or adding the song you are looking for.</Text>
+        </div>
+      )}
     </div>
   );
 }

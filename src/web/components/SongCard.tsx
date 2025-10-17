@@ -5,6 +5,7 @@ import { Text, TextLink } from "./catalyst-ui/Text.tsx";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { FavoriteButton } from "./FavoriteButton.tsx";
 import { type Song } from "../../types/client.ts";
+import { Badge } from "./catalyst-ui/Badge.tsx";
 import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
 
@@ -44,6 +45,13 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
           className={cn("aspect-square object-cover rounded-md", h, w)}
           src={song.thumbnailUrl}
         />
+        <div className={cn("absolute top-2 left-2 flex flex-col overflow-hidden")}>
+          <div className="flex bg-white w-fit rounded-md">
+            <Badge className="w-fit" color="amber">
+              ⭐ {song.averageRating == null ? "No rating" : song.averageRating.toFixed(1)}
+            </Badge>
+          </div>
+        </div>
         <div
           aria-hidden="true"
           className={cn(
