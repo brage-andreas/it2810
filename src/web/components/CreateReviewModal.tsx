@@ -95,7 +95,10 @@ export const CreateReviewModal = ({
     });
 
     form.reset();
-    setSpotifyTrack(null);
+    
+    if (!spotifyUrlProp) {
+      setSpotifyTrack(null);
+    }
 
     onSuccess?.();
     onClose();
