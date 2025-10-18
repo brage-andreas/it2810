@@ -12,6 +12,17 @@ export const client = createClient({
       },
       updates: {
         Mutation: {
+          createReview: (_result, _args, cache) => {
+            const songId = (_result.createReview as { songId?: number | string }).songId;
+
+            if (!songId) {
+              return;
+            }
+
+            const id = String(songId);
+
+            cache.invalidate({ __typename: "Song", id });
+          },
           createSong: (_result, _args, cache) => {
             const all = cache.inspectFields("Query");
             const targets = all.filter((f) => {

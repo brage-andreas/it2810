@@ -4,8 +4,8 @@ import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
-import { SongSearch } from "../components/SongSearch.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
+import { SongSearch } from "../components/SongSearch.tsx";
 import { SongCard } from "../components/SongCard.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
@@ -65,6 +65,9 @@ function Page() {
         isOpen={isOpen}
         onClose={() => {
           return setIsOpen(false);
+        }}
+        onSuccess={() => {
+          return setCursor(null);
         }}
       />
 

@@ -30,10 +30,18 @@ interface Props {
   createSong: UseCreateSongMutation;
   isOpen?: boolean;
   onClose: () => void;
+  onSuccess?: () => void;
   spotifyUrlProp?: string;
 }
 
-export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose, spotifyUrlProp = "" }: Props) => {
+export const CreateReviewModal = ({
+  createReview,
+  createSong,
+  isOpen,
+  onClose,
+  onSuccess,
+  spotifyUrlProp = "",
+}: Props) => {
   const form = useForm<FormResult>({
     defaultValues: {
       spotifyUrl: spotifyUrlProp,
@@ -89,6 +97,7 @@ export const CreateReviewModal = ({ createReview, createSong, isOpen, onClose, s
     form.reset();
     setSpotifyTrack(null);
 
+    onSuccess?.();
     onClose();
   };
 
