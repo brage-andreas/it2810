@@ -45,7 +45,7 @@ function SongPage() {
   return (
     <section>
       <Link className="underline mb-4 inline-block" to="/">
-        <a>Return to songs</a>
+        Return to songs
       </Link>
       <div className="flex sm:flex-row flex-col row-1 gap-4 pb-10 bg-white rounded-md p-6 shadow-sm">
         <img
@@ -58,7 +58,7 @@ function SongPage() {
             <Heading>{song.title}</Heading>
             <span>
               {song.artists.map((artist) => {
-                return <Subheading>{artist.name} </Subheading>;
+                return <Subheading key={artist.id}>{artist.name} </Subheading>;
               })}
             </span>
             <Subheading level={4}>{format(song.date, "d. MMMM yyyy")}</Subheading>
