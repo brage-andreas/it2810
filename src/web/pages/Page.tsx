@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
@@ -11,6 +12,8 @@ import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
 
 function Page() {
+  const navigate = useNavigate();
+
   const [isOpen, setIsOpen] = useState(false);
   const [filter, setFilter] = useState<SongFilter>({});
   const [cursor, setCursor] = useState<null | string>(null);
@@ -64,10 +67,12 @@ function Page() {
         createSong={createSong}
         isOpen={isOpen}
         onClose={() => {
-          return setIsOpen(false);
+          setIsOpen(false);
         }}
-        onSuccess={() => {
-          return setCursor(null);
+        onSuccess={(songId) => {
+          setCursor(null);
+
+          void navigate(`/song/${songId}`);
         }}
       />
 

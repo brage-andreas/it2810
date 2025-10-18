@@ -8,6 +8,7 @@ import { z } from "zod";
 import { type UseCreateReviewMutation, type UseCreateSongMutation } from "../client/mutations.ts";
 import { Description, ErrorMessage, Field, Label } from "../components/catalyst-ui/Fieldset";
 import { Dialog, DialogBody, DialogTitle } from "./catalyst-ui/Dialog";
+import { type SongId } from "../../api/modules/song/song-types.ts";
 import { Textarea } from "../components/catalyst-ui/Textarea";
 import { Button } from "../components/catalyst-ui/Button";
 import { Input } from "../components/catalyst-ui/Input";
@@ -30,7 +31,7 @@ interface Props {
   createSong: UseCreateSongMutation;
   isOpen?: boolean;
   onClose: () => void;
-  onSuccess?: () => void;
+  onSuccess?: (songId: SongId) => void;
   spotifyUrlProp?: string;
 }
 
@@ -95,12 +96,12 @@ export const CreateReviewModal = ({
     });
 
     form.reset();
-    
+
     if (!spotifyUrlProp) {
       setSpotifyTrack(null);
     }
 
-    onSuccess?.();
+    onSuccess?.(spotifyId);
     onClose();
   };
 
