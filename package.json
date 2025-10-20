@@ -13,8 +13,8 @@
     "vite:build": "tsc -b && vite build",
     "vite:preview": "vite preview",
     "codegen": "graphql-codegen",
-    "prisma:generate": "prisma generate --schema=./src/api/db/schema.prisma",
-    "prisma:migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma"
+    "generate": "prisma generate --schema=./src/api/db/schema.prisma",
+    "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
