@@ -1,6 +1,6 @@
 import { IconHeart, IconHeartFilled } from "@tabler/icons-react";
-import { Button } from "./catalyst-ui/Button";
-import { cn } from "../utils/cn";
+import { Button } from "@headlessui/react";
+import { cn } from "../utils/cn.ts";
 
 interface Props {
   className?: string;
@@ -11,12 +11,15 @@ interface Props {
 export const FavoriteButton = ({ className, isFavorite, toggle }: Props) => {
   return (
     <Button
-      className={cn("px-2 py-1 rounded bg-", className)}
-      color="light"
+      className={cn("p-1 text-amber-700 cursor-pointer", className)}
       onClick={toggle}
       title={isFavorite ? "Remove from favorites" : "Add to favorites"}
     >
-      {isFavorite ? <IconHeartFilled className="text-red-500/90" /> : <IconHeart className="text-black" />}
+      {isFavorite ? (
+        <IconHeartFilled className="text-red-500" size="1.2em" />
+      ) : (
+        <IconHeart className="text-gray-600/75" size="1.2em" stroke={2.25} />
+      )}
     </Button>
   );
 };
