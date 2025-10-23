@@ -14,7 +14,9 @@
     "vite:preview": "vite preview",
     "codegen": "graphql-codegen",
     "generate": "prisma generate --schema=./src/api/db/schema.prisma",
-    "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma"
+    "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma",
+    "migrate:reset": "prisma migrate reset --schema=./src/api/db/schema.prisma",
+    "migrate:fixtures": "prisma migrate dev --schema=./src/api/db/schema.prisma && tsx src/api/db/fixtures/fixtures.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
