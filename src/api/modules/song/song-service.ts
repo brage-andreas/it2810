@@ -4,8 +4,8 @@ import { type Page } from "../../../types/pagination.ts";
 
 export interface SongService {
   create: (id: SongId, artists: Array<DbArtist>, data: DbSongWrite) => Promise<DbSong>;
+  findMany: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
   getById: (id: SongId) => Promise<DbSong>;
-  list: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
 }
 
 export const getSongService = (songRepository: SongRepository): SongService => {
@@ -20,6 +20,10 @@ export const getSongService = (songRepository: SongRepository): SongService => {
       return await songRepository.create(id, artists, data);
     },
 
+    findMany: async (filter, page) => {
+      return await songRepository.findMany(filter, page);
+    },
+
     getById: async (id) => {
       const song = await songRepository.findById(id);
 
@@ -28,10 +32,6 @@ export const getSongService = (songRepository: SongRepository): SongService => {
       }
 
       return song;
-    },
-
-    list: async (filter, page) => {
-      return await songRepository.findMany(filter, page);
     },
   };
 };

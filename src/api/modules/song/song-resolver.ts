@@ -16,12 +16,14 @@ export const Query: Resolvers["Query"] = {
     };
   },
 
-  songs: async (_, { after, first, searchTerm }, ctx) => {
-    const data = await ctx.service.song.list({ searchTerm: searchTerm ?? undefined }, { after, first: first + 1 });
+  songs: async (_, options, ctx) => {
+    const searchTerm = options.searchTerm?.trim();
+    const after = options.after;
+    const first = options.first + 1;
 
-    const songs = data.slice(0, first);
-    const songIds = songs.map((s) => {
-      return s.id;
+    const songs = await ctx.service.song.findMany({ searchTerm }, { after, first });
+    const songIds = songs.map((song) => {
+      return song.id;
     });
 
     const [loadedReviews, loadedAverageRatings] = await Promise.all([
@@ -32,23 +34,24 @@ export const Query: Resolvers["Query"] = {
     const nodes = songs.map((song, index) => {
       // Loaders should always be made so they return in the same order as requested
       // Therefore it is safe to use the index to get the correct loaded data
-      const hasInvalidAverageRating = !loadedAverageRatings[index] || loadedAverageRatings[index] instanceof Error;
-      const averageRatings = hasInvalidAverageRating ? null : loadedAverageRatings[index];
-
+      const averageRating = loadedAverageRatings[index] instanceof Error ? null : loadedAverageRatings[index];
       const reviews = loadedReviews[index] instanceof Error ? [] : loadedReviews[index];
 
       return {
         ...song,
-        averageRatings,
+        averageRating,
         reviews,
       };
     });
 
+    const endCursor = songs.length > 0 ? songs.at(-1)?.id : null;
+    const hasNextPage = songs.length > first;
+
     return {
       nodes,
       pageInfo: {
-        endCursor: songs.length > 0 ? songs.at(-1)?.id : null,
-        hasNextPage: data.length > first,
+        endCursor,
+        hasNextPage,
       },
     };
   },

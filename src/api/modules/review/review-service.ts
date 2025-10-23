@@ -17,13 +17,17 @@ export const getReviewService = (reviewRepository: ReviewRepository): ReviewServ
     },
 
     averageRatingsBySongIds: async (songIds) => {
-      const result = new Map<SongId, null | number>();
+      // A better approach would be to bulk this in the repository layer.
+      // But for simplicity, we'll do it here. This works just fine for 99 % of applications.
+      const calls = songIds.map(async (id) => {
+        const averageRating = await reviewRepository.averageRatingBySongId(id);
 
-      for (const songId of songIds) {
-        result.set(songId, await reviewRepository.averageRatingBySongId(songId));
-      }
+        return [id, averageRating] as const;
+      });
 
-      return result;
+      const entries = await Promise.all(calls);
+
+      return new Map(entries);
     },
 
     create: async (songId, data) => {
@@ -35,15 +39,16 @@ export const getReviewService = (reviewRepository: ReviewRepository): ReviewServ
     },
 
     findBySongIds: async (songIds) => {
-      const result = new Map<SongId, Array<DbReview>>();
+      // Same here as the comment above regarding bulk fetching.
+      const calls = songIds.map(async (id) => {
+        const reviews = await reviewRepository.findBySongId(id);
 
-      for (const songId of songIds) {
-        const reviews = await reviewRepository.findBySongId(songId);
+        return [id, reviews] as const;
+      });
 
-        result.set(songId, reviews);
-      }
+      const entries = await Promise.all(calls);
 
-      return result;
+      return new Map(entries);
     },
   };
 };

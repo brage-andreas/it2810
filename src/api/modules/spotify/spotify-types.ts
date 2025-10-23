@@ -1,7 +1,9 @@
 import z from "zod";
 
-// This is inferred from the __NEXT_DATA__ script in the Spotify embed page
-// It may break if Spotify changes their embed page implementation
+// This is inferred from the __NEXT_DATA__ script in the Spotify embed page, so it may break if Spotify changes their
+// embed page implementation.
+// It would be safer to use the Spotify Web API, but that requires authentication, and we do not want to bother with
+// sharing secrets between us and other groups that are reviewing the app.
 export const EmbedNextDataSchema = z
   .object({
     props: z

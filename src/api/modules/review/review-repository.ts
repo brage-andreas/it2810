@@ -16,7 +16,9 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
         _avg: {
           rating: true,
         },
-        where: { songId },
+        where: {
+          songId,
+        },
       });
 
       return result._avg.rating ?? null;
@@ -36,7 +38,9 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
 
     delete: async (id) => {
       const review = await prisma.review.delete({
-        where: { id },
+        where: {
+          id,
+        },
       });
 
       return DbReviewSchema.parse(review);
@@ -44,7 +48,9 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
 
     findBySongId: async (songId) => {
       const reviews = await prisma.review.findMany({
-        where: { songId },
+        where: {
+          songId,
+        },
       });
 
       return DbReviewSchema.array().parse(reviews);

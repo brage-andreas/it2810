@@ -15,14 +15,18 @@ export interface SongRepository {
   findMany: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
 }
 
-function parseSong(song: Prisma.SongGetPayload<{ include: { songArtist: { include: { artist: true } } } }>): DbSong {
+type SongWithIncludes = Prisma.SongGetPayload<{ include: { songArtist: { include: { artist: true } } } }>;
+
+function parseSong(song: SongWithIncludes): DbSong {
   const { date, songArtist, ...data } = song;
+
+  const artists = songArtist.map((sa) => {
+    return sa.artist;
+  });
 
   return DbSongSchema.parse({
     ...data,
-    artists: songArtist.map((sa) => {
-      return sa.artist;
-    }),
+    artists,
     date: date.toISOString(),
   });
 }
@@ -35,6 +39,15 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         skipDuplicates: true,
       });
 
+      const createSongArtistsArgs: Prisma.SongArtistCreateManyArgs = {
+        data: artists.map((artist) => {
+          return {
+            artistId: artist.id,
+            songId: id,
+          };
+        }),
+      };
+
       const song = await prisma.song.create({
         data: {
           audioPreviewUrl: data.audioPreviewUrl,
@@ -42,18 +55,18 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
           embedUrl: data.embedUrl,
           id,
           songArtist: {
-            createMany: {
-              data: artists.map((artist) => {
-                return {
-                  artistId: artist.id,
-                };
-              }),
-            },
+            createMany: createSongArtistsArgs,
           },
           thumbnailUrl: data.thumbnailUrl,
           title: data.title,
         },
-        include: { songArtist: { include: { artist: true } } },
+        include: {
+          songArtist: {
+            include: {
+              artist: true,
+            },
+          },
+        },
       });
 
       return parseSong(song);
@@ -61,8 +74,16 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
 
     findById: async (id) => {
       const song = await prisma.song.findUnique({
-        include: { songArtist: { include: { artist: true } } },
-        where: { id },
+        include: {
+          songArtist: {
+            include: {
+              artist: true,
+            },
+          },
+        },
+        where: {
+          id,
+        },
       });
 
       if (!song) {
@@ -73,18 +94,30 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
     },
 
     findMany: async (filter, page) => {
+      const cursor = page.after ? { id: page.after } : undefined;
+      const skip = page.after ? 1 : 0;
+
+      const search = filter.searchTerm?.trim();
+      const title: Prisma.SongWhereInput["title"] | undefined = search
+        ? {
+            contains: search,
+            mode: "insensitive",
+          }
+        : undefined;
+
       const songs = await prisma.song.findMany({
-        cursor: page.after ? { id: page.after } : undefined,
-        include: { songArtist: { include: { artist: true } } },
-        skip: page.after ? 1 : 0,
+        cursor,
+        include: {
+          songArtist: {
+            include: {
+              artist: true,
+            },
+          },
+        },
+        skip,
         take: page.first,
         where: {
-          title: filter.searchTerm
-            ? {
-                contains: filter.searchTerm,
-                mode: "insensitive",
-              }
-            : undefined,
+          title,
         },
       });
 
