@@ -20,6 +20,7 @@ export const SongSearch = ({ onChange }: Props) => {
   return (
     <Input
       aria-label="Search songs"
+      data-testid="search-input"
       onChange={(e) => {
         void setSearch(e.target.value);
       }}

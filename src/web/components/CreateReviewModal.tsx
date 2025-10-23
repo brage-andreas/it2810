@@ -131,19 +131,28 @@ export const CreateReviewModal = ({
             <Field>
               <Label>Spotify link</Label>
               <Description>Link to the Spotify track you want to review.</Description>
-              <Input placeholder="https://open.spotify.com/track/abc12..." {...form.register("spotifyUrl")} />
+              <Input
+                data-testid="spotify-url-input"
+                placeholder="https://open.spotify.com/track/abc12..."
+                {...form.register("spotifyUrl")}
+              />
               <ErrorMessage role="alert">{form.formState.errors.spotifyUrl?.message}</ErrorMessage>
             </Field>
 
             <Field>
               <Label>Review</Label>
-              <Textarea placeholder="Write your review here..." {...form.register("review")} />
+              <Textarea
+                data-testid="review-textarea"
+                placeholder="Write your review here..."
+                {...form.register("review")}
+              />
               <ErrorMessage role="alert">{form.formState.errors.review?.message}</ErrorMessage>
             </Field>
 
             <Field>
               <Label>Rating</Label>
               <Input
+                data-testid="rating-input"
                 placeholder="1-5"
                 type="number"
                 {...form.register("rating", { required: true, valueAsNumber: true })}

@@ -178,6 +178,7 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
           colorScheme.bg,
           colorScheme.border
         )}
+        data-testid="song-card-bottom-section"
       >
         <section className="flex flex-row gap-2 items-center">
           <IconStarFilled
