@@ -15,7 +15,15 @@ export interface SongRepository {
   findMany: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
 }
 
-type SongWithIncludes = Prisma.SongGetPayload<{ include: { songArtist: { include: { artist: true } } } }>;
+const SONG_INCLUDES = {
+  songArtist: {
+    include: {
+      artist: true,
+    },
+  },
+} satisfies Prisma.SongInclude;
+
+type SongWithIncludes = Prisma.SongGetPayload<{ include: typeof SONG_INCLUDES }>;
 
 function parseSong(song: SongWithIncludes): DbSong {
   const { date, songArtist, ...data } = song;
@@ -39,11 +47,10 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         skipDuplicates: true,
       });
 
-      const createSongArtistsArgs: Prisma.SongArtistCreateManyArgs = {
+      const createSongArtistsArgs: Prisma.SongArtistCreateManySongInputEnvelope = {
         data: artists.map((artist) => {
           return {
             artistId: artist.id,
-            songId: id,
           };
         }),
       };
@@ -60,13 +67,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
           thumbnailUrl: data.thumbnailUrl,
           title: data.title,
         },
-        include: {
-          songArtist: {
-            include: {
-              artist: true,
-            },
-          },
-        },
+        include: SONG_INCLUDES,
       });
 
       return parseSong(song);
@@ -74,13 +75,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
 
     findById: async (id) => {
       const song = await prisma.song.findUnique({
-        include: {
-          songArtist: {
-            include: {
-              artist: true,
-            },
-          },
-        },
+        include: SONG_INCLUDES,
         where: {
           id,
         },
@@ -98,22 +93,18 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
       const skip = page.after ? 1 : 0;
 
       const search = filter.searchTerm?.trim();
-      const title: Prisma.SongWhereInput["title"] | undefined = search
-        ? {
-            contains: search,
-            mode: "insensitive",
-          }
-        : undefined;
+      let title: Prisma.SongWhereInput["title"] | undefined = undefined;
+
+      if (search) {
+        title = {
+          contains: search,
+          mode: "insensitive",
+        };
+      }
 
       const songs = await prisma.song.findMany({
         cursor,
-        include: {
-          songArtist: {
-            include: {
-              artist: true,
-            },
-          },
-        },
+        include: SONG_INCLUDES,
         skip,
         take: page.first,
         where: {
