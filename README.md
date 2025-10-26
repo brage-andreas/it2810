@@ -80,6 +80,8 @@ This is where our backend is located. it contains all GraphQL-related code, data
   - `<module>-service.ts` contains business logic for the module
   - `<module>-repository.ts` contains database queries for the module
 
+![Flow diagram showing DDD-based project structure](https://i.imgur.com/OspqGJe.png)
+
 #### `src/web`
 
 This is where our frontend is located. It contains all the React components, pages and styling. We use Tailwind's CatalystUI as our component library, which you can find in `src/web/components/catalyst-ui/` (meaning that we did not write these components, but all other components are custom made by us).
