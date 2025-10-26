@@ -98,9 +98,7 @@ export type QuerySongArgs = {
 
 
 export type QuerySongsArgs = {
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  searchTerm?: InputMaybe<Scalars['String']['input']>;
+  input?: InputMaybe<SongsQueryInput>;
 };
 
 
@@ -146,6 +144,12 @@ export type SongWriteInput = {
   embedUrl: Scalars['String']['input'];
   thumbnailUrl: Scalars['String']['input'];
   title: Scalars['String']['input'];
+};
+
+export type SongsQueryInput = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  searchTerm?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Track = {
@@ -255,6 +259,7 @@ export type ResolversTypes = {
   Song: ResolverTypeWrapper<Song>;
   SongConnection: ResolverTypeWrapper<SongConnection>;
   SongWriteInput: SongWriteInput;
+  SongsQueryInput: SongsQueryInput;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Track: ResolverTypeWrapper<ResolversInterfaceTypes<ResolversTypes>['Track']>;
 };
@@ -278,6 +283,7 @@ export type ResolversParentTypes = {
   Song: Song;
   SongConnection: SongConnection;
   SongWriteInput: SongWriteInput;
+  SongsQueryInput: SongsQueryInput;
   String: Scalars['String']['output'];
   Track: ResolversInterfaceTypes<ResolversParentTypes>['Track'];
 };
@@ -312,7 +318,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType, RequireFields<QueryAverageRatingArgs, 'songId'>>;
   reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType, RequireFields<QueryReviewsArgs, 'songId'>>;
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
-  songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, RequireFields<QuerySongsArgs, 'after' | 'first'>>;
+  songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;
   spotifyTrack?: Resolver<Maybe<ResolversTypes['BaseSong']>, ParentType, ContextType, RequireFields<QuerySpotifyTrackArgs, 'trackUrl'>>;
 };
 

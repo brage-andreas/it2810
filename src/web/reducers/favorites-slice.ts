@@ -1,8 +1,8 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { type SongId } from "../../api/modules/song/song-types";
+import { type Song } from "../../types/client.ts";
 
 export interface FavoriteSlice {
-  ids: Array<SongId>;
+  ids: Array<Song["id"]>;
 }
 
 const initialState: FavoriteSlice = { ids: [] };
@@ -11,7 +11,7 @@ const favoriteSlice = createSlice({
   initialState,
   name: "favorite",
   reducers: {
-    toggleFavorite(state, action: PayloadAction<SongId>) {
+    toggleFavorite(state, action: PayloadAction<string>) {
       if (state.ids.includes(action.payload)) {
         state.ids = state.ids.filter((id) => {
           return id !== action.payload;

@@ -55,9 +55,15 @@ export const typeDefs = `#graphql
     pageInfo: PageInfo!
   }
 
+  input SongsQueryInput {
+    searchTerm: String
+    first: Int
+    after: String
+  }
+
   type Query {
     song(id: ID!): Song
-    songs(searchTerm: String, first: Int = 50, after: String = null): SongConnection!
+    songs(input: SongsQueryInput): SongConnection!
     reviews(songId: ID!): [Review!]!
     averageRating(songId: ID!): Float
     spotifyTrack(trackUrl: String!): BaseSong

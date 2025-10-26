@@ -3,6 +3,7 @@ import { makeExecutableSchema } from "@graphql-tools/schema";
 import { ApolloServer } from "@apollo/server";
 import { createContext, type Ctx } from "./modules/core.ts";
 import { resolvers } from "./modules/resolvers.ts";
+import { formatError } from "./modules/error.ts";
 import { typeDefs } from "./graphql-schema.ts";
 
 const schema = makeExecutableSchema({
@@ -10,7 +11,10 @@ const schema = makeExecutableSchema({
   typeDefs,
 });
 
-const server = new ApolloServer<Ctx>({ schema });
+const server = new ApolloServer<Ctx>({
+  formatError,
+  schema,
+});
 
 const { url } = await startStandaloneServer(server, {
   // eslint-disable-next-line @typescript-eslint/require-await

@@ -1,3 +1,3 @@
-import { type DbSong } from "../../modules/song/song-types.ts";
+import { type Song } from "../../modules/song/song-types.ts";
 
-export const songFixtures: Array<DbSong> = [];
+export const songFixtures: Array<Song> = [];

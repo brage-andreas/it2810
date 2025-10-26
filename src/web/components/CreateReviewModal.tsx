@@ -8,7 +8,6 @@ import { z } from "zod";
 import { type UseCreateReviewMutation, type UseCreateSongMutation } from "../client/mutations.ts";
 import { Description, ErrorMessage, Field, Label } from "../components/catalyst-ui/Fieldset";
 import { Dialog, DialogBody, DialogTitle } from "./catalyst-ui/Dialog";
-import { type SongId } from "../../api/modules/song/song-types.ts";
 import { Textarea } from "../components/catalyst-ui/Textarea";
 import { Button } from "../components/catalyst-ui/Button";
 import { Input } from "../components/catalyst-ui/Input";
@@ -31,7 +30,7 @@ interface Props {
   createSong: UseCreateSongMutation;
   isOpen?: boolean;
   onClose: () => void;
-  onSuccess?: (songId: SongId) => void;
+  onSuccess?: (songId: string) => void;
   spotifyUrlProp?: string;
 }
 
@@ -56,10 +55,27 @@ export const CreateReviewModal = ({
   });
 
   const [debouncedSpotifyUrl] = useDebounce(spotifyUrl, 300);
-  const [{ data }] = useQuery({
+  const [{ data, error, fetching }] = useQuery({
     ...queries.spotifyTrack(debouncedSpotifyUrl),
-    pause: !debouncedSpotifyUrl,
+    pause: !debouncedSpotifyUrl || form.formState.errors.spotifyUrl != null,
   });
+
+  useEffect(() => {
+    if (!debouncedSpotifyUrl) {
+      form.clearErrors("spotifyUrl");
+
+      return;
+    }
+
+    // Check if there are any VALIDATION errors from the Spotify query
+    if (error && !fetching) {
+      form.setError("spotifyUrl", { message: "Could not fetch track from Spotify. Please check the URL." });
+    } else {
+      form.clearErrors("spotifyUrl");
+      void form.trigger("spotifyUrl");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSpotifyUrl, error, fetching]);
 
   const [spotifyTrack, setSpotifyTrack] = useState(data?.spotifyTrack);
 

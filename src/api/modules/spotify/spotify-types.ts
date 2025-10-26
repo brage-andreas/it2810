@@ -1,4 +1,28 @@
 import z from "zod";
+import { SongIdSchema } from "../song/song-types.ts";
+
+// https://open.spotify.com/track/xxxxxxxxxxxxxxxxxxxxxx
+// https://open.spotify.com/track/xxxxxxxxxxxxxxxxxxxxxx?si=xxxxxxxxxxxxxxxx
+export const SpotifyTrackUrlSchema = z
+  .url()
+  .refine((url) => {
+    try {
+      const parsed = new URL(url);
+
+      if (parsed.hostname !== "open.spotify.com" || !parsed.pathname.startsWith("/track/")) {
+        return false;
+      }
+
+      const id = parsed.pathname.split("/")[2];
+
+      SongIdSchema.parse(id);
+
+      return true;
+    } catch {
+      return false;
+    }
+  }, "Invalid Spotify track URL")
+  .brand<"SpotifyTrackUrl">();
 
 // This is inferred from the __NEXT_DATA__ script in the Spotify embed page, so it may break if Spotify changes their
 // embed page implementation.
@@ -69,3 +93,4 @@ export const EmbedNextDataSchema = z
   .loose();
 
 export type EmbedNextData = z.infer<typeof EmbedNextDataSchema>;
+export type SpotifyTrackUrl = z.infer<typeof SpotifyTrackUrlSchema>;

@@ -1,11 +1,11 @@
 import DataLoader from "dataloader";
 import { type ReviewService } from "./review-service.ts";
 import { type SongId } from "../song/song-types.ts";
-import { type DbReview } from "./review-types.ts";
+import { type Review } from "./review-types.ts";
 
 export interface ReviewLoader {
   averageRatingBySongId: DataLoader<SongId, null | number>;
-  reviewsBySongId: DataLoader<SongId, Array<DbReview>>;
+  reviewsBySongId: DataLoader<SongId, Array<Review>>;
 }
 
 export function getReviewLoader(reviewService: ReviewService): ReviewLoader {

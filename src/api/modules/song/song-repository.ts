@@ -1,18 +1,11 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
-import {
-  type DbArtist,
-  type DbSong,
-  DbSongSchema,
-  type DbSongWrite,
-  type SongFilter,
-  type SongId,
-} from "./song-types.ts";
+import { type Artist, type Song, type SongFilter, type SongId, SongSchema, type SongWrite } from "./song-types.ts";
 import { type Page } from "../../../types/pagination.ts";
 
 export interface SongRepository {
-  create: (id: SongId, artists: Array<DbArtist>, data: DbSongWrite) => Promise<DbSong>;
-  findById: (id: SongId) => Promise<DbSong | null>;
-  findMany: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
+  create: (songId: SongId, artists: Array<Artist>, data: SongWrite) => Promise<Song>;
+  findById: (songId: SongId) => Promise<null | Song>;
+  findMany: (filter: SongFilter, page: Page) => Promise<Array<Song>>;
 }
 
 const SONG_INCLUDES = {
@@ -25,14 +18,14 @@ const SONG_INCLUDES = {
 
 type SongWithIncludes = Prisma.SongGetPayload<{ include: typeof SONG_INCLUDES }>;
 
-function parseSong(song: SongWithIncludes): DbSong {
+function parseSong(song: SongWithIncludes): Song {
   const { date, songArtist, ...data } = song;
 
   const artists = songArtist.map((sa) => {
     return sa.artist;
   });
 
-  return DbSongSchema.parse({
+  return SongSchema.parse({
     ...data,
     artists,
     date: date.toISOString(),

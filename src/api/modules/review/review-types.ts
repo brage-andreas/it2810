@@ -1,24 +1,25 @@
 import z from "zod";
-import { DbSongSchema } from "../song/song-types.ts";
+import { SongIdSchema } from "../song/song-types.ts";
 
-export const DbReviewSchema = z.object({
-  id: z.uuid(),
-  rating: z.number().min(1).max(5),
-  songId: DbSongSchema.shape.id,
-  text: z.string().max(1000).nullable(),
+export const ReviewIdSchema = z.uuid().brand<"ReviewId">();
+
+export const ReviewSchema = z.object({
+  id: ReviewIdSchema,
+  rating: z.int().min(1).max(5),
+  songId: SongIdSchema,
+  text: z.string().trim().max(1000).nullable(),
 });
 
-export const DbReviewWriteSchema = DbReviewSchema.pick({
+export const ReviewWriteSchema = ReviewSchema.pick({
   rating: true,
   text: true,
 });
 
-// For validating GraphQL input
 export const ReviewInputSchema = z.object({
-  data: DbReviewWriteSchema,
-  songId: DbReviewSchema.shape.songId,
+  data: ReviewWriteSchema,
+  songId: ReviewSchema.shape.songId,
 });
 
-export type DbReview = z.infer<typeof DbReviewSchema>;
-export type DbReviewWrite = z.infer<typeof DbReviewWriteSchema>;
-export type ReviewId = DbReview["id"];
+export type Review = z.infer<typeof ReviewSchema>;
+export type ReviewId = z.infer<typeof ReviewIdSchema>;
+export type ReviewWrite = z.infer<typeof ReviewWriteSchema>;

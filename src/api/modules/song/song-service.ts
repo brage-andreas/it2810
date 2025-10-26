@@ -1,34 +1,35 @@
-import { type DbArtist, type DbSong, type DbSongWrite, type SongFilter, type SongId } from "./song-types.ts";
+import { type Artist, type Song, type SongFilter, type SongId, type SongWrite } from "./song-types.ts";
 import { type SongRepository } from "./song-repository.ts";
 import { type Page } from "../../../types/pagination.ts";
+import { NotFoundError } from "../error.ts";
 
 export interface SongService {
-  create: (id: SongId, artists: Array<DbArtist>, data: DbSongWrite) => Promise<DbSong>;
-  findMany: (filter: SongFilter, page: Page) => Promise<Array<DbSong>>;
-  getById: (id: SongId) => Promise<DbSong>;
+  create: (songId: SongId, artists: Array<Artist>, data: SongWrite) => Promise<Song>;
+  findMany: (filter: SongFilter, page: Page) => Promise<Array<Song>>;
+  getById: (songId: SongId) => Promise<Song>;
 }
 
 export const getSongService = (songRepository: SongRepository): SongService => {
   return {
-    create: async (id, artists, data) => {
-      const exists = await songRepository.findById(id);
+    create: async (songId, artists, data) => {
+      const exists = await songRepository.findById(songId);
 
       if (exists) {
         return exists;
       }
 
-      return await songRepository.create(id, artists, data);
+      return await songRepository.create(songId, artists, data);
     },
 
     findMany: async (filter, page) => {
       return await songRepository.findMany(filter, page);
     },
 
-    getById: async (id) => {
-      const song = await songRepository.findById(id);
+    getById: async (songId) => {
+      const song = await songRepository.findById(songId);
 
       if (!song) {
-        throw new Error(`Song(ID=${id}) not found`);
+        throw new NotFoundError(`Song(ID=${songId}) not found`);
       }
 
       return song;

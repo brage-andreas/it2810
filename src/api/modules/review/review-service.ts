@@ -1,18 +1,26 @@
-import { type DbReview, type DbReviewWrite } from "./review-types.ts";
+import { type Review, type ReviewWrite } from "./review-types.ts";
+import { type SongRepository } from "../song/song-repository.ts";
 import { type ReviewRepository } from "./review-repository.ts";
 import { type SongId } from "../song/song-types.ts";
+import { NotFoundError } from "../error.ts";
 
 export interface ReviewService {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
   averageRatingsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, null | number>>;
-  create: (songId: SongId, data: DbReviewWrite) => Promise<DbReview>;
-  findBySongId: (songId: SongId) => Promise<Array<DbReview>>;
-  findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<DbReview>>>;
+  create: (songId: SongId, data: ReviewWrite) => Promise<Review>;
+  findBySongId: (songId: SongId) => Promise<Array<Review>>;
+  findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<Review>>>;
 }
 
-export const getReviewService = (reviewRepository: ReviewRepository): ReviewService => {
+export const getReviewService = (reviewRepository: ReviewRepository, songRepository: SongRepository): ReviewService => {
   return {
     averageRatingBySongId: async (songId) => {
+      const song = await songRepository.findById(songId);
+
+      if (!song) {
+        throw new NotFoundError(`Song(ID=${songId}) not found`);
+      }
+
       return await reviewRepository.averageRatingBySongId(songId);
     },
 
@@ -31,10 +39,22 @@ export const getReviewService = (reviewRepository: ReviewRepository): ReviewServ
     },
 
     create: async (songId, data) => {
+      const song = await songRepository.findById(songId);
+
+      if (!song) {
+        throw new NotFoundError(`Song(ID=${songId}) not found`);
+      }
+
       return await reviewRepository.create(songId, data);
     },
 
     findBySongId: async (songId) => {
+      const song = await songRepository.findById(songId);
+
+      if (!song) {
+        throw new NotFoundError(`Song(ID=${songId}) not found`);
+      }
+
       return await reviewRepository.findBySongId(songId);
     },
 

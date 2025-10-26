@@ -1,8 +1,10 @@
 import z from "zod";
 
-const PageSchema = z.object({
-    first: z.number(),
-    after: z.string().nullable()
-})
+export const getPageSchema = <T extends z.ZodType>(validator: T) => {
+  return z.object({
+    after: validator.nullable().default(null),
+    first: z.int().default(50),
+  });
+};
 
-export type Page = z.infer<typeof PageSchema>;
+export type Page<T extends z.ZodType = z.ZodString> = z.infer<ReturnType<typeof getPageSchema<T>>>;

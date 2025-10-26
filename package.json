@@ -17,7 +17,9 @@
     "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma",
     "migrate:reset": "prisma migrate reset --schema=./src/api/db/schema.prisma",
     "migrate:fixtures": "prisma migrate dev --schema=./src/api/db/schema.prisma && tsx src/api/db/fixtures/fixtures.ts",
-    "test": "vitest"
+    "test": "vitest",
+    "type-check": "tsc --noEmit --project tsconfig.app.json",
+    "precommit": "npm run lint:fix && npm run format && npm run type-check && npm run test"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",

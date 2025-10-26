@@ -1,12 +1,12 @@
 import { type PrismaClient } from "@prisma/client";
-import { type DbReview, DbReviewSchema, type DbReviewWrite, type ReviewId } from "./review-types.ts";
+import { type Review, type ReviewId, ReviewSchema, type ReviewWrite } from "./review-types.ts";
 import { type SongId } from "../song/song-types.ts";
 
 export interface ReviewRepository {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
-  create: (songId: SongId, data: DbReviewWrite) => Promise<DbReview>;
-  delete: (id: ReviewId) => Promise<DbReview | null>;
-  findBySongId: (songId: SongId) => Promise<Array<DbReview>>;
+  create: (songId: SongId, data: ReviewWrite) => Promise<Review>;
+  delete: (reviewId: ReviewId) => Promise<null | Review>;
+  findBySongId: (songId: SongId) => Promise<Array<Review>>;
 }
 
 export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
@@ -33,7 +33,7 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
         },
       });
 
-      return DbReviewSchema.parse(review);
+      return ReviewSchema.parse(review);
     },
 
     delete: async (id) => {
@@ -43,7 +43,7 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
         },
       });
 
-      return DbReviewSchema.parse(review);
+      return ReviewSchema.parse(review);
     },
 
     findBySongId: async (songId) => {
@@ -53,7 +53,7 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
         },
       });
 
-      return DbReviewSchema.array().parse(reviews);
+      return ReviewSchema.array().parse(reviews);
     },
   };
 };

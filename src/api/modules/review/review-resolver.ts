@@ -1,13 +1,17 @@
 import { type Resolvers } from "../../../types/resolvers.ts";
 import { ReviewInputSchema } from "./review-types.ts";
-import { type Ctx } from "../core.ts";
+import { SongIdSchema } from "../song/song-types.ts";
 
 export const Query: Resolvers["Query"] = {
-  averageRating: async (_: unknown, { songId }: { songId: string }, ctx: Ctx) => {
+  averageRating: async (_, input, ctx) => {
+    const songId = SongIdSchema.parse(input.songId);
+
     return await ctx.loader.review.averageRatingBySongId.load(songId);
   },
 
-  reviews: async (_: unknown, { songId }: { songId: string }, ctx: Ctx) => {
+  reviews: async (_, input, ctx) => {
+    const songId = SongIdSchema.parse(input.songId);
+
     return await ctx.loader.review.reviewsBySongId.load(songId);
   },
 };

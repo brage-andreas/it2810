@@ -11,7 +11,7 @@ export const createContext = () => {
   const reviewRepository = getReviewRepository(prisma);
 
   const songService = getSongService(songRepository);
-  const reviewService = getReviewService(reviewRepository);
+  const reviewService = getReviewService(reviewRepository, songRepository);
   const spotifyService = getSpotifyService();
 
   const service = {

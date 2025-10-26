@@ -1,12 +1,14 @@
+import { SongFilterInputSchema, SongIdSchema, SongInputSchema, SongSchema } from "./song-types.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
-import { SongInputSchema } from "./song-types.ts";
 
 export const Query: Resolvers["Query"] = {
   song: async (_, { id }, ctx) => {
+    const songId = SongIdSchema.parse(id);
+
     const [song, reviews, averageRating] = await Promise.all([
-      ctx.service.song.getById(id),
-      ctx.loader.review.reviewsBySongId.load(id),
-      ctx.loader.review.averageRatingBySongId.load(id),
+      ctx.service.song.getById(songId),
+      ctx.loader.review.reviewsBySongId.load(songId),
+      ctx.loader.review.averageRatingBySongId.load(songId),
     ]);
 
     return {
@@ -16,10 +18,12 @@ export const Query: Resolvers["Query"] = {
     };
   },
 
-  songs: async (_, options, ctx) => {
-    const searchTerm = options.searchTerm?.trim();
-    const after = options.after;
-    const first = options.first + 1;
+  songs: async (_, { input }, ctx) => {
+    const filter = SongFilterInputSchema.parse(input);
+
+    const searchTerm = filter.searchTerm?.trim();
+    const after = filter.after;
+    const first = filter.first + 1;
 
     const songs = await ctx.service.song.findMany({ searchTerm }, { after, first });
     const songIds = songs.map((song) => {
@@ -44,7 +48,7 @@ export const Query: Resolvers["Query"] = {
       };
     });
 
-    const endCursor = songs.length > 0 ? songs.at(-1)?.id : null;
+    const endCursor = songs.at(-1)?.id ?? null;
     const hasNextPage = songs.length > first;
 
     return {
@@ -67,10 +71,14 @@ export const Mutation: Resolvers["Mutation"] = {
 
 export const Song: Resolvers["Song"] = {
   averageRating: async (song, _args, ctx) => {
-    return await ctx.loader.review.averageRatingBySongId.load(song.id);
+    const { id: songId } = SongSchema.parse(song);
+
+    return await ctx.loader.review.averageRatingBySongId.load(songId);
   },
 
   reviews: async (song, _args, ctx) => {
-    return await ctx.loader.review.reviewsBySongId.load(song.id);
+    const { id: songId } = SongSchema.parse(song);
+
+    return await ctx.loader.review.reviewsBySongId.load(songId);
   },
 };
