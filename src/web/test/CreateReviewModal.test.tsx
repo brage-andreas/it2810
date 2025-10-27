@@ -1,23 +1,25 @@
+import "@testing-library/jest-dom/vitest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import "@testing-library/jest-dom/vitest";
 import { CreateReviewModal } from "../components/CreateReviewModal";
+import { type Song } from "../../types/client";
 
-const mockCreateSong = vi.fn();
 const mockCreateReview = vi.fn();
 const mockOnClose = vi.fn();
 
-const mockSpotifyTrack = vi.hoisted(() => {
-  return {
-    artists: ["Test Artist"],
-    embedUrl: "https://open.spotify.com/embed/track/spotify123",
-    id: "spotify123",
-    title: "Test Song",
-  };
-});
-
 const mockUseQuery = vi.fn();
+
+const mockSong: Song = {
+  artists: [],
+  averageRating: 4.5,
+  date: "2023-01-01",
+  embedUrl: "https://example.com/embed",
+  id: "1",
+  reviews: [],
+  thumbnailUrl: "https://example.com/thumbnail.jpg",
+  title: "Test Song",
+};
 
 vi.mock("urql", () => {
   return {
@@ -38,13 +40,7 @@ vi.mock("use-debounce", () => {
 
 const renderCreateReviewModal = (props = {}) => {
   return render(
-    <CreateReviewModal
-      createReview={mockCreateReview}
-      createSong={mockCreateSong}
-      isOpen
-      onClose={mockOnClose}
-      {...props}
-    />
+    <CreateReviewModal createReview={mockCreateReview} isOpen onClose={mockOnClose} {...props} song={mockSong} />
   );
 };
 
@@ -54,43 +50,27 @@ describe("CreateReviewModal", () => {
   });
 
   it("renders a default modal", () => {
-    mockUseQuery.mockReturnValue([{ data: { spotifyTrack: mockSpotifyTrack } }]);
     renderCreateReviewModal();
 
-    expect(screen.getByText("Create a review")).toBeInTheDocument();
-  });
-
-  it("displays Spotify track info when a valid URL is entered", async () => {
-    mockUseQuery.mockReturnValue([{ data: { spotifyTrack: mockSpotifyTrack } }]);
-    renderCreateReviewModal();
-
-    const spotifyInput = screen.getByTestId("spotify-url-input");
-    await userEvent.type(spotifyInput, "https://open.spotify.com/track/12345");
-
-    expect(screen.getByTitle(/Test song preview/i)).toBeInTheDocument();
+    expect(screen.getByText(`Review ${mockSong.title}`)).toBeInTheDocument();
   });
 
   it("calls create and close functions when the form is submitted", async () => {
-    mockUseQuery.mockReturnValue([{ data: { spotifyTrack: mockSpotifyTrack } }]);
     renderCreateReviewModal();
 
-    const spotifyInput = screen.getByTestId("spotify-url-input");
     const reviewTextArea = screen.getByTestId("review-textarea");
     const ratingInput = screen.getByTestId("rating-input");
     const submitButton = screen.getByRole("button", { name: /submit/i });
 
-    await userEvent.type(spotifyInput, "https://open.spotify.com/track/12345");
     await userEvent.type(reviewTextArea, "Great song!");
     await userEvent.type(ratingInput, "5");
     await userEvent.click(submitButton);
 
     // Verify that form is cleared after submission
-    expect(spotifyInput).toHaveValue("");
     expect(reviewTextArea).toHaveValue("");
     expect(ratingInput).toHaveValue(null);
 
     // Verify that the create functions and onClose were called
-    expect(mockCreateSong).toHaveBeenCalled();
     expect(mockCreateReview).toHaveBeenCalled();
     expect(mockOnClose).toHaveBeenCalled();
   });
@@ -101,24 +81,6 @@ describe("CreateReviewModal", () => {
     const submitButton = screen.getByRole("button", { name: /submit/i });
     await userEvent.click(submitButton);
 
-    expect(screen.getByText("Must be a valid URL")).toBeInTheDocument();
     expect(screen.getByText("Rating is required")).toBeInTheDocument();
-  });
-
-  it("shows an error for an invalid Spotify URL", async () => {
-    // If query doesn't return a track, the component sets an error
-    mockUseQuery.mockReturnValue([{ data: null }]);
-
-    renderCreateReviewModal();
-
-    const spotifyInput = screen.getByTestId("spotify-url-input");
-    const ratingInput = screen.getByTestId("rating-input");
-    const submitButton = screen.getByRole("button", { name: /submit/i });
-
-    await userEvent.type(spotifyInput, "https://invalid-url.com/track/12345");
-    await userEvent.type(ratingInput, "4");
-    await userEvent.click(submitButton);
-
-    expect(await screen.findByText("Invalid Spotify URL")).toBeInTheDocument();
   });
 });
