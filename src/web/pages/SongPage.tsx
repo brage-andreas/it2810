@@ -20,7 +20,6 @@ function SongPage() {
   const { id: songId } = useParams<{ id: string }>();
 
   const [{ data, error, fetching }] = useQuery(queries.song(songId ?? ""));
-  const [, createSong] = useMutation(mutations.createSong);
   const [, createReview] = useMutation(mutations.createReview);
 
   const dispatch = useDispatch();
@@ -82,12 +81,11 @@ function SongPage() {
 
       <CreateReviewModal
         createReview={createReview}
-        createSong={createSong}
         isOpen={isOpen}
         onClose={() => {
           return setIsOpen(false);
         }}
-        spotifyUrlProp={song.embedUrl}
+        song={song}
       />
       <div className="flex flex-row justify-between items-center mt-10">
         <Heading>Reviews</Heading>

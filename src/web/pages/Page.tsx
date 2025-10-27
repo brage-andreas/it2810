@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
-import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
+import { CreateSongModal } from "../components/CreateSongModal.tsx";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
@@ -21,7 +21,6 @@ function Page() {
   const [{ data, error, fetching }] = useQuery(queries.songs(filter, { after: cursor, first: 20 }));
 
   const [, createSong] = useMutation(mutations.createSong);
-  const [, createReview] = useMutation(mutations.createReview);
 
   const songs = data?.songs.nodes ?? [];
   const hasNextPage = data?.songs.pageInfo.hasNextPage ?? false;
@@ -61,9 +60,7 @@ function Page() {
   return (
     <div className="flex flex-col gap-4">
       <Heading level={1}>Rate Your Songs</Heading>
-
-      <CreateReviewModal
-        createReview={createReview}
+      <CreateSongModal
         createSong={createSong}
         isOpen={isOpen}
         onClose={() => {

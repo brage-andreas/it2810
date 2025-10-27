@@ -33,11 +33,11 @@ export function Dialog({
       />
 
       <div className="fixed inset-0 w-screen overflow-y-auto pt-6 sm:pt-0">
-        <div className="grid min-h-full grid-rows-[1fr_auto] justify-items-center sm:grid-rows-[1fr_auto_3fr] sm:p-4">
+        <div className="grid min-h-full justify-items-center grid-rows-[1fr_auto_3fr] p-4">
           <Headless.DialogPanel
             className={cn(
               sizes[size],
-              "row-start-2 w-full min-w-0 rounded-t-3xl bg-white p-(--gutter,className) shadow-lg ring-1 ring-zinc-950/10 [--gutter:--spacing(8)] sm:mb-auto sm:rounded-2xl dark:bg-zinc-900 dark:ring-white/10 forced-colors:outline",
+              "row-start-2 w-full min-w-0 bg-white p-(--gutter,className) shadow-lg ring-1 ring-zinc-950/10 [--gutter:--spacing(8)] sm:mb-auto rounded-2xl dark:bg-zinc-900 dark:ring-white/10 forced-colors:outline",
               "transition duration-100 will-change-transform data-closed:translate-y-12 data-closed:opacity-0 data-enter:ease-out data-leave:ease-in sm:data-closed:translate-y-0 sm:data-closed:data-enter:scale-95"
             )}
             transition
@@ -82,5 +82,30 @@ export function DialogTitle({
       {...props}
       className={cn("text-lg/6 font-semibold text-balance text-zinc-950 sm:text-base/6 dark:text-white", className)}
     />
+  );
+}
+
+export function DialogCloseButton({
+  className,
+  ...props
+}: Omit<Headless.CloseButtonProps, "as" | "className"> & { className?: string }) {
+  return (
+    <Headless.CloseButton
+      aria-label="Close"
+      className={cn("dark:text-white cursor-pointer hover:text-black/75 dark:hover:text-white/75", className)}
+      type="button"
+      {...props}
+    >
+      <svg
+        className="size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M6 18 18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </Headless.CloseButton>
   );
 }
