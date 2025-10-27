@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "lint:ci": "eslint . --max-warnings=0",
     "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "tsx watch src/api/server.ts",
     "dev:web": "vite",
@@ -19,7 +21,8 @@
     "migrate:fixtures": "prisma migrate dev --schema=./src/api/db/schema.prisma && tsx src/api/db/fixtures/fixtures.ts",
     "test": "vitest",
     "type-check": "tsc --noEmit --project tsconfig.app.json",
-    "precommit": "npm run lint:fix && npm run format && npm run type-check && npm run test"
+    "precommit": "lint-staged",
+    "prepare": "husky"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
@@ -74,7 +77,9 @@
     "eslint-plugin-unicorn": "^61.0.2",
     "globals": "^16.4.0",
     "graphql": "^16.11.0",
+    "husky": "^9.1.7",
     "jsdom": "^27.0.0",
+    "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
     "prisma": "^6.17.0",
     "tsx": "^4.20.6",
