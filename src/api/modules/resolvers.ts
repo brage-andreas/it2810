@@ -1,5 +1,6 @@
 import * as SpotifyResolverData from "./spotify/spotify-resolver.ts";
 import * as ReviewResolverData from "./review/review-resolver.ts";
+import * as ArtistResolverData from "./artist/artist-resolver.ts";
 import * as SongResolverData from "./song/song-resolver.ts";
 import { type Resolvers } from "../../types/resolvers.ts";
 
@@ -11,6 +12,7 @@ import { type Resolvers } from "../../types/resolvers.ts";
 const { Mutation: ReviewMutation, Query: ReviewQuery, ...ReviewResolver } = ReviewResolverData;
 const { Mutation: SongMutation, Query: SongQuery, ...SongResolver } = SongResolverData;
 const { Query: SpotifyTrackQuery, ...SpotifyTrackResolver } = SpotifyResolverData;
+const { Query: ArtistQuery, ...ArtistResolver } = ArtistResolverData;
 
 export const resolvers: Resolvers = {
   Mutation: {
@@ -18,10 +20,12 @@ export const resolvers: Resolvers = {
     ...SongMutation,
   },
   Query: {
+    ...ArtistQuery,
     ...ReviewQuery,
     ...SongQuery,
     ...SpotifyTrackQuery,
   },
+  ...ArtistResolver,
   ...ReviewResolver,
   ...SongResolver,
   ...SpotifyTrackResolver,

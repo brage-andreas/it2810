@@ -23,9 +23,21 @@ export type Artist = {
   name: Scalars['String']['output'];
 };
 
+export type ArtistConnection = {
+  __typename?: 'ArtistConnection';
+  nodes: Array<Artist>;
+  pageInfo: PageInfo;
+};
+
 export type ArtistWriteInput = {
   id: Scalars['String']['input'];
   name: Scalars['String']['input'];
+};
+
+export type ArtistsQueryInput = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  searchTerm?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type BaseSong = Track & {
@@ -74,11 +86,23 @@ export type PageInfo = {
 
 export type Query = {
   __typename?: 'Query';
+  artist?: Maybe<Artist>;
+  artists: ArtistConnection;
   averageRating?: Maybe<Scalars['Float']['output']>;
   reviews: Array<Review>;
   song?: Maybe<Song>;
   songs: SongConnection;
   spotifyTrack?: Maybe<BaseSong>;
+};
+
+
+export type QueryArtistArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryArtistsArgs = {
+  input?: InputMaybe<ArtistsQueryInput>;
 };
 
 
@@ -243,7 +267,9 @@ export type ResolversInterfaceTypes<_RefType extends Record<string, unknown>> = 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = {
   Artist: ResolverTypeWrapper<Artist>;
+  ArtistConnection: ResolverTypeWrapper<ArtistConnection>;
   ArtistWriteInput: ArtistWriteInput;
+  ArtistsQueryInput: ArtistsQueryInput;
   BaseSong: ResolverTypeWrapper<BaseSong>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   CreateReviewInput: CreateReviewInput;
@@ -267,7 +293,9 @@ export type ResolversTypes = {
 /** Mapping between all available schema types and the resolvers parents */
 export type ResolversParentTypes = {
   Artist: Artist;
+  ArtistConnection: ArtistConnection;
   ArtistWriteInput: ArtistWriteInput;
+  ArtistsQueryInput: ArtistsQueryInput;
   BaseSong: BaseSong;
   Boolean: Scalars['Boolean']['output'];
   CreateReviewInput: CreateReviewInput;
@@ -293,6 +321,11 @@ export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParen
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 
+export type ArtistConnectionResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['ArtistConnection'] = ResolversParentTypes['ArtistConnection']> = {
+  nodes?: Resolver<Array<ResolversTypes['Artist']>, ParentType, ContextType>;
+  pageInfo?: Resolver<ResolversTypes['PageInfo'], ParentType, ContextType>;
+};
+
 export type BaseSongResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['BaseSong'] = ResolversParentTypes['BaseSong']> = {
   artists?: Resolver<Array<ResolversTypes['Artist']>, ParentType, ContextType>;
   audioPreviewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -315,6 +348,8 @@ export type PageInfoResolvers<ContextType = Ctx, ParentType extends ResolversPar
 };
 
 export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
+  artist?: Resolver<Maybe<ResolversTypes['Artist']>, ParentType, ContextType, RequireFields<QueryArtistArgs, 'id'>>;
+  artists?: Resolver<ResolversTypes['ArtistConnection'], ParentType, ContextType, Partial<QueryArtistsArgs>>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType, RequireFields<QueryAverageRatingArgs, 'songId'>>;
   reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType, RequireFields<QueryReviewsArgs, 'songId'>>;
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
@@ -353,6 +388,7 @@ export type TrackResolvers<ContextType = Ctx, ParentType extends ResolversParent
 
 export type Resolvers<ContextType = Ctx> = {
   Artist?: ArtistResolvers<ContextType>;
+  ArtistConnection?: ArtistConnectionResolvers<ContextType>;
   BaseSong?: BaseSongResolvers<ContextType>;
   Mutation?: MutationResolvers<ContextType>;
   PageInfo?: PageInfoResolvers<ContextType>;

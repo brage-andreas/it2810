@@ -1,6 +1,7 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
-import { type Artist, type Song, type SongFilter, type SongId, SongSchema, type SongWrite } from "./song-types.ts";
+import { type Song, type SongFilter, type SongId, SongSchema, type SongWrite } from "./song-types.ts";
 import { type Page } from "../../../types/pagination.ts";
+import { type Artist } from "../artist/artist-types.ts";
 
 export interface SongRepository {
   create: (songId: SongId, artists: Array<Artist>, data: SongWrite) => Promise<Song>;

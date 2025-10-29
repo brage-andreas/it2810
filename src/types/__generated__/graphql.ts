@@ -22,9 +22,21 @@ export type Artist = {
   name: Scalars['String']['output'];
 };
 
+export type ArtistConnection = {
+  __typename?: 'ArtistConnection';
+  nodes: Array<Artist>;
+  pageInfo: PageInfo;
+};
+
 export type ArtistWriteInput = {
   id: Scalars['String']['input'];
   name: Scalars['String']['input'];
+};
+
+export type ArtistsQueryInput = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  searchTerm?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type BaseSong = Track & {
@@ -73,11 +85,23 @@ export type PageInfo = {
 
 export type Query = {
   __typename?: 'Query';
+  artist?: Maybe<Artist>;
+  artists: ArtistConnection;
   averageRating?: Maybe<Scalars['Float']['output']>;
   reviews: Array<Review>;
   song?: Maybe<Song>;
   songs: SongConnection;
   spotifyTrack?: Maybe<BaseSong>;
+};
+
+
+export type QueryArtistArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryArtistsArgs = {
+  input?: InputMaybe<ArtistsQueryInput>;
 };
 
 

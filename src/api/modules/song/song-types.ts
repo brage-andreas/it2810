@@ -1,18 +1,12 @@
 import z from "zod";
 import { getPageSchema } from "../../../types/pagination.ts";
-
-export const ArtistIdSchema = z.string().brand<"ArtistId">();
+import { ArtistSchema } from "../artist/artist-types.ts";
 
 export const SongIdSchema = z
   .string()
   .regex(/^[A-Za-z0-9]{22}$/)
   .length(22)
   .brand<"SongId">();
-
-export const ArtistSchema = z.object({
-  id: ArtistIdSchema,
-  name: z.string().min(1).max(255),
-});
 
 export const SongSchema = z.object({
   artists: ArtistSchema.array(),
@@ -49,8 +43,6 @@ export const SongFilterInputSchema = SongPageSchema.extend(SongFilterSchema.shap
     ...SongPageSchema.parse({}),
     ...SongFilterSchema.parse({}),
   });
-
-export type Artist = z.infer<typeof ArtistSchema>;
 export type Song = z.infer<typeof SongSchema>;
 export type SongFilter = z.infer<typeof SongFilterSchema>;
 export type SongId = z.infer<typeof SongIdSchema>;

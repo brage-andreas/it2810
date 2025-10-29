@@ -61,7 +61,20 @@ export const typeDefs = `#graphql
     after: String
   }
 
+  type ArtistConnection {
+    nodes: [Artist!]!
+    pageInfo: PageInfo!
+  }
+
+  input ArtistsQueryInput {
+    searchTerm: String
+    first: Int
+    after: String
+  }
+
   type Query {
+    artist(id: ID!): Artist
+    artists(input: ArtistsQueryInput): ArtistConnection!
     song(id: ID!): Song
     songs(input: SongsQueryInput): SongConnection!
     reviews(songId: ID!): [Review!]!

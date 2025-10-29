@@ -1,6 +1,7 @@
-import { type Artist, type Song, type SongFilter, type SongId, type SongWrite } from "./song-types.ts";
+import { type Song, type SongFilter, type SongId, type SongWrite } from "./song-types.ts";
 import { type SongRepository } from "./song-repository.ts";
 import { type Page } from "../../../types/pagination.ts";
+import { type Artist } from "../artist/artist-types.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface SongService {
