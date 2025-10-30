@@ -172,7 +172,8 @@ export const Button = forwardRef(
   ({ children, className, color, outline, plain, ...props }: ButtonProps, ref: React.ForwardedRef<HTMLElement>) => {
     const classes = cn(
       styles.base,
-      outline ? styles.outline : plain ? styles.plain : cn(styles.solid, styles.colors[color ?? "dark/zinc"], className)
+      outline ? styles.outline : plain ? styles.plain : cn(styles.solid, styles.colors[color ?? "dark/zinc"]),
+      className
     );
 
     return typeof props.href === "string" ? (

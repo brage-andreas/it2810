@@ -27,6 +27,7 @@
   "dependencies": {
     "@apollo/server": "^5.0.0",
     "@fontsource/inter": "^5.2.8",
+    "@fontsource/lacquer": "^5.2.8",
     "@graphql-codegen/typescript-resolvers": "^5.1.0",
     "@headlessui/react": "^2.2.9",
     "@hookform/resolvers": "^5.2.2",
@@ -47,6 +48,7 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-hook-form": "^7.63.0",
+    "react-parallax-tilt": "^1.7.311",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.9.3",
     "redux-persist": "^6.0.0",

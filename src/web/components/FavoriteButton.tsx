@@ -5,21 +5,25 @@ import { cn } from "../utils/cn.ts";
 interface Props {
   className?: string;
   isFavorite: boolean;
-  toggle: () => void;
+  onClick?: () => void;
+  size?: number | string;
+  span?: boolean;
 }
 
-export const FavoriteButton = ({ className, isFavorite, toggle }: Props) => {
+export const FavoriteButton = ({ className, isFavorite, onClick, size = "1.2em", span }: Props) => {
+  const Element = span ? "span" : Button;
+
   return (
-    <Button
+    <Element
       className={cn("p-1 text-amber-700 cursor-pointer", className)}
-      onClick={toggle}
+      onClick={onClick}
       title={isFavorite ? "Remove from favorites" : "Add to favorites"}
     >
       {isFavorite ? (
-        <IconHeartFilled className="text-red-500" size="1.2em" />
+        <IconHeartFilled className="text-red-500" size={size} />
       ) : (
-        <IconHeart className="text-gray-600/75" size="1.2em" stroke={2.25} />
+        <IconHeart className="text-zinc-500" size={size} stroke={2.25} />
       )}
-    </Button>
+    </Element>
   );
 };

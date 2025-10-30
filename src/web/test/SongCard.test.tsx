@@ -4,6 +4,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
+import { ReviewColors } from "../utils/review-colors.ts";
 import { SongCard } from "../components/SongCard";
 
 export const mockStore = configureStore({
@@ -50,9 +51,9 @@ describe("SongCard", () => {
 
   it("cards with one or less review has default color", () => {
     const card = screen.getByTestId("song-card-bottom-section");
-    expect(card).toHaveClass("bg-zinc-600/10");
+    expect(card).toHaveClass(ReviewColors.None.bg);
     const ratingElement = screen.getByText("4.5");
-    expect(ratingElement).toHaveClass("text-zinc-700");
+    expect(ratingElement).toHaveClass(ReviewColors.None.text);
 
     cleanup();
 
@@ -83,9 +84,9 @@ describe("SongCard", () => {
     );
 
     const cardWithOneReview = screen.getByTestId("song-card-bottom-section");
-    expect(cardWithOneReview).toHaveClass("bg-zinc-600/10");
+    expect(cardWithOneReview).toHaveClass(ReviewColors.None.bg);
     const ratingElementWithOneReview = screen.getByText("5.0");
-    expect(ratingElementWithOneReview).toHaveClass("text-zinc-700");
+    expect(ratingElementWithOneReview).toHaveClass(ReviewColors.None.text);
   });
 
   it("cards with multiple reviews has highlighted color", () => {
@@ -124,8 +125,8 @@ describe("SongCard", () => {
     );
 
     const cardWithMultipleReviews = screen.getByTestId("song-card-bottom-section");
-    expect(cardWithMultipleReviews).toHaveClass("bg-emerald-500/5");
+    expect(cardWithMultipleReviews).toHaveClass(ReviewColors.MostlyPositive.bg);
     const ratingElementWithMultipleReviews = screen.getByText("4.0");
-    expect(ratingElementWithMultipleReviews).toHaveClass("text-emerald-700");
+    expect(ratingElementWithMultipleReviews).toHaveClass(ReviewColors.MostlyPositive.text);
   });
 });

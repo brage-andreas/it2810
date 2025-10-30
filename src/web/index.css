@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource/inter";
+@import "@fontsource/lacquer";
 
 @layer base {
   :root {
@@ -9,15 +10,91 @@
   html,
   body {
     font-family: var(--font-sans);
-    color: oklch(14.1% 0.005 285.823); /* tailwind zinc-950 */
+  }
+
+  .animate-bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(40, 10, 90, 1) 0%,
+      rgba(20, 18, 50, 1) 35%,
+      rgba(30, 3, 60, 1) 100%
+    );
+    overflow: hidden;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: rgb(8, 6, 20);
+
+    pointer-events: none;
+  }
+
+  .bg-blob {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 9999px;
+    filter: blur(80px);
+    mix-blend-mode: screen;
+    opacity: 0.5;
+    will-change: transform, opacity;
+  }
+
+  /* purple blob */
+  .bg-blob-a {
+    background: radial-gradient(circle at 30% 30%, rgba(180, 70, 255, 0.6) 0%, rgba(90, 0, 140, 0) 70%);
+    animation: blobMoveA 20s ease-in-out infinite;
+    left: -20vmax;
+    top: -10vmax;
+  }
+
+  /* pink/magenta blob */
+  .bg-blob-b {
+    background: radial-gradient(circle at 30% 30%, rgba(255, 60, 200, 0.4) 0%, rgba(120, 0, 90, 0) 70%);
+    animation: blobMoveB 28s ease-in-out infinite;
+    right: -15vmax;
+    bottom: -15vmax;
   }
 }
 
-/* This overrides the dark mode selector >:] */
-@custom-variant dark (&:where(.___never_dark___));
+/* This overrides the dark mode selector and makes it always select */
+@custom-variant dark (&);
 
 @theme {
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Times New Roman", serif;
   --font-mono: Consolas, monospace;
+  --font-sedgwick-ave: "Sedgwick Ave Display", cursive;
+  --font-lacquer: "Lacquer", cursive;
+}
+
+@keyframes blobMoveA {
+  0% {
+    transform: translate3d(-10%, -5%, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(5%, 10%, 0) scale(1.1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-10%, -5%, 0) scale(1);
+    opacity: 0.4;
+  }
+}
+
+@keyframes blobMoveB {
+  0% {
+    transform: translate3d(10%, 0%, 0) scale(1.1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-5%, -10%, 0) scale(0.9);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(10%, 0%, 0) scale(1.1);
+    opacity: 0.25;
+  }
 }

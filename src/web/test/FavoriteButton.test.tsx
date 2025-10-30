@@ -19,7 +19,7 @@ describe("FavoriteButton", () => {
     render(
       <FavoriteButton
         isFavorite={false}
-        toggle={() => {
+        onClick={() => {
           /* empty */
         }}
       />
@@ -34,7 +34,7 @@ describe("FavoriteButton", () => {
     render(
       <FavoriteButton
         isFavorite={true}
-        toggle={() => {
+        onClick={() => {
           /* empty */
         }}
       />
@@ -47,7 +47,7 @@ describe("FavoriteButton", () => {
 
   it("calls toggle when clicked", () => {
     const toggleMock = vi.fn();
-    render(<FavoriteButton isFavorite={false} toggle={toggleMock} />);
+    render(<FavoriteButton isFavorite={false} onClick={toggleMock} />);
 
     const button = screen.getByRole("button", { name: /add to favorites/i });
     fireEvent.click(button);

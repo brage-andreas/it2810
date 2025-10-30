@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { CreateSongModal } from "../components/CreateSongModal.tsx";
-import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import { SongSearch } from "../components/SongSearch.tsx";
@@ -58,8 +57,7 @@ function Page() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Heading level={1}>Rate Your Songs</Heading>
+    <div className="flex flex-col gap-8">
       <CreateSongModal
         createSong={createSong}
         isOpen={isOpen}
@@ -86,17 +84,17 @@ function Page() {
         />
         <Button
           className="shrink-0"
-          color="blue"
           onClick={() => {
             return setIsOpen(true);
           }}
+          plain
         >
           Add song
         </Button>
       </div>
 
       {songs.length > 0 ? (
-        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
           {songs.map((song) => {
             return <SongCard fill key={song.id} song={song} />;
           })}

@@ -1,14 +1,19 @@
+import { IconArrowLeft, IconCalendarEventFilled, IconPlus, IconStarFilled } from "@tabler/icons-react";
+import { Button as UnstyledButton } from "@headlessui/react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
+import { enGB } from "date-fns/locale";
 import { format } from "date-fns";
 import { useState } from "react";
-import { Heading, Subheading } from "../components/catalyst-ui/Heading.tsx";
 import { CreateReviewModal } from "../components/CreateReviewModal.tsx";
+import { Text, TextLink } from "../components/catalyst-ui/Text.tsx";
 import { FavoriteButton } from "../components/FavoriteButton.tsx";
+import { getReviewColorScheme } from "../utils/review-colors.ts";
+import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { Button } from "../components/catalyst-ui/Button.tsx";
-import { Text } from "../components/catalyst-ui/Text.tsx";
+import AudioPlayer from "../components/AudioPlayer.tsx";
 import ReviewCard from "../components/ReviewCard.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
@@ -41,41 +46,72 @@ function SongPage() {
     return <Text>Song not found.</Text>;
   }
 
+  const colors = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
+
+  const released = format(song.date, "MMMM do yyyy", { locale: enGB });
+
   return (
-    <section>
-      <Link className="underline mb-4 inline-block" to="/">
-        Return to songs
-      </Link>
-      <div className="flex sm:flex-row flex-col row-1 gap-4 pb-10 bg-white rounded-md p-6 shadow-sm">
+    <section className="flex flex-col gap-8">
+      <TextLink className="inline-flex items-center gap-2 text-sm dark:text-zinc-400 data-hover:text-white" href="/">
+        <IconArrowLeft size={16} /> Return to songs
+      </TextLink>
+
+      <div
+        className={cn(
+          "bg-white/5 border border-white/10",
+          colors.bg,
+          "flex sm:flex-row flex-col p-4 gap-4 sm:gap-6 rounded-2xl"
+        )}
+      >
         <img
           alt={`Album cover for ${song.title}`}
-          className={cn("aspect-square object-cover rounded-md size-32")}
+          className={cn("aspect-square object-cover rounded-md size-60")}
           src={song.thumbnailUrl}
         />
-        <div className="flex flex-2 flex-col justify-between">
-          <div>
-            <Heading>{song.title}</Heading>
-            <span>
-              {song.artists.map((artist) => {
-                return <Subheading key={artist.id}>{artist.name} </Subheading>;
-              })}
-            </span>
-            <Subheading level={4}>{format(song.date, "d. MMMM yyyy")}</Subheading>
+
+        <div className="flex flex-col gap-3">
+          <Heading className="text-2xl">{song.title}</Heading>
+
+          <div className="flex flex-row flex-wrap gap-3">
+            <Text className="text-base">Song by</Text>
+
+            {song.artists.map((artist) => {
+              return (
+                <Link className="group flex flex-row gap-2 items-center" key={artist.id} to="#">
+                  <div aria-label="Artist picture placeholder" className="h-6 w-6 rounded-full bg-zinc-500" />
+                  <Text className="group-hover:text-white text-base">{artist.name}</Text>
+                </Link>
+              );
+            })}
           </div>
+
+          <div className={cn("flex flex-row items-center gap-2", colors.dimmed)}>
+            <IconCalendarEventFilled className="text-zinc-400" size={16} />
+            <Text>Released {released}</Text>
+          </div>
+
           {song.averageRating ? (
-            <div className="justify-self-end">
-              <Text>Average score {Math.round(song.averageRating * 100) / 100}/5 🔥</Text>
+            <div className="flex flex-row items-center gap-2">
+              <IconStarFilled className="text-amber-400" size={16} />
+              <Text className={colors.dimmed}>
+                <span className={colors.text}>{song.averageRating.toFixed(1)}</span> of 5 stars
+              </Text>
             </div>
           ) : (
             <Text>No reviews yet</Text>
           )}
-          <FavoriteButton
-            className="w-fit mt-2"
-            isFavorite={isFavorite}
-            toggle={() => {
+
+          <UnstyledButton
+            className="group flex flex-row w-fit p-1.5 -m-1.5 items-center gap-2 hover:cursor-pointer"
+            onClick={() => {
               dispatch(toggleFavorite(song.id));
             }}
-          />
+          >
+            <FavoriteButton className="p-0" isFavorite={isFavorite} size={16} span />
+            <Text className="group-hover:text-white">{isFavorite ? "Remove from favorites" : "Add to favorites"}</Text>
+          </UnstyledButton>
+
+          {song.audioPreviewUrl && <AudioPlayer src={song.audioPreviewUrl} />}
         </div>
       </div>
 
@@ -87,23 +123,29 @@ function SongPage() {
         }}
         song={song}
       />
-      <div className="flex flex-row justify-between items-center mt-10">
-        <Heading>Reviews</Heading>
-        <Button
-          className="h-9"
-          color="blue"
-          onClick={() => {
-            return setIsOpen(true);
-          }}
-        >
-          Write a review
-        </Button>
-      </div>
-      <div className="mt-4 flex flex-col gap-4">
-        {song.reviews.map((review) => {
-          return <ReviewCard key={review.id} review={review} />;
-        })}
-      </div>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-row justify-between items-center">
+          <Heading className="text-xl dark:text-zinc-400">Reviews</Heading>
+
+          <Button
+            className="flex flex-row items-center gap-2"
+            onClick={() => {
+              return setIsOpen(true);
+            }}
+            plain
+          >
+            <IconPlus size="1.33em" />
+            Write a review
+          </Button>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          {song.reviews.map((review) => {
+            return <ReviewCard key={review.id} review={review} />;
+          })}
+        </div>
+      </section>
     </section>
   );
 }
