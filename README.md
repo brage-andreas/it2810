@@ -106,6 +106,13 @@ This section is meant to cover the tools we as a group have chosen to use, and w
 - **Redux:** We chose specifically Redux as it is the go-to state management library for React, similar to PostgreSQL for databases.
 - **Apollo Server:** A popular GraphQL server implementation. We chose this because of its ease of use. As a group, we do not have much prior experience with GraphQL servers, so we did not have any strong preferences.
 
+## Sustainability measures
+
+- To reduce the number of pages loaded, we ensured that users can reach any page on our site from any other page with just one or two clicks. We also focused on a simple design without superfluous content, making it easier for users to find what they are looking for on the first try. This approach reduces unnecessary data transmissions and makes the product more sustainable.
+- We decided on a simple dark theme with a limited color palette. This reduces electricity usage by requiring screens to emit less light and also decreases the overall file size of the page.
+- The Spotify API uses content delivery networks for data delivery. This means that the data fetched from the API is delivered from a point closer to the user. This reduces long distance data transmissions across the network, and is therefore a more sustainable choice for our API than other options.
+- To reduce data transmission, we limit how much content is displayed on each page by using pagination. This ensures that only the data required for the current view is loaded initially, and additional content is fetched only when the user opts to see more.
+
 ## Use of AI
 
 We have not used any AI tools to write code or text in this project. We have used AI tools to help brainstorm approaches to problems and to get suggestions/help with debugging code. If we do write code using AI tools, we will clearly mark it in the relevant sections of the code. We chose this route to ensure that we fully understand our codebase and discourage shortcuts that may lead to technical debt in the future.
