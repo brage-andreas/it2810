@@ -14,6 +14,8 @@ export function Combobox<T>({
   filter,
   options,
   placeholder,
+  controlledQuery,
+  onQueryChange,
   ...props
 }: Omit<Headless.ComboboxProps<T, false>, "as" | "children" | "multiple"> & {
   "aria-label"?: string;
@@ -24,6 +26,8 @@ export function Combobox<T>({
   "filter"?: (value: T, query: string) => boolean;
   "options": Array<T>;
   "placeholder"?: string;
+  "controlledQuery"?: string;
+  "onQueryChange"?: (query: string) => void;
 } & { anchor?: "bottom" | "top" }) {
   const [query, setQuery] = useState("");
 
@@ -39,7 +43,7 @@ export function Combobox<T>({
       {...props}
       multiple={false}
       onClose={() => {
-        return setQuery("");
+        return onQueryChange ? onQueryChange("") : setQuery("");
       }}
       virtual={{ options: filteredOptions }}
     >
@@ -90,7 +94,7 @@ export function Combobox<T>({
             return displayValue(option) ?? "";
           }}
           onChange={(event) => {
-            return setQuery(event.target.value);
+            return onQueryChange ? onQueryChange(event.target.value) : setQuery(event.target.value);
           }}
           placeholder={placeholder}
         />

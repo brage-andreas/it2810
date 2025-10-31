@@ -19,6 +19,7 @@ type Documents = {
     "\n    query Query($input: SongsQueryInput!) {\n      songs(input: $input) {\n        nodes {\n          id\n          artists {\n            id\n            name\n            imageUrl\n          }\n          audioPreviewUrl\n          date\n          embedUrl\n          thumbnailUrl\n          title\n\n          averageRating\n          reviews {\n            id\n            songId\n            rating\n            text\n          }\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  ": typeof types.QueryDocument,
     "\n    query Song($songId: ID!) {\n      song(id: $songId) {\n        id\n        artists {\n          id\n          name\n          imageUrl\n        }\n        audioPreviewUrl\n        date\n        embedUrl\n        thumbnailUrl\n        title\n\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  ": typeof types.SongDocument,
     "\n    query SpotifyTrack($trackUrl: String!) {\n      spotifyTrack(trackUrl: $trackUrl) {\n        id\n        artists {\n          id\n          name\n          imageUrl\n        }\n        audioPreviewUrl\n        date\n        embedUrl\n        thumbnailUrl\n        title\n      }\n    }\n  ": typeof types.SpotifyTrackDocument,
+    "\n    query Artists($input: ArtistsQueryInput!) {\n      artists(input: $input) {\n        nodes {\n          id\n          name\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  ": typeof types.ArtistsDocument,
 };
 const documents: Documents = {
     "\n  mutation CreateSong($input: CreateSongInput!) {\n    createSong(input: $input) {\n      id\n      artists {\n        id\n        name\n        imageUrl\n      }\n      audioPreviewUrl\n      embedUrl\n      thumbnailUrl\n      title\n      date\n    }\n  }\n": types.CreateSongDocument,
@@ -26,6 +27,7 @@ const documents: Documents = {
     "\n    query Query($input: SongsQueryInput!) {\n      songs(input: $input) {\n        nodes {\n          id\n          artists {\n            id\n            name\n            imageUrl\n          }\n          audioPreviewUrl\n          date\n          embedUrl\n          thumbnailUrl\n          title\n\n          averageRating\n          reviews {\n            id\n            songId\n            rating\n            text\n          }\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  ": types.QueryDocument,
     "\n    query Song($songId: ID!) {\n      song(id: $songId) {\n        id\n        artists {\n          id\n          name\n          imageUrl\n        }\n        audioPreviewUrl\n        date\n        embedUrl\n        thumbnailUrl\n        title\n\n        averageRating\n        reviews {\n          id\n          songId\n          rating\n          text\n        }\n      }\n    }\n  ": types.SongDocument,
     "\n    query SpotifyTrack($trackUrl: String!) {\n      spotifyTrack(trackUrl: $trackUrl) {\n        id\n        artists {\n          id\n          name\n          imageUrl\n        }\n        audioPreviewUrl\n        date\n        embedUrl\n        thumbnailUrl\n        title\n      }\n    }\n  ": types.SpotifyTrackDocument,
+    "\n    query Artists($input: ArtistsQueryInput!) {\n      artists(input: $input) {\n        nodes {\n          id\n          name\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  ": types.ArtistsDocument,
 };
 
 /**
@@ -62,6 +64,10 @@ export function graphql(source: "\n    query Song($songId: ID!) {\n      song(id
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n    query SpotifyTrack($trackUrl: String!) {\n      spotifyTrack(trackUrl: $trackUrl) {\n        id\n        artists {\n          id\n          name\n          imageUrl\n        }\n        audioPreviewUrl\n        date\n        embedUrl\n        thumbnailUrl\n        title\n      }\n    }\n  "): (typeof documents)["\n    query SpotifyTrack($trackUrl: String!) {\n      spotifyTrack(trackUrl: $trackUrl) {\n        id\n        artists {\n          id\n          name\n          imageUrl\n        }\n        audioPreviewUrl\n        date\n        embedUrl\n        thumbnailUrl\n        title\n      }\n    }\n  "];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    query Artists($input: ArtistsQueryInput!) {\n      artists(input: $input) {\n        nodes {\n          id\n          name\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  "): (typeof documents)["\n    query Artists($input: ArtistsQueryInput!) {\n      artists(input: $input) {\n        nodes {\n          id\n          name\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n  "];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

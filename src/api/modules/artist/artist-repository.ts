@@ -43,6 +43,9 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
 
       const artists = await prisma.artist.findMany({
         cursor,
+        orderBy: {
+          name: "asc",
+        },
         skip,
         take: page.first,
         where: {

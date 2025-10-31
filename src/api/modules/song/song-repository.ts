@@ -37,7 +37,12 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
   return {
     create: async (id, artists, data) => {
       await prisma.artist.createMany({
-        data: artists,
+        data: artists.map((artist) => {
+          return {
+            ...artist,
+            imageUrl: "",
+          };
+        }),
         skipDuplicates: true,
       });
 
@@ -96,12 +101,52 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         };
       }
 
+      let songArtist: Prisma.SongWhereInput["songArtist"] | undefined = undefined;
+
+      if (filter.artistIds) {
+        songArtist = {
+          some: {
+            artistId: {
+              in: filter.artistIds,
+            },
+          },
+        };
+      }
+
+      let orderBy: Prisma.SongOrderByWithRelationInput | undefined = undefined;
+
+      if (filter.orderBy) {
+        const direction = filter.orderDirection ?? "asc";
+
+        switch (filter.orderBy) {
+          case "date": {
+            orderBy = {
+              date: direction,
+            };
+
+            break;
+          }
+
+          case "reviewCount": {
+            orderBy = {
+              reviews: {
+                _count: direction,
+              },
+            };
+
+            break;
+          }
+        }
+      }
+
       const songs = await prisma.song.findMany({
         cursor,
         include: SONG_INCLUDES,
+        orderBy,
         skip,
         take: page.first,
         where: {
+          songArtist,
           title,
         },
       });

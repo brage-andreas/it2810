@@ -58,6 +58,9 @@ export const typeDefs = `#graphql
 
   input SongsQueryInput {
     searchTerm: String
+    artistIds: [ID!]
+    orderBy: String
+    orderDirection: String
     first: Int
     after: String
   }

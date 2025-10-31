@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { CreateSongModal } from "../components/CreateSongModal.tsx";
+import { ArtistCombobox } from "../components/ArtistCombobox.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import { SongSearch } from "../components/SongSearch.tsx";
 import { SongCard } from "../components/SongCard.tsx";
+import { SongSort } from "../components/SongSort.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
 
@@ -72,18 +74,40 @@ function Page() {
       />
 
       <div className="flex flex-row gap-3">
-        <SongSearch
-          onChange={(values) => {
-            return setFilter((prev) => {
-              return {
-                ...prev,
-                searchTerm: values,
-              };
-            });
-          }}
-        />
+        <div className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
+          <SongSearch
+            onChange={(values) => {
+              return setFilter((prev) => {
+                return {
+                  ...prev,
+                  searchTerm: values,
+                };
+              });
+            }}
+          />
+          <ArtistCombobox
+            onChange={(artistId) => {
+              return setFilter((prev) => {
+                return {
+                  ...prev,
+                  artistIds: artistId ? [artistId] : undefined,
+                };
+              });
+            }}
+          />
+          <SongSort
+            onChange={(orderBy) => {
+              return setFilter((prev) => {
+                return {
+                  ...prev,
+                  ...orderBy,
+                };
+              });
+            }}
+          />
+        </div>
         <Button
-          className="shrink-0"
+          className="shrink-0 h-fit mt-auto"
           onClick={() => {
             return setIsOpen(true);
           }}

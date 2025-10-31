@@ -1,6 +1,6 @@
 import z from "zod";
+import { ArtistIdSchema, ArtistSchema } from "../artist/artist-types.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
-import { ArtistSchema } from "../artist/artist-types.ts";
 
 export const SongIdSchema = z
   .string()
@@ -27,6 +27,9 @@ export const SongWriteSchema = SongSchema.pick({
 });
 
 export const SongFilterSchema = z.object({
+  artistIds: ArtistIdSchema.array().optional(),
+  orderBy: z.enum(["date", "reviewCount"]).optional(),
+  orderDirection: z.enum(["asc", "desc"]).optional(),
   searchTerm: z.string().optional(),
 });
 

@@ -25,7 +25,7 @@ export const Query: Resolvers["Query"] = {
     const after = filter.after;
     const first = filter.first + 1;
 
-    const songs = await ctx.service.song.findMany({ searchTerm }, { after, first });
+    const songs = await ctx.service.song.findMany({ ...filter, searchTerm }, { after, first });
     const songIds = songs.map((song) => {
       return song.id;
     });
