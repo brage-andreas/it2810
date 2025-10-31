@@ -19,6 +19,7 @@
     "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma",
     "migrate:reset": "prisma migrate reset --schema=./src/api/db/schema.prisma",
     "migrate:fixtures": "prisma migrate dev --schema=./src/api/db/schema.prisma && tsx src/api/db/fixtures/fixtures.ts",
+    "seed": "tsx src/scripts/seed-song-fixture-data.ts",
     "test": "vitest",
     "type-check": "tsc --noEmit --project tsconfig.app.json",
     "precommit": "lint-staged",
@@ -60,6 +61,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
+    "@faker-js/faker": "^10.1.0",
     "@graphql-codegen/cli": "^6.0.0",
     "@graphql-codegen/client-preset": "^5.0.2",
     "@stylistic/eslint-plugin": "^5.4.0",

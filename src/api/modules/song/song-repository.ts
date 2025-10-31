@@ -37,12 +37,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
   return {
     create: async (id, artists, data) => {
       await prisma.artist.createMany({
-        data: artists.map((artist) => {
-          return {
-            ...artist,
-            imageUrl: "",
-          };
-        }),
+        data: artists,
         skipDuplicates: true,
       });
 

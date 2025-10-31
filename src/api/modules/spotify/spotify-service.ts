@@ -1,4 +1,4 @@
-import { SpotifyApi } from "@spotify/web-api-ts-sdk";
+import { SpotifyApi, type Artist as SpotifyArtist, type Track } from "@spotify/web-api-ts-sdk";
 import { type SpotifyTrackUrl, SpotifyTrackUrlSchema } from "./spotify-types.ts";
 import { type Song, SongIdSchema, SongSchema } from "../song/song-types.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../../env.ts";
@@ -36,6 +36,34 @@ function getLargestImage(images?: Array<{ height: number; url: string; width: nu
   );
 }
 
+export const mapSpotifyTrackToSong = (spotifyTrack: Track, spotifyArtists: Array<SpotifyArtist>): Song => {
+  const signedTrackId = SongIdSchema.parse(spotifyTrack.id);
+  const date = new Date(spotifyTrack.album.release_date).toISOString();
+
+  const thumbnailUrl = getLargestImage(spotifyTrack.album.images);
+
+  const artists = spotifyArtists.map((artist) => {
+    const imageUrl = getLargestImage(artist.images);
+    const id = ArtistIdSchema.parse(artist.id);
+
+    return ArtistSchema.parse({
+      id,
+      imageUrl,
+      name: artist.name,
+    });
+  });
+
+  return SongSchema.parse({
+    artists,
+    audioPreviewUrl: spotifyTrack.preview_url,
+    date,
+    embedUrl: `https://open.spotify.com/embed/track/${signedTrackId}`,
+    id: signedTrackId,
+    thumbnailUrl,
+    title: spotifyTrack.name,
+  });
+};
+
 const spotify = SpotifyApi.withClientCredentials(SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET);
 
 export const getSpotifyService = (): SpotifyService => {
@@ -45,37 +73,13 @@ export const getSpotifyService = (): SpotifyService => {
 
       const track = await spotify.tracks.get(trackId);
 
-      const signedTrackId = SongIdSchema.parse(track.id);
-      const date = new Date(track.album.release_date).toISOString();
-
-      const thumbnailUrl = getLargestImage(track.album.images);
-
       const spotifyArtists = await spotify.artists.get(
         track.artists.map((artist) => {
           return artist.id;
         })
       );
 
-      const artists = spotifyArtists.map((artist) => {
-        const imageUrl = getLargestImage(artist.images);
-        const id = ArtistIdSchema.parse(artist.id);
-
-        return ArtistSchema.parse({
-          id,
-          imageUrl,
-          name: artist.name,
-        });
-      });
-
-      return SongSchema.parse({
-        artists,
-        audioPreviewUrl: track.preview_url,
-        date,
-        embedUrl: `https://open.spotify.com/embed/track/${signedTrackId}`,
-        id: signedTrackId,
-        thumbnailUrl,
-        title: track.name,
-      });
+      return mapSpotifyTrackToSong(track, spotifyArtists);
     },
   };
 };
