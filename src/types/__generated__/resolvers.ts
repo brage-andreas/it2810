@@ -20,6 +20,7 @@ export type Scalars = {
 export type Artist = {
   __typename?: 'Artist';
   id: Scalars['String']['output'];
+  imageUrl: Scalars['String']['output'];
   name: Scalars['String']['output'];
 };
 
@@ -31,6 +32,7 @@ export type ArtistConnection = {
 
 export type ArtistWriteInput = {
   id: Scalars['String']['input'];
+  imageUrl: Scalars['String']['input'];
   name: Scalars['String']['input'];
 };
 
@@ -318,6 +320,7 @@ export type ResolversParentTypes = {
 
 export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Artist'] = ResolversParentTypes['Artist']> = {
   id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 

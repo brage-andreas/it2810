@@ -9,6 +9,7 @@ export const createSong = graphql(`
       artists {
         id
         name
+        imageUrl
       }
       audioPreviewUrl
       embedUrl

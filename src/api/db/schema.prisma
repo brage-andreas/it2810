@@ -8,8 +8,9 @@ datasource db {
 }
 
 model Artist {
-    id   String @id
-    name String
+    id           String @id
+    name         String
+    imageUrl     String @map("imageUrl")
 
     songArtist SongArtist[]
 

@@ -2,7 +2,7 @@ import { SpotifyApi } from "@spotify/web-api-ts-sdk";
 import { type SpotifyTrackUrl, SpotifyTrackUrlSchema } from "./spotify-types.ts";
 import { type Song, SongIdSchema, SongSchema } from "../song/song-types.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../../env.ts";
-import { ArtistIdSchema } from "../artist/artist-types.ts";
+import { ArtistIdSchema, ArtistSchema } from "../artist/artist-types.ts";
 import { ValidationFailedError } from "../error.ts";
 
 export interface SpotifyService {
@@ -50,10 +50,21 @@ export const getSpotifyService = (): SpotifyService => {
 
       const thumbnailUrl = getLargestImage(track.album.images);
 
-      const artists = track.artists.map((artist) => {
+      const spotifyArtists = await spotify.artists.get(
+        track.artists.map((artist) => {
+          return artist.id;
+        })
+      );
+
+      const artists = spotifyArtists.map((artist) => {
+        const imageUrl = getLargestImage(artist.images);
         const id = ArtistIdSchema.parse(artist.id);
 
-        return { id, name: artist.name };
+        return ArtistSchema.parse({
+          id,
+          imageUrl,
+          name: artist.name,
+        });
       });
 
       return SongSchema.parse({

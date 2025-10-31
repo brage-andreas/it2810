@@ -5,6 +5,7 @@ export const ArtistIdSchema = z.string().brand<"ArtistId">();
 
 export const ArtistSchema = z.object({
   id: ArtistIdSchema,
+  imageUrl: z.url(),
   name: z.string().min(1).max(255),
 });
 

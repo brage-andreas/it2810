@@ -20,6 +20,7 @@ export const typeDefs = `#graphql
   type Artist {
     id: String!
     name: String!
+    imageUrl: String!
   }
 
   type BaseSong implements Track {
@@ -86,6 +87,7 @@ export const typeDefs = `#graphql
   input ArtistWriteInput {
     id: String!
     name: String!
+    imageUrl: String!
   }
 
   input SongWriteInput {

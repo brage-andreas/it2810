@@ -11,6 +11,7 @@ const songs = (filter: SongFilter, page: Page) => {
           artists {
             id
             name
+            imageUrl
           }
           audioPreviewUrl
           date
@@ -48,6 +49,7 @@ const song = (songId: Song["id"]) => {
         artists {
           id
           name
+          imageUrl
         }
         audioPreviewUrl
         date
@@ -80,6 +82,7 @@ const spotifyTrack = (trackUrl: string) => {
         artists {
           id
           name
+          imageUrl
         }
         audioPreviewUrl
         date
