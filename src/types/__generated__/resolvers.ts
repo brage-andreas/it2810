@@ -124,6 +124,8 @@ export type QuerySongArgs = {
 
 
 export type QuerySongsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
   input?: InputMaybe<SongsQueryInput>;
 };
 
@@ -173,9 +175,7 @@ export type SongWriteInput = {
 };
 
 export type SongsQueryInput = {
-  after?: InputMaybe<Scalars['String']['input']>;
   artistIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  first?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Scalars['String']['input']>;
   orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;

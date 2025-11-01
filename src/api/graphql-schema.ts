@@ -61,8 +61,6 @@ export const typeDefs = `#graphql
     artistIds: [ID!]
     orderBy: String
     orderDirection: String
-    first: Int
-    after: String
   }
 
   type ArtistConnection {
@@ -80,7 +78,7 @@ export const typeDefs = `#graphql
     artist(id: ID!): Artist
     artists(input: ArtistsQueryInput): ArtistConnection!
     song(id: ID!): Song
-    songs(input: SongsQueryInput): SongConnection!
+    songs(input: SongsQueryInput, first: Int, after: String): SongConnection!
     reviews(songId: ID!): [Review!]!
     averageRating(songId: ID!): Float
     spotifyTrack(trackUrl: String!): BaseSong

@@ -69,32 +69,38 @@ function Page() {
         <div className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
           <SongSearch
             onChange={(values) => {
-              return setFilter((prev) => {
+              setFilter((prev) => {
                 return {
                   ...prev,
                   searchTerm: values,
                 };
               });
+
+              setCursor(null);
             }}
           />
           <ArtistCombobox
             onChange={(artistId) => {
-              return setFilter((prev) => {
+              setFilter((prev) => {
                 return {
                   ...prev,
                   artistIds: artistId ? [artistId] : undefined,
                 };
               });
+
+              setCursor(null);
             }}
           />
           <SongSort
             onChange={(orderBy) => {
-              return setFilter((prev) => {
+              setFilter((prev) => {
                 return {
                   ...prev,
                   ...orderBy,
                 };
               });
+
+              setCursor(null);
             }}
           />
         </div>

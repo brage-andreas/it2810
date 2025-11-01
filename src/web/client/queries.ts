@@ -5,8 +5,8 @@ import { type Page } from "../../types/pagination.ts";
 
 const songs = (filter: SongFilter, page: Page) => {
   const query = graphql(`
-    query Query($input: SongsQueryInput!) {
-      songs(input: $input) {
+    query Query($input: SongsQueryInput!, $first: Int, $after: String) {
+      songs(input: $input, first: $first, after: $after) {
         nodes {
           id
           artists {
@@ -38,7 +38,7 @@ const songs = (filter: SongFilter, page: Page) => {
 
   return {
     query,
-    variables: { input: { ...filter, ...page } },
+    variables: { input: { ...filter }, ...page },
   };
 };
 

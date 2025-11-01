@@ -1,4 +1,5 @@
 import { SongFilterInputSchema, SongIdSchema, SongInputSchema, SongSchema } from "./song-types.ts";
+import { getPageSchema } from "../../../types/pagination.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
 
 export const Query: Resolvers["Query"] = {
@@ -18,14 +19,17 @@ export const Query: Resolvers["Query"] = {
     };
   },
 
-  songs: async (_, { input }, ctx) => {
+  songs: async (_, { after, first, input }, ctx) => {
     const filter = SongFilterInputSchema.parse(input);
+    const page = getPageSchema(SongIdSchema).parse({ after, first });
 
     const searchTerm = filter.searchTerm?.trim();
-    const after = filter.after;
-    const first = filter.first + 1;
 
-    const songs = await ctx.service.song.findMany({ ...filter, searchTerm }, { after, first });
+    const songs = await ctx.service.song.findMany(
+      { ...filter, searchTerm },
+      { after: page.after, first: page.first + 1 }
+    );
+
     const songIds = songs.map((song) => {
       return song.id;
     });
@@ -49,7 +53,7 @@ export const Query: Resolvers["Query"] = {
     });
 
     const endCursor = songs.at(-1)?.id ?? null;
-    const hasNextPage = songs.length > first;
+    const hasNextPage = songs.length > page.first;
 
     return {
       nodes,
