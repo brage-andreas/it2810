@@ -37,7 +37,7 @@ export function PaginationNext({
 }: React.PropsWithChildren<{ className?: string; href?: null | string }>) {
   return (
     <span className={cn("flex grow basis-0 justify-end", className)}>
-      <Button {...(href === null ? { disabled: true } : { href })} aria-label="Next page" plain>
+      <Button {...(href === null ? { disabled: true } : { to: href })} aria-label="Next page" plain>
         {children}
         <svg aria-hidden="true" className="stroke-current" data-slot="icon" fill="none" viewBox="0 0 16 16">
           <path
@@ -67,7 +67,7 @@ export function PaginationPage({
         current && "before:bg-zinc-950/5 dark:before:bg-white/10",
         className
       )}
-      href={href}
+      to={href}
       plain
     >
       <span className="-mx-0.5">{children}</span>
@@ -82,7 +82,7 @@ export function PaginationPrevious({
 }: React.PropsWithChildren<{ className?: string; href?: null | string }>) {
   return (
     <span className={cn("grow basis-0", className)}>
-      <Button {...(href === null ? { disabled: true } : { href })} aria-label="Previous page" plain>
+      <Button {...(href === null ? { disabled: true } : { to: href })} aria-label="Previous page" plain>
         <svg aria-hidden="true" className="stroke-current" data-slot="icon" fill="none" viewBox="0 0 16 16">
           <path
             d="M2.75 8H13.25M2.75 8L5.25 5.5M2.75 8L5.25 10.5"

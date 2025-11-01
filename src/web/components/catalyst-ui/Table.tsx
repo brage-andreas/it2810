@@ -79,7 +79,7 @@ export function TableCell({ children, className, ...props }: React.ComponentProp
           aria-label={title}
           className="absolute inset-0 focus:outline-hidden"
           data-row-link
-          href={href}
+          to={href}
           tabIndex={cellRef?.previousElementSibling === null ? 0 : -1}
           target={target}
         />

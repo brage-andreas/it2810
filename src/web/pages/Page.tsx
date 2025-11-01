@@ -115,7 +115,7 @@ function Page() {
         </Button>
       </div>
 
-      {fetching ? (
+      {data === undefined ? (
         <Text>Loading...</Text>
       ) : error ? (
         <Text>Error: {error.message}</Text>
