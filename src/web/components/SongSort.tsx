@@ -9,12 +9,12 @@ export const SongSortSchema = SongFilterSchema.pick({
   orderDirection: true,
 });
 
-export const SortKeySchema = z.enum(["date_asc", "date_desc", "reviewCount_desc", "reviewCount_asc"]);
+export const SortKeySchema = z.enum(["date_desc", "date_asc", "reviewCount_desc", "reviewCount_asc"]);
 export type SortKey = z.infer<typeof SortKeySchema>;
 
 const SortKeyLabelMap: Record<SortKey, string> = {
-  date_asc: "Newest",
-  date_desc: "Oldest",
+  date_asc: "Oldest",
+  date_desc: "Newest",
   reviewCount_asc: "Least Reviewed",
   reviewCount_desc: "Most Reviewed",
 };
@@ -34,7 +34,7 @@ interface Props {
 
 export const SongSort = ({ onChange }: Props) => {
   const [sort, setSort] = useQueryState("sort", {
-    defaultValue: "date_asc",
+    defaultValue: "date_desc",
   });
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export const SongSort = ({ onChange }: Props) => {
   return (
     <Listbox
       anchor="bottom"
-      defaultValue="date_asc"
+      defaultValue="date_desc"
       name="status"
       onChange={(val) => {
         void setSort(val);
