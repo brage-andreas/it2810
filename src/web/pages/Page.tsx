@@ -50,14 +50,6 @@ function Page() {
     };
   }, [fetching, hasNextPage, endCursor]);
 
-  if (data === undefined) {
-    return <Text>Loading...</Text>;
-  }
-
-  if (error) {
-    return <Text>Error: {error.message}</Text>;
-  }
-
   return (
     <div className="flex flex-col gap-8">
       <CreateSongModal
@@ -117,7 +109,11 @@ function Page() {
         </Button>
       </div>
 
-      {songs.length > 0 ? (
+      {fetching ? (
+        <Text>Loading...</Text>
+      ) : error ? (
+        <Text>Error: {error.message}</Text>
+      ) : songs.length > 0 ? (
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
           {songs.map((song) => {
             return <SongCard fill key={song.id} song={song} />;
