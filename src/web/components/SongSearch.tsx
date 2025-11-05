@@ -1,17 +1,14 @@
 import { useDebounce } from "use-debounce";
-import { useQueryState } from "nuqs";
 import { useEffect } from "react";
 import { Input } from "./catalyst-ui/Input";
 
 interface Props {
   onChange: (search: string) => void;
+  search: string;
+  setSearch: (search: string) => void;
 }
 
-export const SongSearch = ({ onChange }: Props) => {
-  const [search, setSearch] = useQueryState("search", {
-    defaultValue: "",
-  });
-
+export const SongSearch = ({ onChange, search, setSearch }: Props) => {
   const [debouncedSearch] = useDebounce(search, 300);
   useEffect(() => {
     onChange(debouncedSearch);
@@ -20,11 +17,11 @@ export const SongSearch = ({ onChange }: Props) => {
   return (
     <Input
       aria-label="Search songs"
-      data-testid="search-input"
       onChange={(e) => {
-        void setSearch(e.target.value);
+        setSearch(e.target.value);
       }}
       placeholder="Search songs&hellip;"
+      role="search"
       type="text"
       value={search}
     />

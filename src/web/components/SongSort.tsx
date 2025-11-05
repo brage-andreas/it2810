@@ -1,4 +1,3 @@
-import { useQueryState } from "nuqs";
 import { useEffect } from "react";
 import z from "zod";
 import { Listbox, ListboxLabel, ListboxOption } from "./catalyst-ui/Listbox";
@@ -12,12 +11,12 @@ export const SongSortSchema = SongFilterSchema.pick({
 export const SortKeySchema = z.enum(["date_desc", "date_asc", "reviewCount_desc", "reviewCount_asc"]);
 export type SortKey = z.infer<typeof SortKeySchema>;
 
-const SortKeyLabelMap: Record<SortKey, string> = {
+export const SortKeyLabelMap: Record<SortKey, string> = {
   date_asc: "Oldest",
   date_desc: "Newest",
   reviewCount_asc: "Least Reviewed",
   reviewCount_desc: "Most Reviewed",
-};
+} as const;
 
 const SortKeyValueMap = {
   date_asc: { orderBy: "date", orderDirection: "asc" } as const,
@@ -28,26 +27,25 @@ const SortKeyValueMap = {
 
 export type SongSort = z.infer<typeof SongSortSchema>;
 
+export const SortDefaultKey: SortKey = SortKeySchema.enum.date_desc;
+
 interface Props {
-  onChange: (orderBy: SongSort) => void;
+  onChange: (sort: null | SongSort) => void;
+  setSort: (sort: null | SortKey) => void;
+  sort: null | SortKey;
 }
 
-export const SongSort = ({ onChange }: Props) => {
-  const [sort, setSort] = useQueryState("sort", {
-    defaultValue: "date_desc",
-  });
-
+export const SongSort = ({ onChange, setSort, sort }: Props) => {
   useEffect(() => {
-    onChange(SortKeyValueMap[sort as SortKey]);
+    onChange(sort ? SortKeyValueMap[sort] : null);
   }, [sort, onChange]);
 
   return (
     <Listbox
       anchor="bottom"
-      defaultValue="date_desc"
-      name="status"
+      defaultValue={SortDefaultKey}
       onChange={(val) => {
-        void setSort(val);
+        setSort(val);
       }}
       value={sort}
     >

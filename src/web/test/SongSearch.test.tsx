@@ -1,6 +1,7 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { useState } from "react";
 import { SongSearch } from "../components/SongSearch";
 
 vi.mock("nuqs", async () => {
@@ -15,26 +16,32 @@ vi.mock("nuqs", async () => {
   };
 });
 
+function SongSearchWrapper({ onChange }: { onChange: (search: string) => void }) {
+  const [search, setSearch] = useState("");
+
+  return <SongSearch onChange={onChange} search={search} setSearch={setSearch} />;
+}
+
 describe("SongSearch", () => {
   it("renders search input", () => {
     render(
-      <SongSearch
+      <SongSearchWrapper
         onChange={() => {
           /* empty */
         }}
       />
     );
 
-    expect(screen.getByTestId("search-input")).toBeInTheDocument();
+    expect(screen.getByRole("search")).toBeInTheDocument();
   });
 
   it("calls onChange after debounce delay when typing", () => {
     vi.useFakeTimers();
     const onChange = vi.fn();
 
-    render(<SongSearch onChange={onChange} />);
+    render(<SongSearchWrapper onChange={onChange} />);
 
-    const input = screen.getByTestId("search-input");
+    const input = screen.getByRole("search");
 
     // onChange is called once before any typing. We clear this.
     onChange.mockClear();

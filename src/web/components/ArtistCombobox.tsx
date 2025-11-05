@@ -1,26 +1,28 @@
-import { parseAsString, useQueryStates } from "nuqs";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useDebounce } from "use-debounce";
 import { useQuery } from "urql";
 import { type ArtistId, ArtistIdSchema } from "../../api/modules/artist/artist-types";
 import { Combobox, ComboboxLabel, ComboboxOption } from "./catalyst-ui/Combobox";
 import { queries } from "../client/queries";
 
-interface Props {
-  onChange: (artist: ArtistId | null) => void;
+interface ArtistOption {
+  artistId: null | string;
+  artistName: null | string;
 }
 
-export const ArtistCombobox = ({ onChange }: Props) => {
-  const [search, setSearch] = useState<string>("");
+interface Props {
+  artist: ArtistOption | null;
+  onChange: (artist: ArtistId | null) => void;
+  search: string;
+  setArtist: (artist: ArtistOption | null) => void;
+  setSearch: (search: string) => void;
+}
+
+export const ArtistCombobox = ({ artist, onChange, search, setArtist, setSearch }: Props) => {
   const [debouncedSearch] = useDebounce(search, 300);
 
-  const [artist, setArtist] = useQueryStates({
-    artistId: parseAsString,
-    artistName: parseAsString,
-  });
-
   useEffect(() => {
-    onChange(ArtistIdSchema.nullable().parse(artist.artistId ?? null));
+    onChange(ArtistIdSchema.nullable().parse(artist?.artistId ?? null));
   }, [artist, onChange]);
 
   const [{ data }] = useQuery(queries.artists({ searchTerm: debouncedSearch }, { after: null, first: 10 }));
@@ -44,11 +46,11 @@ export const ArtistCombobox = ({ onChange }: Props) => {
       }}
       name="artist"
       onChange={(value) => {
-        void setArtist(value);
+        setArtist(value);
       }}
       onQueryChange={setSearch}
       options={artists}
-      placeholder="Search artists..."
+      placeholder="Filter by artist"
       value={artist}
     >
       {(artist) => {

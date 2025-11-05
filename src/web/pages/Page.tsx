@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { CreateSongModal } from "../components/CreateSongModal.tsx";
-import { ArtistCombobox } from "../components/ArtistCombobox.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
-import { Text } from "../components/catalyst-ui/Text.tsx";
-import { SongSearch } from "../components/SongSearch.tsx";
-import { SongCard } from "../components/SongCard.tsx";
-import { SongSort } from "../components/SongSort.tsx";
+import SongFilters from "../components/SongFilters.tsx";
+import { SongList } from "../components/SongList.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
 
@@ -19,11 +16,19 @@ function Page() {
   const [filter, setFilter] = useState<SongFilter>({});
   const [cursor, setCursor] = useState<null | string>(null);
 
+  // Reset cursor when filter changes to avoid skipping items
+  useEffect(() => {
+    setCursor(null);
+  }, [filter]);
+
   const [{ data, error, fetching }] = useQuery(queries.songs(filter, { after: cursor, first: 20 }));
 
   const [, createSong] = useMutation(mutations.createSong);
 
-  const songs = data?.songs.nodes ?? [];
+  const songs = useMemo(() => {
+    return data?.songs.nodes ?? [];
+  }, [data]);
+
   const hasNextPage = data?.songs.pageInfo.hasNextPage ?? false;
   const endCursor = data?.songs.pageInfo.endCursor ?? null;
 
@@ -59,79 +64,26 @@ function Page() {
           setIsOpen(false);
         }}
         onSuccess={(songId) => {
-          setCursor(null);
-
           void navigate(`/song/${songId}`);
         }}
       />
 
-      <div className="flex flex-row gap-3">
-        <div className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
-          <SongSearch
-            onChange={(values) => {
-              setFilter((prev) => {
-                return {
-                  ...prev,
-                  searchTerm: values,
-                };
-              });
+      <Button
+        className="shrink-0 h-fit mt-auto ml-auto"
+        onClick={() => {
+          return setIsOpen(true);
+        }}
+        plain
+      >
+        Add song
+      </Button>
 
-              setCursor(null);
-            }}
-          />
-          <ArtistCombobox
-            onChange={(artistId) => {
-              setFilter((prev) => {
-                return {
-                  ...prev,
-                  artistIds: artistId ? [artistId] : undefined,
-                };
-              });
+      <div className="flex flex-col gap-4">
+        <SongFilters setFilter={setFilter} />
 
-              setCursor(null);
-            }}
-          />
-          <SongSort
-            onChange={(orderBy) => {
-              setFilter((prev) => {
-                return {
-                  ...prev,
-                  ...orderBy,
-                };
-              });
-
-              setCursor(null);
-            }}
-          />
-        </div>
-        <Button
-          className="shrink-0 h-fit mt-auto"
-          onClick={() => {
-            return setIsOpen(true);
-          }}
-          plain
-        >
-          Add song
-        </Button>
+        <SongList error={error} fetching={data === undefined} songs={songs} />
+        <div ref={loaderRef} />
       </div>
-
-      {data === undefined ? (
-        <Text>Loading...</Text>
-      ) : error ? (
-        <Text>Error: {error.message}</Text>
-      ) : songs.length > 0 ? (
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-          {songs.map((song) => {
-            return <SongCard fill key={song.id} song={song} />;
-          })}
-          <div ref={loaderRef} />
-        </div>
-      ) : (
-        <div className="flex flex-col gap-1">
-          <Text className="">No songs found.</Text>
-          <Text className="text-xs">Try adjusting your search or adding the song you are looking for.</Text>
-        </div>
-      )}
     </div>
   );
 }

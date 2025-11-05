@@ -98,7 +98,7 @@ export function Combobox<T>({
           }}
           placeholder={placeholder}
         />
-        <Headless.ComboboxButton className="group absolute inset-y-0 right-0 flex items-center px-2">
+        <Headless.ComboboxButton className="group absolute inset-y-0 right-0 flex items-center px-2" aria-label="Toggle menu">
           <svg
             aria-hidden="true"
             className="size-5 stroke-zinc-500 group-data-disabled:stroke-zinc-600 group-data-hover:stroke-zinc-700 sm:size-4 dark:stroke-zinc-400 dark:group-data-hover:stroke-zinc-300 forced-colors:stroke-[CanvasText]"
