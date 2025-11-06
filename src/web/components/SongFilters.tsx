@@ -2,13 +2,13 @@ import { parseAsString, parseAsStringEnum, useQueryState, useQueryStates } from 
 import { type Dispatch, type SetStateAction, useState } from "react";
 import { IconX } from "@tabler/icons-react";
 import { SongSort, SortDefaultKey, type SortKey, SortKeyLabelMap, SortKeySchema } from "./SongSort.tsx";
-import { type SongFilter } from "../../api/modules/song/song-types.ts";
+import { type SongsQueryInput } from "../../types/client.ts";
 import { ArtistCombobox } from "./ArtistCombobox.tsx";
 import { BadgeButton } from "./catalyst-ui/Badge.tsx";
 import { SongSearch } from "./SongSearch.tsx";
 
 interface Props {
-  setFilter: Dispatch<SetStateAction<SongFilter>>;
+  setFilter: Dispatch<SetStateAction<SongsQueryInput>>;
 }
 
 function SongFilters({ setFilter }: Props) {

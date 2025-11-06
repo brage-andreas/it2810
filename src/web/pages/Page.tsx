@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
-import { type SongFilter } from "../../api/modules/song/song-types.ts";
 import { CreateSongModal } from "../components/CreateSongModal.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
+import { type SongsQueryInput } from "../../types/client.ts";
 import SongFilters from "../components/SongFilters.tsx";
 import { SongList } from "../components/SongList.tsx";
 import { mutations } from "../client/mutations.ts";
@@ -13,7 +13,7 @@ function Page() {
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [filter, setFilter] = useState<SongFilter>({});
+  const [filter, setFilter] = useState<SongsQueryInput>({});
   const [cursor, setCursor] = useState<null | string>(null);
 
   // Reset cursor when filter changes to avoid skipping items

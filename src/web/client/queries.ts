@@ -1,9 +1,7 @@
-import { type ArtistFilter } from "../../api/modules/artist/artist-types.ts";
-import { type SongFilter } from "../../api/modules/song/song-types.ts";
-import { graphql, type Song } from "../../types/client.ts";
+import { type ArtistsQueryInput, graphql, type Song, type SongsQueryInput } from "../../types/client.ts";
 import { type Page } from "../../types/pagination.ts";
 
-const songs = (filter: SongFilter, page: Page) => {
+const songs = (filter: SongsQueryInput, page: Page) => {
   const query = graphql(`
     query Query($input: SongsQueryInput!, $first: Int, $after: String) {
       songs(input: $input, first: $first, after: $after) {
@@ -100,7 +98,7 @@ const spotifyTrack = (trackUrl: string) => {
   };
 };
 
-const artists = (filter: ArtistFilter, page: Page) => {
+const artists = (filter: ArtistsQueryInput, page: Page) => {
   const query = graphql(`
     query Artists($input: ArtistsQueryInput!) {
       artists(input: $input) {
