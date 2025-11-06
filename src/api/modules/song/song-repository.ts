@@ -108,6 +108,14 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         };
       }
 
+      let songsByIds: Prisma.SongWhereInput["id"] | undefined = undefined;
+
+      if (filter.songIds && filter.songIds.length > 0) {
+        songsByIds = {
+          in: filter.songIds,
+        };
+      }
+
       let orderBy: Prisma.SongOrderByWithRelationInput | undefined = undefined;
 
       if (filter.orderBy) {
@@ -141,6 +149,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         skip,
         take: page.first,
         where: {
+          id: songsByIds,
           songArtist,
           title,
         },

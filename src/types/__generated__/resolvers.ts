@@ -179,6 +179,7 @@ export type SongsQueryInput = {
   orderBy?: InputMaybe<Scalars['String']['input']>;
   orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;
+  songIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
 export type Track = {

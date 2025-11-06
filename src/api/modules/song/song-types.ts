@@ -31,6 +31,7 @@ export const SongFilterSchema = z.object({
   orderBy: z.enum(["date", "reviewCount"]).optional(),
   orderDirection: z.enum(["asc", "desc"]).optional(),
   searchTerm: z.string().optional(),
+  songIds: SongIdSchema.array().optional(),
 });
 
 export const SongInputSchema = z.object({
