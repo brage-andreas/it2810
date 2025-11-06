@@ -1,11 +1,11 @@
 import { cleanup, render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
 import { beforeEach, describe, expect, it } from "vitest";
 import { configureStore } from "@reduxjs/toolkit";
-import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { ReviewColors } from "../utils/review-colors.ts";
-import { SongCard } from "../components/SongCard";
+import { SongCard } from "../components/SongCard.tsx";
 
 export const mockStore = configureStore({
   reducer: {
