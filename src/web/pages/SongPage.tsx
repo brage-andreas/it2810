@@ -77,8 +77,12 @@ function SongPage() {
 
             {song.artists.map((artist) => {
               return (
-                <Link className="group flex flex-row gap-2 items-center" key={artist.id} to="#">
-                  <div aria-label="Artist picture placeholder" className="h-6 w-6 rounded-full bg-zinc-500" />
+                <Link className="group flex flex-row gap-2 items-center" key={artist.id} to={`/artist/${artist.id}`}>
+                  <img
+                    alt={`Artist picture of ${artist.name}`}
+                    className="h-6 w-6 rounded-full bg-zinc-500"
+                    src={artist.imageUrl}
+                  />
                   <Text className="group-hover:text-white text-base">{artist.name}</Text>
                 </Link>
               );

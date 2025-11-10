@@ -1,4 +1,4 @@
-import { type ArtistsQueryInput, graphql, type Song, type SongsQueryInput } from "../../types/client.ts";
+import { type Artist, type ArtistsQueryInput, graphql, type Song, type SongsQueryInput } from "../../types/client.ts";
 import { type Page } from "../../types/pagination.ts";
 
 const songs = (filter: SongsQueryInput, page: Page) => {
@@ -98,6 +98,23 @@ const spotifyTrack = (trackUrl: string) => {
   };
 };
 
+const artist = (artistId: Artist["id"]) => {
+  const query = graphql(`
+    query Artist($artistId: ID!) {
+      artist(id: $artistId) {
+        id
+        name
+        imageUrl
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { artistId },
+  };
+};
+
 const artists = (filter: ArtistsQueryInput, page: Page) => {
   const query = graphql(`
     query Artists($input: ArtistsQueryInput!) {
@@ -121,6 +138,7 @@ const artists = (filter: ArtistsQueryInput, page: Page) => {
 };
 
 export const queries = {
+  artist,
   artists,
   song,
   songs,
