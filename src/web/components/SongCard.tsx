@@ -1,7 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { IconStarFilled } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
-import Tilt from "react-parallax-tilt";
 import { getReviewColorScheme } from "../utils/review-colors.ts";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { type SongFragment } from "../../types/client.ts";
@@ -36,39 +35,33 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
 
   return (
     <section className="flex flex-col gap-0 w-fit bg-white/5 border border-white/10 rounded-lg">
-      <Tilt scale={1.02} tiltMaxAngleX={5} tiltMaxAngleY={5} tiltReverse>
-        <Link className="relative w-fit" to={`/song/${song.id}`}>
-          <img
-            alt={`Album cover for ${song.title}`}
-            className={cn("aspect-square object-cover rounded-t-lg transition-all hover:rounded-b-lg", h, w)}
-            src={song.thumbnailUrl}
-          />
+      <Link className="relative w-fit" to={`/song/${song.id}`}>
+        <img
+          alt={`Album cover for ${song.title}`}
+          className={cn("aspect-square object-cover rounded-t-lg", h, w)}
+          src={song.thumbnailUrl}
+        />
 
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute bottom-0 left-0 bg-gradient-to-t from-black/35 via-black/35 to-transparent h-16 rounded-t-sm",
-              w
-            )}
-          />
-          <div className={cn("absolute bottom-2 left-2 flex flex-col gap-0 overflow-hidden", textContainerWidth)}>
-            <Subheading
-              className="text-white text-lg/5 max-w-full truncate drop-shadow-lg"
-              level={3}
-              title={song.title}
-            >
-              {song.title}
-            </Subheading>
-            <Text className="max-w-full truncate drop-shadow-md dark:text-zinc-400">
-              {song.artists.map((artist, index) => {
-                const isLast = index === song.artists.length - 1;
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute bottom-0 left-0 bg-gradient-to-t from-black/75 via-black/45 to-transparent h-20 rounded-t-sm",
+            w
+          )}
+        />
+        <div className={cn("absolute bottom-2 left-2 flex flex-col gap-0 overflow-hidden", textContainerWidth)}>
+          <Subheading className="text-white text-lg/5 max-w-full truncate drop-shadow-lg" level={3} title={song.title}>
+            {song.title}
+          </Subheading>
+          <Text className="max-w-full truncate drop-shadow-md dark:text-zinc-300">
+            {song.artists.map((artist, index) => {
+              const isLast = index === song.artists.length - 1;
 
-                return `${artist.name}${isLast ? "" : ", "}`;
-              })}
-            </Text>
-          </div>
-        </Link>
-      </Tilt>
+              return `${artist.name}${isLast ? "" : ", "}`;
+            })}
+          </Text>
+        </div>
+      </Link>
 
       <div
         className={cn("flex rounded-b-lg justify-between items-center px-2 py-1 gap-2", colorScheme.bg)}
