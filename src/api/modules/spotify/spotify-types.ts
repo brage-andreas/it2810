@@ -1,5 +1,5 @@
 import z from "zod";
-import { SongIdSchema } from "../song/song-types.ts";
+import { SongIdSchema } from "../../types/id.ts";
 
 // https://open.spotify.com/track/xxxxxxxxxxxxxxxxxxxxxx
 // https://open.spotify.com/track/xxxxxxxxxxxxxxxxxxxxxx?si=xxxxxxxxxxxxxxxx

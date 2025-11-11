@@ -8,9 +8,9 @@ datasource db {
 }
 
 model Artist {
-    id           String @id
-    name         String
-    imageUrl     String @map("imageUrl")
+    id       String @id
+    name     String
+    imageUrl String @map("imageUrl")
 
     songArtist SongArtist[]
 
@@ -45,8 +45,25 @@ model Review {
     id     String  @id @default(uuid())
     rating Int
     text   String?
-    song   Song    @relation(fields: [songId], references: [id])
-    songId String  @map("song_id")
 
+    songId   String @map("song_id")
+    song     Song   @relation(fields: [songId], references: [id])
+    username String @map("username")
+    user     User   @relation(fields: [username], references: [username])
+
+    @@unique([songId, username])
     @@map("review")
+}
+
+model User {
+    username    String   @id
+    displayName String
+    createdAt   DateTime @default(now()) @map("created_at")
+    avatarUri   String   @map("avatar_uri")
+    /// Hashed password
+    password    String
+
+    reviews Review[]
+
+    @@map("db_user")
 }

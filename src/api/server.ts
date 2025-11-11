@@ -1,30 +1,49 @@
-import "dotenv/config";
-import { startStandaloneServer } from "@apollo/server/standalone";
+import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
+import { expressMiddleware } from "@as-integrations/express5";
 import { makeExecutableSchema } from "@graphql-tools/schema";
 import { ApolloServer } from "@apollo/server";
+import bodyParser from "body-parser";
+import express from "express";
+import http from "node:http";
+import getCors from "cors";
 import { createContext, type Ctx } from "./modules/core.ts";
 import { resolvers } from "./modules/resolvers.ts";
 import { formatError } from "./modules/error.ts";
 import { typeDefs } from "./graphql-schema.ts";
+import { CLIENT_ORIGIN_URL } from "../env.ts";
+
+const PATH = "/graphql";
+const PORT = 4000;
 
 const schema = makeExecutableSchema({
   resolvers,
   typeDefs,
 });
 
-const server = new ApolloServer<Ctx>({
+const app = express();
+const httpServer = http.createServer(app);
+
+const apollo = new ApolloServer<Ctx>({
   formatError,
+  plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
   schema,
 });
 
-const { url } = await startStandaloneServer(server, {
-  // eslint-disable-next-line @typescript-eslint/require-await
-  context: async () => {
-    return createContext();
-  },
-  listen: {
-    port: 4000,
+await apollo.start();
+
+const cors = getCors({
+  credentials: true,
+  origin: CLIENT_ORIGIN_URL,
+});
+
+const middleware = expressMiddleware(apollo, {
+  context: async ({ req, res }) => {
+    return createContext({ req, res });
   },
 });
 
-console.log(`Server ready at ${url}`);
+app.use(PATH, cors, bodyParser.json(), middleware);
+
+httpServer.listen(PORT, () => {
+  console.log(`Server ready at http://localhost:${PORT}/graphql`);
+});

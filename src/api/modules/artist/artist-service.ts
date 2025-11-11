@@ -1,11 +1,11 @@
-import { type Artist, type ArtistFilter, type ArtistId } from "./artist-types.ts";
+import { type Artist, type ArtistFilter, type ArtistPage } from "./artist-types.ts";
 import { type ArtistRepository } from "./artist-repository.ts";
-import { type Page } from "../../../types/pagination.ts";
+import { type ArtistId } from "../../types/id.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface ArtistService {
   findById: (artistId: ArtistId) => Promise<Artist>;
-  findMany: (filter: ArtistFilter, page: Page) => Promise<Array<Artist>>;
+  findMany: (filter: ArtistFilter, page: ArtistPage) => Promise<Array<Artist>>;
 }
 
 export const getArtistService = (artistRepository: ArtistRepository): ArtistService => {

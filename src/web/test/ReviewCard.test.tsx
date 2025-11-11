@@ -12,8 +12,22 @@ describe("ReviewCard", () => {
           review={{
             id: "1",
             rating: 5,
-            songId: "123",
+            song: {
+              audioPreviewUrl: null,
+              averageRating: 3,
+              date: new Date().toISOString(),
+              embedUrl: "",
+              id: "123",
+              thumbnailUrl: "",
+              title: "",
+            },
             text: "Great song!",
+            user: {
+              avatarUri: "",
+              createdAt: new Date().toISOString(),
+              displayName: "Test User",
+              username: "testuser",
+            },
           }}
         />
       </MemoryRouter>

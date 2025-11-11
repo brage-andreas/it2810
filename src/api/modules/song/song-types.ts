@@ -1,17 +1,15 @@
 import z from "zod";
-import { ArtistIdSchema, ArtistSchema } from "../artist/artist-types.ts";
+import { ArtistIdSchema, SongIdSchema } from "../../types/id.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
+import { IsoDateTime } from "../../types/iso-datetime.ts";
+import { ArtistSchema } from "../artist/artist-types.ts";
 
-export const SongIdSchema = z
-  .string()
-  .regex(/^[A-Za-z0-9]{22}$/)
-  .length(22)
-  .brand<"SongId">();
+export const SongPageSchema = getPageSchema(SongIdSchema);
 
 export const SongSchema = z.object({
   artists: ArtistSchema.array(),
   audioPreviewUrl: z.url().nullable(),
-  date: z.iso.datetime(),
+  date: IsoDateTime,
   embedUrl: z.url(),
   id: SongIdSchema,
   thumbnailUrl: z.url(),
@@ -40,14 +38,14 @@ export const SongInputSchema = z.object({
   id: SongIdSchema,
 });
 
-const SongPageSchema = getPageSchema(SongIdSchema);
 export const SongFilterInputSchema = SongPageSchema.extend(SongFilterSchema.shape)
   .optional()
   .default({
     ...SongPageSchema.parse({}),
     ...SongFilterSchema.parse({}),
   });
+
 export type Song = z.infer<typeof SongSchema>;
 export type SongFilter = z.infer<typeof SongFilterSchema>;
-export type SongId = z.infer<typeof SongIdSchema>;
+export type SongPage = z.infer<typeof SongPageSchema>;
 export type SongWrite = z.infer<typeof SongWriteSchema>;

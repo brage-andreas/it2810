@@ -1,5 +1,6 @@
-import { ArtistFilterInputSchema, ArtistIdSchema } from "./artist-types.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
+import { ArtistFilterInputSchema } from "./artist-types.ts";
+import { ArtistIdSchema } from "../../types/id.ts";
 
 export const Query: Resolvers["Query"] = {
   artist: async (_, { id }, ctx) => {

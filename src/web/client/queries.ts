@@ -1,9 +1,10 @@
+import type z from "zod";
 import { type Artist, type ArtistsQueryInput, graphql, type Song, type SongsQueryInput } from "../../types/client.ts";
 import { type Page } from "../../types/pagination.ts";
 
-const songs = (filter: SongsQueryInput, page: Page) => {
+const songs = (filter: SongsQueryInput, page: Page<z.ZodString>) => {
   const query = graphql(`
-    query Query($input: SongsQueryInput!, $first: Int, $after: String) {
+    query Songs($input: SongsQueryInput!, $first: Int, $after: String) {
       songs(input: $input, first: $first, after: $after) {
         nodes {
           id
@@ -13,22 +14,35 @@ const songs = (filter: SongsQueryInput, page: Page) => {
             imageUrl
           }
           audioPreviewUrl
-          date
           embedUrl
           thumbnailUrl
           title
-
-          averageRating
+          date
           reviews {
             id
-            songId
+            song {
+              id
+              audioPreviewUrl
+              embedUrl
+              thumbnailUrl
+              title
+              date
+              averageRating
+            }
+            user {
+              username
+              displayName
+              avatarUri
+              createdAt
+            }
             rating
             text
           }
+          averageRating
         }
         pageInfo {
-          hasNextPage
           endCursor
+          hasNextPage
         }
       }
     }
@@ -51,18 +65,31 @@ const song = (songId: Song["id"]) => {
           imageUrl
         }
         audioPreviewUrl
-        date
         embedUrl
         thumbnailUrl
         title
-
-        averageRating
+        date
         reviews {
           id
-          songId
+          song {
+            id
+            audioPreviewUrl
+            embedUrl
+            thumbnailUrl
+            title
+            date
+            averageRating
+          }
+          user {
+            username
+            displayName
+            avatarUri
+            createdAt
+          }
           rating
           text
         }
+        averageRating
       }
     }
   `);
@@ -115,13 +142,14 @@ const artist = (artistId: Artist["id"]) => {
   };
 };
 
-const artists = (filter: ArtistsQueryInput, page: Page) => {
+const artists = (filter: ArtistsQueryInput, page: Page<z.ZodString>) => {
   const query = graphql(`
     query Artists($input: ArtistsQueryInput!) {
       artists(input: $input) {
         nodes {
           id
           name
+          imageUrl
         }
         pageInfo {
           hasNextPage
@@ -137,9 +165,53 @@ const artists = (filter: ArtistsQueryInput, page: Page) => {
   };
 };
 
+const me = () => {
+  const query = graphql(`
+    query Me {
+      me {
+        username
+        displayName
+        avatarUri
+        createdAt
+        reviews {
+          id
+          song {
+            id
+            artists {
+              id
+              name
+              imageUrl
+            }
+            audioPreviewUrl
+            embedUrl
+            thumbnailUrl
+            title
+            date
+            averageRating
+          }
+          user {
+            username
+            displayName
+            avatarUri
+            createdAt
+          }
+          rating
+          text
+        }
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: {},
+  };
+};
+
 export const queries = {
   artist,
   artists,
+  me,
   song,
   songs,
   spotifyTrack,

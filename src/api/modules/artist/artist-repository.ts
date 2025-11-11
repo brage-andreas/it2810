@@ -1,10 +1,10 @@
 import { type Artist as DbArtist, type Prisma, type PrismaClient } from "@prisma/client";
-import { type Artist, type ArtistFilter, type ArtistId, ArtistSchema } from "./artist-types.ts";
-import { type Page } from "../../../types/pagination.ts";
+import { type Artist, type ArtistFilter, type ArtistPage, ArtistSchema } from "./artist-types.ts";
+import { type ArtistId } from "../../types/id.ts";
 
 export interface ArtistRepository {
   findById: (artistId: ArtistId) => Promise<Artist | null>;
-  findMany: (filter: ArtistFilter, page: Page) => Promise<Array<Artist>>;
+  findMany: (filter: ArtistFilter, page: ArtistPage) => Promise<Array<Artist>>;
 }
 
 function parseArtist(artist: DbArtist): Artist {

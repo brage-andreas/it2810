@@ -7,4 +7,4 @@ export const getPageSchema = <T extends z.ZodType>(validator: T) => {
   });
 };
 
-export type Page<T extends z.ZodType = z.ZodString> = z.infer<ReturnType<typeof getPageSchema<T>>>;
+export type Page<T extends z.ZodType> = z.infer<ReturnType<typeof getPageSchema<T>>>;

@@ -5,6 +5,11 @@ import { createClient, fetchExchange } from "urql";
 export const client = createClient({
   exchanges: [
     cacheExchange({
+      keys: {
+        User: (data) => {
+          return data.username?.toString() ?? null;
+        },
+      },
       resolvers: {
         Query: {
           songs: relayPagination(),
@@ -40,6 +45,7 @@ export const client = createClient({
   ],
   fetchOptions: () => {
     return {
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
     };
   },

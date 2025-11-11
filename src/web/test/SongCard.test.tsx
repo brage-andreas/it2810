@@ -71,8 +71,16 @@ describe("SongCard", () => {
                 {
                   id: "1",
                   rating: 5,
-                  songId: "123",
+                  song: {
+                    id: "123",
+                  },
                   text: "Great song!",
+                  user: {
+                    avatarUri: "",
+                    createdAt: new Date().toISOString(),
+                    displayName: "Test User",
+                    username: "testuser",
+                  },
                 },
               ],
               thumbnailUrl: "https://example.com/thumbnail.jpg",
@@ -106,14 +114,30 @@ describe("SongCard", () => {
                 {
                   id: "1",
                   rating: 4,
-                  songId: "123",
+                  song: {
+                    id: "123",
+                  },
                   text: "Good song!",
+                  user: {
+                    avatarUri: "",
+                    createdAt: new Date().toISOString(),
+                    displayName: "Test User",
+                    username: "testuser",
+                  },
                 },
                 {
                   id: "2",
                   rating: 4,
-                  songId: "123",
+                  song: {
+                    id: "123",
+                  },
                   text: "Nice beat!",
+                  user: {
+                    avatarUri: "",
+                    createdAt: new Date().toISOString(),
+                    displayName: "Test User",
+                    username: "testuser",
+                  },
                 },
               ],
               thumbnailUrl: "https://example.com/thumbnail.jpg",

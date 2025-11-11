@@ -12,7 +12,8 @@ export const typeDefs = `#graphql
   # Queries
   type Review {
     id: ID!
-    songId: ID!
+    song: Song!
+    user: User!
     rating: Int!
     text: String
   }
@@ -75,6 +76,27 @@ export const typeDefs = `#graphql
     after: String
   }
 
+  type User {
+    username: String!
+    displayName: String!
+    avatarUri: String!
+    createdAt: String!
+    reviews: [Review!]!
+  }
+
+  type UserConnection {
+    nodes: [User!]!
+    pageInfo: PageInfo!
+  }
+
+  input UsersQueryInput {
+    searchTerm: String
+    reviewIds: [ID!]
+    userIds: [ID!]
+    orderBy: String
+    orderDirection: String
+  }
+
   type Query {
     artist(id: ID!): Artist
     artists(input: ArtistsQueryInput): ArtistConnection!
@@ -83,6 +105,9 @@ export const typeDefs = `#graphql
     reviews(songId: ID!): [Review!]!
     averageRating(songId: ID!): Float
     spotifyTrack(trackUrl: String!): BaseSong
+    user(username: String!): User
+    users(input: UsersQueryInput, first: Int, after: String): UserConnection!
+    me: User
   }
 
   # Mutations
@@ -116,8 +141,22 @@ export const typeDefs = `#graphql
     data: ReviewWriteInput!
   }
 
+  input CreateUserInput {
+    username: String!
+    displayName: String!
+    password: String!
+  }
+
+  input LoginInput {
+    username: String!
+    password: String!
+  }
+
   type Mutation {
     createSong(input: CreateSongInput!): BaseSong!
     createReview(input: CreateReviewInput!): Review!
+    register(input: CreateUserInput!): User!
+    login(input: LoginInput!): User!
+    logout: Boolean!
   }
 `;

@@ -1,7 +1,8 @@
 import z from "zod";
 import { getPageSchema } from "../../../types/pagination.ts";
+import { ArtistIdSchema } from "../../types/id.ts";
 
-export const ArtistIdSchema = z.string().brand<"ArtistId">();
+export const ArtistPageSchema = getPageSchema(ArtistIdSchema);
 
 export const ArtistSchema = z.object({
   id: ArtistIdSchema,
@@ -13,7 +14,6 @@ export const ArtistFilterSchema = z.object({
   searchTerm: z.string().optional(),
 });
 
-const ArtistPageSchema = getPageSchema(ArtistIdSchema);
 export const ArtistFilterInputSchema = ArtistPageSchema.extend(ArtistFilterSchema.shape)
   .optional()
   .default({
@@ -23,4 +23,4 @@ export const ArtistFilterInputSchema = ArtistPageSchema.extend(ArtistFilterSchem
 
 export type Artist = z.infer<typeof ArtistSchema>;
 export type ArtistFilter = z.infer<typeof ArtistFilterSchema>;
-export type ArtistId = z.infer<typeof ArtistIdSchema>;
+export type ArtistPage = z.infer<typeof ArtistPageSchema>;

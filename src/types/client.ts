@@ -1,3 +1,3 @@
-export * from "./__generated__/fragment-masking";
-export * from "./__generated__/gql";
-export * from "./__generated__/graphql";
+export * from "./__generated__/client/fragment-masking.ts";
+export * from "./__generated__/client/gql.ts";
+export * from "./__generated__/client/graphql.ts";

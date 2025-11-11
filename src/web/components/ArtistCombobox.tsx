@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useDebounce } from "use-debounce";
 import { useQuery } from "urql";
-import { type ArtistId, ArtistIdSchema } from "../../api/modules/artist/artist-types";
 import { Combobox, ComboboxLabel, ComboboxOption } from "./catalyst-ui/Combobox";
 import { queries } from "../client/queries";
 
@@ -12,7 +11,7 @@ interface ArtistOption {
 
 interface Props {
   artist: ArtistOption | null;
-  onChange: (artist: ArtistId | null) => void;
+  onChange: (artistId: null | string) => void;
   search: string;
   setArtist: (artist: ArtistOption | null) => void;
   setSearch: (search: string) => void;
@@ -22,7 +21,7 @@ export const ArtistCombobox = ({ artist, onChange, search, setArtist, setSearch 
   const [debouncedSearch] = useDebounce(search, 300);
 
   useEffect(() => {
-    onChange(ArtistIdSchema.nullable().parse(artist?.artistId ?? null));
+    onChange(artist?.artistId ?? null);
   }, [artist, onChange]);
 
   const [{ data }] = useQuery(queries.artists({ searchTerm: debouncedSearch }, { after: null, first: 10 }));

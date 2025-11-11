@@ -1,6 +1,15 @@
 import { type UseMutationExecute } from "urql";
-import { type CreateReviewMutation, type CreateSongMutation } from "../../types/__generated__/graphql.ts";
-import { type CreateReviewInput, type CreateSongInput, type Exact, graphql } from "../../types/client.ts";
+import {
+  type CreateReviewInput,
+  type CreateReviewMutation,
+  type CreateSongInput,
+  type CreateSongMutation,
+  type Exact,
+  graphql,
+  type LoginMutation,
+  type LogoutMutation,
+} from "../../types/client.ts";
+import { type LoginInput } from "../../types/resolvers.ts";
 
 export const createSong = graphql(`
   mutation CreateSong($input: CreateSongInput!) {
@@ -23,17 +32,88 @@ export const createSong = graphql(`
 const createReview = graphql(`
   mutation CreateReview($input: CreateReviewInput!) {
     createReview(input: $input) {
-      songId
+      id
+      song {
+        id
+        artists {
+          id
+          name
+          imageUrl
+        }
+        audioPreviewUrl
+        embedUrl
+        thumbnailUrl
+        title
+        date
+        reviews {
+          id
+          rating
+          text
+        }
+        averageRating
+      }
+      user {
+        username
+        displayName
+        avatarUri
+        createdAt
+      }
       rating
       text
     }
   }
 `);
 
+const login = graphql(`
+  mutation Login($input: LoginInput!) {
+    login(input: $input) {
+      username
+      displayName
+      avatarUri
+      createdAt
+      reviews {
+        id
+        song {
+          id
+          artists {
+            id
+            name
+            imageUrl
+          }
+          audioPreviewUrl
+          embedUrl
+          thumbnailUrl
+          title
+          date
+          averageRating
+        }
+        user {
+          username
+          displayName
+          avatarUri
+          createdAt
+        }
+        rating
+        text
+      }
+    }
+  }
+`);
+
+const logout = graphql(`
+  mutation Logout {
+    logout
+  }
+`);
+
 export const mutations = {
   createReview,
   createSong,
+  login,
+  logout,
 } as const;
 
 export type UseCreateReviewMutation = UseMutationExecute<CreateReviewMutation, Exact<{ input: CreateReviewInput }>>;
 export type UseCreateSongMutation = UseMutationExecute<CreateSongMutation, Exact<{ input: CreateSongInput }>>;
+export type UseLoginMutation = UseMutationExecute<LoginMutation, Exact<{ input: LoginInput }>>;
+export type UseLogoutMutation = UseMutationExecute<LogoutMutation, Exact<Record<string, never>>>;

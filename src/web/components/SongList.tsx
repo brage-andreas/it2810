@@ -1,13 +1,13 @@
 import { type CombinedError } from "urql";
+import { type SongFragment } from "../../types/client.ts";
 import { SongCardSkeleton } from "./SongCardSkeleton.tsx";
-import { type Song } from "../../types/client.ts";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { SongCard } from "./SongCard.tsx";
 
 interface Props {
   error: CombinedError | undefined;
   fetching: boolean;
-  songs: Array<Song>;
+  songs: Array<SongFragment>;
 }
 
 export const SongList = ({ error, fetching, songs }: Props) => {

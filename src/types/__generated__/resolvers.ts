@@ -1,4 +1,8 @@
 import type { GraphQLResolveInfo } from 'graphql';
+import type { Artist as ArtistModel } from '../../api/modules/artist/artist-types';
+import type { Review as ReviewModel } from '../../api/modules/review/review-types';
+import type { Song as SongModel } from '../../api/modules/song/song-types';
+import type { User as UserModel } from '../../api/modules/user/user-types';
 import type { Ctx } from '../../api/modules/core';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
@@ -7,6 +11,7 @@ export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: 
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
 export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 export type RequireFields<T, K extends keyof T> = Omit<T, K> & { [P in K]-?: NonNullable<T[P]> };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -64,10 +69,24 @@ export type CreateSongInput = {
   id: Scalars['ID']['input'];
 };
 
+export type CreateUserInput = {
+  displayName: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+  username: Scalars['String']['input'];
+};
+
+export type LoginInput = {
+  password: Scalars['String']['input'];
+  username: Scalars['String']['input'];
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   createReview: Review;
   createSong: BaseSong;
+  login: User;
+  logout: Scalars['Boolean']['output'];
+  register: User;
 };
 
 
@@ -78,6 +97,16 @@ export type MutationCreateReviewArgs = {
 
 export type MutationCreateSongArgs = {
   input: CreateSongInput;
+};
+
+
+export type MutationLoginArgs = {
+  input: LoginInput;
+};
+
+
+export type MutationRegisterArgs = {
+  input: CreateUserInput;
 };
 
 export type PageInfo = {
@@ -91,10 +120,13 @@ export type Query = {
   artist?: Maybe<Artist>;
   artists: ArtistConnection;
   averageRating?: Maybe<Scalars['Float']['output']>;
+  me?: Maybe<User>;
   reviews: Array<Review>;
   song?: Maybe<Song>;
   songs: SongConnection;
   spotifyTrack?: Maybe<BaseSong>;
+  user?: Maybe<User>;
+  users: UserConnection;
 };
 
 
@@ -134,12 +166,25 @@ export type QuerySpotifyTrackArgs = {
   trackUrl: Scalars['String']['input'];
 };
 
+
+export type QueryUserArgs = {
+  username: Scalars['String']['input'];
+};
+
+
+export type QueryUsersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  input?: InputMaybe<UsersQueryInput>;
+};
+
 export type Review = {
   __typename?: 'Review';
   id: Scalars['ID']['output'];
   rating: Scalars['Int']['output'];
-  songId: Scalars['ID']['output'];
+  song: Song;
   text?: Maybe<Scalars['String']['output']>;
+  user: User;
 };
 
 export type ReviewWriteInput = {
@@ -190,6 +235,29 @@ export type Track = {
   id: Scalars['String']['output'];
   thumbnailUrl: Scalars['String']['output'];
   title: Scalars['String']['output'];
+};
+
+export type User = {
+  __typename?: 'User';
+  avatarUri: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
+  displayName: Scalars['String']['output'];
+  reviews: Array<Review>;
+  username: Scalars['String']['output'];
+};
+
+export type UserConnection = {
+  __typename?: 'UserConnection';
+  nodes: Array<User>;
+  pageInfo: PageInfo;
+};
+
+export type UsersQueryInput = {
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  orderDirection?: InputMaybe<Scalars['String']['input']>;
+  reviewIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  searchTerm?: InputMaybe<Scalars['String']['input']>;
+  userIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
 
@@ -265,61 +333,71 @@ export type DirectiveResolverFn<TResult = Record<PropertyKey, never>, TParent = 
 /** Mapping of interface types */
 export type ResolversInterfaceTypes<_RefType extends Record<string, unknown>> = {
   Track:
-    | ( BaseSong )
-    | ( Song )
+    | ( Omit<BaseSong, 'artists'> & { artists: Array<_RefType['Artist']> } )
+    | ( SongModel )
   ;
 };
 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = {
-  Artist: ResolverTypeWrapper<Artist>;
-  ArtistConnection: ResolverTypeWrapper<ArtistConnection>;
+  Artist: ResolverTypeWrapper<ArtistModel>;
+  ArtistConnection: ResolverTypeWrapper<Omit<ArtistConnection, 'nodes'> & { nodes: Array<ResolversTypes['Artist']> }>;
   ArtistWriteInput: ArtistWriteInput;
   ArtistsQueryInput: ArtistsQueryInput;
-  BaseSong: ResolverTypeWrapper<BaseSong>;
+  BaseSong: ResolverTypeWrapper<Omit<BaseSong, 'artists'> & { artists: Array<ResolversTypes['Artist']> }>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   CreateReviewInput: CreateReviewInput;
   CreateSongInput: CreateSongInput;
+  CreateUserInput: CreateUserInput;
   Float: ResolverTypeWrapper<Scalars['Float']['output']>;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
+  LoginInput: LoginInput;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
   PageInfo: ResolverTypeWrapper<PageInfo>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
-  Review: ResolverTypeWrapper<Review>;
+  Review: ResolverTypeWrapper<ReviewModel>;
   ReviewWriteInput: ReviewWriteInput;
-  Song: ResolverTypeWrapper<Song>;
-  SongConnection: ResolverTypeWrapper<SongConnection>;
+  Song: ResolverTypeWrapper<SongModel>;
+  SongConnection: ResolverTypeWrapper<Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversTypes['Song']> }>;
   SongWriteInput: SongWriteInput;
   SongsQueryInput: SongsQueryInput;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Track: ResolverTypeWrapper<ResolversInterfaceTypes<ResolversTypes>['Track']>;
+  User: ResolverTypeWrapper<UserModel>;
+  UserConnection: ResolverTypeWrapper<Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversTypes['User']> }>;
+  UsersQueryInput: UsersQueryInput;
 };
 
 /** Mapping between all available schema types and the resolvers parents */
 export type ResolversParentTypes = {
-  Artist: Artist;
-  ArtistConnection: ArtistConnection;
+  Artist: ArtistModel;
+  ArtistConnection: Omit<ArtistConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Artist']> };
   ArtistWriteInput: ArtistWriteInput;
   ArtistsQueryInput: ArtistsQueryInput;
-  BaseSong: BaseSong;
+  BaseSong: Omit<BaseSong, 'artists'> & { artists: Array<ResolversParentTypes['Artist']> };
   Boolean: Scalars['Boolean']['output'];
   CreateReviewInput: CreateReviewInput;
   CreateSongInput: CreateSongInput;
+  CreateUserInput: CreateUserInput;
   Float: Scalars['Float']['output'];
   ID: Scalars['ID']['output'];
   Int: Scalars['Int']['output'];
+  LoginInput: LoginInput;
   Mutation: Record<PropertyKey, never>;
   PageInfo: PageInfo;
   Query: Record<PropertyKey, never>;
-  Review: Review;
+  Review: ReviewModel;
   ReviewWriteInput: ReviewWriteInput;
-  Song: Song;
-  SongConnection: SongConnection;
+  Song: SongModel;
+  SongConnection: Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Song']> };
   SongWriteInput: SongWriteInput;
   SongsQueryInput: SongsQueryInput;
   String: Scalars['String']['output'];
   Track: ResolversInterfaceTypes<ResolversParentTypes>['Track'];
+  User: UserModel;
+  UserConnection: Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['User']> };
+  UsersQueryInput: UsersQueryInput;
 };
 
 export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Artist'] = ResolversParentTypes['Artist']> = {
@@ -347,6 +425,9 @@ export type BaseSongResolvers<ContextType = Ctx, ParentType extends ResolversPar
 export type MutationResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = {
   createReview?: Resolver<ResolversTypes['Review'], ParentType, ContextType, RequireFields<MutationCreateReviewArgs, 'input'>>;
   createSong?: Resolver<ResolversTypes['BaseSong'], ParentType, ContextType, RequireFields<MutationCreateSongArgs, 'input'>>;
+  login?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationLoginArgs, 'input'>>;
+  logout?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  register?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationRegisterArgs, 'input'>>;
 };
 
 export type PageInfoResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['PageInfo'] = ResolversParentTypes['PageInfo']> = {
@@ -358,17 +439,21 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   artist?: Resolver<Maybe<ResolversTypes['Artist']>, ParentType, ContextType, RequireFields<QueryArtistArgs, 'id'>>;
   artists?: Resolver<ResolversTypes['ArtistConnection'], ParentType, ContextType, Partial<QueryArtistsArgs>>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType, RequireFields<QueryAverageRatingArgs, 'songId'>>;
+  me?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType>;
   reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType, RequireFields<QueryReviewsArgs, 'songId'>>;
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
   songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;
   spotifyTrack?: Resolver<Maybe<ResolversTypes['BaseSong']>, ParentType, ContextType, RequireFields<QuerySpotifyTrackArgs, 'trackUrl'>>;
+  user?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType, RequireFields<QueryUserArgs, 'username'>>;
+  users?: Resolver<ResolversTypes['UserConnection'], ParentType, ContextType, Partial<QueryUsersArgs>>;
 };
 
 export type ReviewResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Review'] = ResolversParentTypes['Review']> = {
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   rating?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
-  songId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  song?: Resolver<ResolversTypes['Song'], ParentType, ContextType>;
   text?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  user?: Resolver<ResolversTypes['User'], ParentType, ContextType>;
 };
 
 export type SongResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Song'] = ResolversParentTypes['Song']> = {
@@ -393,6 +478,19 @@ export type TrackResolvers<ContextType = Ctx, ParentType extends ResolversParent
   __resolveType: TypeResolveFn<'BaseSong' | 'Song', ParentType, ContextType>;
 };
 
+export type UserResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['User'] = ResolversParentTypes['User']> = {
+  avatarUri?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  displayName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType>;
+  username?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+};
+
+export type UserConnectionResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['UserConnection'] = ResolversParentTypes['UserConnection']> = {
+  nodes?: Resolver<Array<ResolversTypes['User']>, ParentType, ContextType>;
+  pageInfo?: Resolver<ResolversTypes['PageInfo'], ParentType, ContextType>;
+};
+
 export type Resolvers<ContextType = Ctx> = {
   Artist?: ArtistResolvers<ContextType>;
   ArtistConnection?: ArtistConnectionResolvers<ContextType>;
@@ -404,5 +502,7 @@ export type Resolvers<ContextType = Ctx> = {
   Song?: SongResolvers<ContextType>;
   SongConnection?: SongConnectionResolvers<ContextType>;
   Track?: TrackResolvers<ContextType>;
+  User?: UserResolvers<ContextType>;
+  UserConnection?: UserConnectionResolvers<ContextType>;
 };
 

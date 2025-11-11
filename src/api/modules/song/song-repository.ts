@@ -1,12 +1,12 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
-import { type Song, type SongFilter, type SongId, SongSchema, type SongWrite } from "./song-types.ts";
-import { type Page } from "../../../types/pagination.ts";
+import { type Song, type SongFilter, type SongPage, SongSchema, type SongWrite } from "./song-types.ts";
 import { type Artist } from "../artist/artist-types.ts";
+import { type SongId } from "../../types/id.ts";
 
 export interface SongRepository {
   create: (songId: SongId, artists: Array<Artist>, data: SongWrite) => Promise<Song>;
   findById: (songId: SongId) => Promise<null | Song>;
-  findMany: (filter: SongFilter, page: Page) => Promise<Array<Song>>;
+  findMany: (filter: SongFilter, page: SongPage) => Promise<Array<Song>>;
 }
 
 const SONG_INCLUDES = {
@@ -20,7 +20,7 @@ const SONG_INCLUDES = {
 type SongWithIncludes = Prisma.SongGetPayload<{ include: typeof SONG_INCLUDES }>;
 
 function parseSong(song: SongWithIncludes): Song {
-  const { date, songArtist, ...data } = song;
+  const { songArtist, ...data } = song;
 
   const artists = songArtist.map((sa) => {
     return sa.artist;
@@ -29,7 +29,6 @@ function parseSong(song: SongWithIncludes): Song {
   return SongSchema.parse({
     ...data,
     artists,
-    date: date.toISOString(),
   });
 }
 

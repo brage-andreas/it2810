@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 import Tilt from "react-parallax-tilt";
 import { getReviewColorScheme } from "../utils/review-colors.ts";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
+import { type SongFragment } from "../../types/client.ts";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { FavoriteButton } from "./FavoriteButton.tsx";
-import { type Song } from "../../types/client.ts";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
@@ -14,7 +14,7 @@ import { cn } from "../utils/cn.ts";
 interface SongCardProps {
   fill?: boolean;
   height?: `h-${number}`;
-  song: Song;
+  song: SongFragment;
   width?: `w-${number}`;
 }
 

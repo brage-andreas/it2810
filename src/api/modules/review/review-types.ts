@@ -1,13 +1,12 @@
 import z from "zod";
-import { SongIdSchema } from "../song/song-types.ts";
-
-export const ReviewIdSchema = z.uuid().brand<"ReviewId">();
+import { ReviewIdSchema, SongIdSchema, UsernameSchema } from "../../types/id.ts";
 
 export const ReviewSchema = z.object({
   id: ReviewIdSchema,
   rating: z.int().min(1).max(5),
   songId: SongIdSchema,
   text: z.string().trim().max(1000).nullable(),
+  username: UsernameSchema,
 });
 
 export const ReviewWriteSchema = ReviewSchema.pick({
@@ -21,5 +20,4 @@ export const ReviewInputSchema = z.object({
 });
 
 export type Review = z.infer<typeof ReviewSchema>;
-export type ReviewId = z.infer<typeof ReviewIdSchema>;
 export type ReviewWrite = z.infer<typeof ReviewWriteSchema>;

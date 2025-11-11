@@ -6,11 +6,13 @@ const HttpCode = {
   BadRequest: 400,
   InternalServerError: 500,
   NotFound: 404,
+  Unauthorized: 401,
 };
 
 const ApplicationErrorCode = {
   InternalServerError: "INTERNAL_SERVER_ERROR",
   NotFound: "NOT_FOUND",
+  Unauthorized: "UNAUTHORIZED",
   ValidationFailed: "VALIDATION_FAILED",
 } as const;
 
@@ -35,6 +37,12 @@ export class InternalServerError extends ApplicationError {
 export class NotFoundError extends ApplicationError {
   public constructor(message: string) {
     super(message, ApplicationErrorCode.NotFound);
+  }
+}
+
+export class UnauthorizedError extends ApplicationError {
+  public constructor(message: string) {
+    super(message, ApplicationErrorCode.Unauthorized);
   }
 }
 
@@ -67,6 +75,8 @@ export const toGraphQLError = (error: unknown): GraphQLError => {
       httpStatus = HttpCode.NotFound;
     } else if (error instanceof ValidationFailedError) {
       httpStatus = HttpCode.BadRequest;
+    } else if (error instanceof UnauthorizedError) {
+      httpStatus = HttpCode.Unauthorized;
     }
 
     return new GraphQLError(error.message, {

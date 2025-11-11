@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { type ReviewWrite } from "../../modules/review/review-types.ts";
-import { type SongId } from "../../modules/song/song-types.ts";
+import { type SongId } from "../../types/id.ts";
 
 // This is very overengineered for what it is, but it will assign a song a random quality and then with a random amount
 // of noise generate reviews that generally reflect that quality. This makes it so the songs feel more realistic in
@@ -114,7 +114,8 @@ const getReviewCount = () => {
     return 1;
   }
 
-  return Math.floor(Math.random() * 25) + 4;
+  // Max 50 reviews
+  return Math.floor(Math.random() * 42) + 4;
 };
 
 export const getReviewFixtures = (songIds: Array<SongId>): Map<SongId, Array<ReviewWrite>> => {

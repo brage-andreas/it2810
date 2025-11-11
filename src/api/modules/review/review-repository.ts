@@ -1,12 +1,14 @@
 import { type PrismaClient } from "@prisma/client";
-import { type Review, type ReviewId, ReviewSchema, type ReviewWrite } from "./review-types.ts";
-import { type SongId } from "../song/song-types.ts";
+import { type Review, ReviewSchema, type ReviewWrite } from "./review-types.ts";
+import { type ReviewId, type SongId, type Username } from "../../types/id.ts";
 
 export interface ReviewRepository {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
-  create: (songId: SongId, data: ReviewWrite) => Promise<Review>;
+  create: (songId: SongId, username: Username, data: ReviewWrite) => Promise<Review>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
+  findByUsername: (username: Username) => Promise<Array<Review>>;
+  update: (reviewId: ReviewId, data: ReviewWrite) => Promise<Review>;
 }
 
 export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
@@ -24,12 +26,13 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       return result._avg.rating ?? null;
     },
 
-    create: async (songId, data) => {
+    create: async (songId, username, data) => {
       const review = await prisma.review.create({
         data: {
           rating: data.rating,
           songId,
           text: data.text,
+          username,
         },
       });
 
@@ -54,6 +57,30 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       });
 
       return ReviewSchema.array().parse(reviews);
+    },
+
+    findByUsername: async (username) => {
+      const reviews = await prisma.review.findMany({
+        where: {
+          username,
+        },
+      });
+
+      return ReviewSchema.array().parse(reviews);
+    },
+
+    update: async (id, data) => {
+      const review = await prisma.review.update({
+        data: {
+          rating: data.rating,
+          text: data.text,
+        },
+        where: {
+          id,
+        },
+      });
+
+      return ReviewSchema.parse(review);
     },
   };
 };

@@ -2,26 +2,24 @@ import { IconStarFilled } from "@tabler/icons-react";
 import { format, isThisYear } from "date-fns";
 import { Link } from "react-router-dom";
 import { enGB } from "date-fns/locale";
-import { type Review } from "../../types/client.ts";
+import { type ReviewFragment } from "../../types/client.ts";
 import { Text } from "./catalyst-ui/Text.tsx";
 
 interface ReviewCardProps {
-  review: Review;
+  review: ReviewFragment;
 }
 
 const ReviewCard = ({ review }: ReviewCardProps) => {
-  const placeholderUsername = "Placeholder user";
-
   const placeholderReviewDate = new Date();
   const formatString = isThisYear(placeholderReviewDate) ? "MMMM do" : "MMMM do yyyy";
-  const placeholderDate = format(new Date(), formatString, { locale: enGB });
+  const placeholderDate = format(placeholderReviewDate, formatString, { locale: enGB });
 
   return (
     <div className="flex flex-col gap-3 bg-white/5 border border-white/10 rounded-lg p-4" key={review.id}>
       <div className="flex flex-row justify-between">
         <Link className="group flex flex-row gap-2 items-center" to="#">
-          <div aria-label="Artist picture placeholder" className="h-6 w-6 rounded-full bg-zinc-500" />
-          <Text className="group-hover:text-white text-base">{placeholderUsername}</Text>
+          <img className="h-6 w-6 rounded-full bg-white" src={review.user.avatarUri} />
+          <Text className="group-hover:text-white text-base">{review.user.displayName}</Text>
         </Link>
 
         <Text className="text-sm">{placeholderDate}</Text>

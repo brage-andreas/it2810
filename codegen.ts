@@ -5,7 +5,7 @@ const config: CodegenConfig = {
   // This is where it looks for queries and mutations
   documents: ["src/**/*.{ts,tsx,graphql}"],
   generates: {
-    "./src/types/__generated__/": {
+    "./src/types/__generated__/client/": {
       config: {
         useTypeImports: true,
       },
@@ -16,6 +16,13 @@ const config: CodegenConfig = {
       config: {
         // This is relative to the output file
         contextType: "../../api/modules/core#Ctx",
+        mappers: {
+          Artist: "../../api/modules/artist/artist-types#Artist",
+          Review: "../../api/modules/review/review-types#Review",
+          Song: "../../api/modules/song/song-types#Song",
+          User: "../../api/modules/user/user-types#User",
+        },
+        mapperTypeSuffix: "Model",
         useTypeImports: true,
       },
       plugins: ["typescript", "typescript-resolvers"],

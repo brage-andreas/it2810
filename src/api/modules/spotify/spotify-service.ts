@@ -1,8 +1,9 @@
 import { SpotifyApi, type Artist as SpotifyArtist, type Track } from "@spotify/web-api-ts-sdk";
 import { type SpotifyTrackUrl, SpotifyTrackUrlSchema } from "./spotify-types.ts";
-import { type Song, SongIdSchema, SongSchema } from "../song/song-types.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../../env.ts";
-import { ArtistIdSchema, ArtistSchema } from "../artist/artist-types.ts";
+import { ArtistIdSchema, SongIdSchema } from "../../types/id.ts";
+import { type Song, SongSchema } from "../song/song-types.ts";
+import { ArtistSchema } from "../artist/artist-types.ts";
 import { ValidationFailedError } from "../error.ts";
 
 export interface SpotifyService {

@@ -5,9 +5,9 @@ import { Dialog, DialogBody, DialogCloseButton, DialogTitle } from "./catalyst-u
 import { ErrorMessage, Field, Label } from "../components/catalyst-ui/Fieldset";
 import { type UseCreateReviewMutation } from "../client/mutations.ts";
 import { Textarea } from "../components/catalyst-ui/Textarea";
+import { type SongFragment } from "../../types/client.ts";
 import { Button } from "../components/catalyst-ui/Button";
 import { Input } from "../components/catalyst-ui/Input";
-import { type Song } from "../../types/client.ts";
 
 const FormSchema = z.object({
   rating: z
@@ -23,7 +23,7 @@ interface Props {
   createReview: UseCreateReviewMutation;
   isOpen?: boolean;
   onClose: () => void;
-  song: Song;
+  song: SongFragment;
 }
 
 export const CreateReviewModal = ({ createReview, isOpen, onClose, song }: Props) => {

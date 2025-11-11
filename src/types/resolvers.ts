@@ -1,1 +1,1 @@
-export * from "./__generated__/resolvers";
+export * from "./__generated__/resolvers.ts";
