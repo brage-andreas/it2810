@@ -208,6 +208,19 @@ const me = () => {
   };
 };
 
+const usernameExists = (username: string) => {
+  const query = graphql(`
+    query UsernameExists($username: String!) {
+      usernameExists(username: $username)
+    }
+  `);
+
+  return {
+    query,
+    variables: { username },
+  };
+};
+
 export const queries = {
   artist,
   artists,
@@ -215,4 +228,5 @@ export const queries = {
   song,
   songs,
   spotifyTrack,
+  usernameExists,
 };

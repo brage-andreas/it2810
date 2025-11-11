@@ -60,8 +60,8 @@ export const AvatarButton = forwardRef(
       ...props
     }: AvatarProps &
       (
-        | (Omit<Headless.ButtonProps, "as" | "className"> & { href?: never })
-        | (Omit<React.ComponentPropsWithoutRef<typeof Link>, "className"> & { href: string })
+        | (Omit<Headless.ButtonProps, "as" | "className"> & { to?: never })
+        | (Omit<React.ComponentPropsWithoutRef<typeof Link>, "className"> & { to: string })
       ),
     ref: React.ForwardedRef<HTMLButtonElement>
   ) => {
@@ -71,7 +71,7 @@ export const AvatarButton = forwardRef(
       className
     );
 
-    return typeof props.href === "string" ? (
+    return typeof props.to === "string" ? (
       <Link {...props} className={classes} ref={ref as React.ForwardedRef<HTMLAnchorElement>}>
         <TouchTarget>
           <Avatar alt={alt} initials={initials} square={square} src={src} />

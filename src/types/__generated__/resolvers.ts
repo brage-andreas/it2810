@@ -126,6 +126,7 @@ export type Query = {
   songs: SongConnection;
   spotifyTrack?: Maybe<BaseSong>;
   user?: Maybe<User>;
+  usernameExists: Scalars['Boolean']['output'];
   users: UserConnection;
 };
 
@@ -168,6 +169,11 @@ export type QuerySpotifyTrackArgs = {
 
 
 export type QueryUserArgs = {
+  username: Scalars['String']['input'];
+};
+
+
+export type QueryUsernameExistsArgs = {
   username: Scalars['String']['input'];
 };
 
@@ -445,6 +451,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;
   spotifyTrack?: Resolver<Maybe<ResolversTypes['BaseSong']>, ParentType, ContextType, RequireFields<QuerySpotifyTrackArgs, 'trackUrl'>>;
   user?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType, RequireFields<QueryUserArgs, 'username'>>;
+  usernameExists?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<QueryUsernameExistsArgs, 'username'>>;
   users?: Resolver<ResolversTypes['UserConnection'], ParentType, ContextType, Partial<QueryUsersArgs>>;
 };
 

@@ -71,8 +71,8 @@ export function DropdownItem({
   className,
   ...props
 }: { className?: string } & (
-  | (Omit<Headless.MenuItemProps<"button">, "as" | "className"> & { href?: never })
-  | (Omit<Headless.MenuItemProps<typeof Link>, "as" | "className"> & { href: string })
+  | (Omit<Headless.MenuItemProps<"button">, "as" | "className"> & { to?: never })
+  | (Omit<Headless.MenuItemProps<typeof Link>, "as" | "className"> & { to: string })
 )) {
   const classes = cn(
     // Base styles
@@ -95,7 +95,7 @@ export function DropdownItem({
     className
   );
 
-  return typeof props.href === "string" ? (
+  return typeof props.to === "string" ? (
     <Headless.MenuItem as={Link} {...props} className={classes} />
   ) : (
     <Headless.MenuItem as="button" type="button" {...props} className={classes} />

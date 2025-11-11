@@ -37,8 +37,8 @@ export const NavbarItem = forwardRef(
       current,
       ...props
     }: { children: React.ReactNode; className?: string; current?: boolean } & (
-      | (Omit<Headless.ButtonProps, "as" | "className"> & { href?: never })
-      | (Omit<React.ComponentPropsWithoutRef<typeof Link>, "className"> & { href: string })
+      | (Omit<Headless.ButtonProps, "as" | "className"> & { to?: never })
+      | (Omit<React.ComponentPropsWithoutRef<typeof Link>, "className"> & { to: string })
     ),
     ref: React.ForwardedRef<HTMLAnchorElement | HTMLButtonElement>
   ) => {
@@ -69,7 +69,7 @@ export const NavbarItem = forwardRef(
             layoutId="current-indicator"
           />
         )}
-        {typeof props.href === "string" ? (
+        {typeof props.to === "string" ? (
           <Link
             {...props}
             className={classes}

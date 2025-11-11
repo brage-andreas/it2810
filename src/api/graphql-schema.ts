@@ -108,6 +108,7 @@ export const typeDefs = `#graphql
     user(username: String!): User
     users(input: UsersQueryInput, first: Int, after: String): UserConnection!
     me: User
+    usernameExists(username: String!): Boolean!
   }
 
   # Mutations

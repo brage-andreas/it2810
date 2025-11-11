@@ -79,8 +79,8 @@ export const SidebarItem = forwardRef(
       current,
       ...props
     }: { children: React.ReactNode; className?: string; current?: boolean } & (
-      | (Omit<Headless.ButtonProps, "as" | "className"> & { href?: never })
-      | (Omit<Headless.ButtonProps<typeof Link>, "as" | "className"> & { href: string })
+      | (Omit<Headless.ButtonProps, "as" | "className"> & { to?: never })
+      | (Omit<Headless.ButtonProps<typeof Link>, "as" | "className"> & { to: string })
     ),
     ref: React.ForwardedRef<HTMLAnchorElement | HTMLButtonElement>
   ) => {
@@ -114,7 +114,7 @@ export const SidebarItem = forwardRef(
             layoutId="current-indicator"
           />
         )}
-        {typeof props.href === "string" ? (
+        {typeof props.to === "string" ? (
           <Headless.CloseButton
             as={Link}
             {...props}

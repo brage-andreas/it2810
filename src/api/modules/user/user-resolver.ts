@@ -28,6 +28,12 @@ export const Query: Resolvers["Query"] = {
     return await ctx.service.user.getByUsername(username);
   },
 
+  usernameExists: async (_, { username }, ctx) => {
+    const parsedUsername = UsernameSchema.parse(username);
+
+    return await ctx.service.user.usernameExists(parsedUsername);
+  },
+
   users: async (_, { after, first, input }, ctx) => {
     const filter = UserFilterInputSchema.parse(input);
     const page = getPageSchema(UsernameSchema).parse({ after, first });

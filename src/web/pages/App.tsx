@@ -1,4 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Text } from "../components/catalyst-ui/Text.tsx";
+import RegisterPage from "./RegisterPage.tsx";
+import Navbar from "../components/Navbar.tsx";
+import SignInPage from "./SignInPage.tsx";
 import ArtistPage from "./ArtistPage";
 import SongPage from "./SongPage";
 import Page from "./Page";
@@ -6,11 +10,24 @@ import Page from "./Page";
 function App() {
   return (
     <BrowserRouter basename="/project2/">
+      <Navbar />
+
       <Routes>
         <Route element={<Page />} path="/" />
         <Route element={<SongPage />} path="/song/:id" />
         <Route element={<ArtistPage />} path="/artist/:id" />
+        <Route element={<SignInPage />} path="/sign-in" />
+        <Route element={<RegisterPage />} path="/register" />
       </Routes>
+
+      <footer className="flex flex-row gap-4 mt-16 mb-4">
+        <img alt="R☆YS Logo" className="w-12 h-12 rounded-md" src="rays.png" />
+
+        <div className="flex flex-col gap-0">
+          <Text>R☆YS</Text>
+          <Text>Est. {new Date().getFullYear()}. No rights reserved.</Text>
+        </div>
+      </footer>
     </BrowserRouter>
   );
 }

@@ -106,11 +106,48 @@ const logout = graphql(`
   }
 `);
 
+const registerUser = graphql(`
+  mutation RegisterUser($input: CreateUserInput!) {
+    register(input: $input) {
+      username
+      displayName
+      avatarUri
+      createdAt
+      reviews {
+        id
+        song {
+          id
+          artists {
+            id
+            name
+            imageUrl
+          }
+          audioPreviewUrl
+          embedUrl
+          thumbnailUrl
+          title
+          date
+          averageRating
+        }
+        user {
+          username
+          displayName
+          avatarUri
+          createdAt
+        }
+        rating
+        text
+      }
+    }
+  }
+`);
+
 export const mutations = {
   createReview,
   createSong,
   login,
   logout,
+  registerUser,
 } as const;
 
 export type UseCreateReviewMutation = UseMutationExecute<CreateReviewMutation, Exact<{ input: CreateReviewInput }>>;

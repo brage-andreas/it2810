@@ -16,6 +16,7 @@ export interface UserRepository {
   findByUsername: (username: Username) => Promise<null | User>;
   findByUsernameWithPasswordHash: (username: Username) => Promise<null | UserWithPasswordHash>;
   findMany: (filter: UserFilter, page: UserPage) => Promise<Array<User>>;
+  usernameExists: (username: Username) => Promise<boolean>;
 }
 
 export const getUserRepository = (prisma: PrismaClient): UserRepository => {
@@ -126,6 +127,16 @@ export const getUserRepository = (prisma: PrismaClient): UserRepository => {
       });
 
       return UserSchema.array().parse(users);
+    },
+
+    usernameExists: async (username) => {
+      const user = await prisma.user.findUnique({
+        where: {
+          username,
+        },
+      });
+
+      return user !== null;
     },
   };
 };

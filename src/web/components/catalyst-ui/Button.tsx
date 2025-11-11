@@ -159,8 +159,8 @@ const styles = {
 };
 
 type ButtonProps = { children: React.ReactNode; className?: string } & (
-  | (Omit<Headless.ButtonProps, "as" | "className"> & { href?: never })
-  | (Omit<React.ComponentPropsWithoutRef<typeof Link>, "className"> & { href: string })
+  | (Omit<Headless.ButtonProps, "as" | "className"> & { to?: never })
+  | (Omit<React.ComponentPropsWithoutRef<typeof Link>, "className"> & { to: string })
 ) &
   (
     | { color?: keyof typeof styles.colors; outline?: never; plain?: never }
@@ -176,7 +176,7 @@ export const Button = forwardRef(
       className
     );
 
-    return typeof props.href === "string" ? (
+    return typeof props.to === "string" ? (
       <Link {...props} className={classes} ref={ref as React.ForwardedRef<HTMLAnchorElement>}>
         <TouchTarget>{children}</TouchTarget>
       </Link>

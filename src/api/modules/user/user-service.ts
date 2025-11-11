@@ -19,6 +19,7 @@ export interface UserService {
   findMany: (filter: UserFilter, page: UserPage) => Promise<Array<User>>;
   getByUsername: (username: Username) => Promise<User>;
   login: (username: Username, unhashedPassword: string) => Promise<AuthResponse>;
+  usernameExists: (username: Username) => Promise<boolean>;
 }
 
 const generateAvatarUri = (seed: string): string => {
@@ -83,6 +84,10 @@ export const getUserService = (userRepository: UserRepository): UserService => {
         token,
         user: userWithoutPassword,
       };
+    },
+
+    usernameExists: async (username) => {
+      return userRepository.usernameExists(username);
     },
   };
 };
