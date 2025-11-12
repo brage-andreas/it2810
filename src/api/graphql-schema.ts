@@ -1,17 +1,19 @@
 export const typeDefs = `#graphql
   interface Track {
     id: String!
+    createdAt: String!
     artists: [Artist!]!
-    audioPreviewUrl: String
-    embedUrl: String!
-    thumbnailUrl: String!
+    previewUrl: String
+    imageUrl: String!
     title: String!
-    date: String!
+    releasedAt: String!
+    popularity: Int!
   }
 
   # Queries
   type Review {
     id: ID!
+    createdAt: String!
     song: Song!
     user: User!
     rating: Int!
@@ -20,28 +22,33 @@ export const typeDefs = `#graphql
 
   type Artist {
     id: String!
+    createdAt: String!
     name: String!
     imageUrl: String!
+    popularity: Int!
+    genres: [String!]!
   }
 
   type BaseSong implements Track {
     id: String!
+    createdAt: String!
     artists: [Artist!]!
-    audioPreviewUrl: String
-    embedUrl: String!
-    thumbnailUrl: String!
+    previewUrl: String
+    imageUrl: String!
     title: String!
-    date: String!
+    releasedAt: String!
+    popularity: Int!
   }
 
   type Song implements Track {
     id: String!
+    createdAt: String!
     artists: [Artist!]!
-    audioPreviewUrl: String
-    embedUrl: String!
-    thumbnailUrl: String!
+    previewUrl: String
+    imageUrl: String!
     title: String!
-    date: String!
+    releasedAt: String!
+    popularity: Int!
 
     reviews: [Review!]!
     averageRating: Float
@@ -116,14 +123,16 @@ export const typeDefs = `#graphql
     id: String!
     name: String!
     imageUrl: String!
+    popularity: Int!
+    genres: [String!]!
   }
 
   input SongWriteInput {
     title: String!
-    thumbnailUrl: String!
-    embedUrl: String!
-    audioPreviewUrl: String
-    date: String!
+    imageUrl: String!
+    previewUrl: String
+    releasedAt: String!
+    popularity: Int!
   }
 
   input ReviewWriteInput {

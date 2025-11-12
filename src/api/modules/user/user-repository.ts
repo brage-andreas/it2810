@@ -12,7 +12,7 @@ import {
 import { type Username } from "../../types/id.ts";
 
 export interface UserRepository {
-  create: (hashedPassword: UserPassword, data: UserWrite) => Promise<User>;
+  create: (hashedPassword: UserPassword, data: UserWrite, createdAt?: Date) => Promise<User>;
   findByUsername: (username: Username) => Promise<null | User>;
   findByUsernameWithPasswordHash: (username: Username) => Promise<null | UserWithPasswordHash>;
   findMany: (filter: UserFilter, page: UserPage) => Promise<Array<User>>;
@@ -21,10 +21,11 @@ export interface UserRepository {
 
 export const getUserRepository = (prisma: PrismaClient): UserRepository => {
   return {
-    create: async (hashedPassword, data) => {
+    create: async (hashedPassword, data, createdAt) => {
       const user = await prisma.user.create({
         data: {
           avatarUri: data.avatarUri,
+          createdAt,
           displayName: data.displayName,
           password: hashedPassword,
           username: data.username,

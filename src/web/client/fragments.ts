@@ -3,19 +3,24 @@ import { graphql } from "../../types/client.ts";
 export const SongFragment = graphql(`
   fragment Song on Song {
     id
+    createdAt
     title
-    date
-    thumbnailUrl
-    audioPreviewUrl
-    embedUrl
+    releasedAt
+    imageUrl
+    previewUrl
+    popularity
     averageRating
     artists {
       id
+      createdAt
       name
       imageUrl
+      popularity
+      genres
     }
     reviews {
       id
+      createdAt
       rating
       text
       user {
@@ -34,6 +39,7 @@ export const SongFragment = graphql(`
 export const ReviewFragment = graphql(`
   fragment Review on Review {
     id
+    createdAt
     rating
     text
     user {
@@ -44,11 +50,12 @@ export const ReviewFragment = graphql(`
     }
     song {
       id
+      createdAt
       title
-      thumbnailUrl
-      audioPreviewUrl
-      embedUrl
-      date
+      imageUrl
+      previewUrl
+      releasedAt
+      popularity
       averageRating
     }
   }

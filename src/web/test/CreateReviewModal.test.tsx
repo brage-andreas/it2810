@@ -13,11 +13,12 @@ const mockUseQuery = vi.fn();
 const mockSong: Song = {
   artists: [],
   averageRating: 4.5,
-  date: "2023-01-01",
-  embedUrl: "https://example.com/embed",
+  createdAt: "2023-01-01",
   id: "1",
+  imageUrl: "https://example.com/thumbnail.jpg",
+  popularity: 50,
+  releasedAt: "2023-01-01",
   reviews: [],
-  thumbnailUrl: "https://example.com/thumbnail.jpg",
   title: "Test Song",
 };
 

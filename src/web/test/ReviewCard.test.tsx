@@ -10,15 +10,17 @@ describe("ReviewCard", () => {
       <MemoryRouter>
         <ReviewCard
           review={{
+            createdAt: new Date().toISOString(),
             id: "1",
             rating: 5,
             song: {
-              audioPreviewUrl: null,
               averageRating: 3,
-              date: new Date().toISOString(),
-              embedUrl: "",
+              createdAt: new Date().toISOString(),
               id: "123",
-              thumbnailUrl: "",
+              imageUrl: "",
+              popularity: 20,
+              previewUrl: null,
+              releasedAt: new Date().toISOString(),
               title: "",
             },
             text: "Great song!",

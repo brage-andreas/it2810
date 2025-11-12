@@ -10,9 +10,8 @@ interface ReviewCardProps {
 }
 
 const ReviewCard = ({ review }: ReviewCardProps) => {
-  const placeholderReviewDate = new Date();
-  const formatString = isThisYear(placeholderReviewDate) ? "MMMM do" : "MMMM do yyyy";
-  const placeholderDate = format(placeholderReviewDate, formatString, { locale: enGB });
+  const formatString = isThisYear(review.createdAt) ? "MMMM do, HH:mm" : "MMMM do yyyy";
+  const reviewedAt = format(review.createdAt, formatString, { locale: enGB });
 
   return (
     <div className="flex flex-col gap-3 bg-white/5 border border-white/10 rounded-lg p-4" key={review.id}>
@@ -22,7 +21,7 @@ const ReviewCard = ({ review }: ReviewCardProps) => {
           <Text className="group-hover:text-white text-base">{review.user.displayName}</Text>
         </Link>
 
-        <Text className="text-sm">{placeholderDate}</Text>
+        <Text className="text-sm">{reviewedAt}</Text>
       </div>
 
       <div className="flex flex-row w-fit items-center gap-2 px-2 rounded-md bg-white/5">

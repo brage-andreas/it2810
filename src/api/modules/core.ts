@@ -1,7 +1,7 @@
 import { type Request, type Response } from "express";
+import { extractAccessToken, getCookie, verifyAccessToken } from "../auth.ts";
 import { getReviewRepository } from "./review/review-repository.ts";
 import { getArtistRepository } from "./artist/artist-repository.ts";
-import { extractAccessToken, verifyAccessToken } from "../auth.ts";
 import { getSpotifyService } from "./spotify/spotify-service.ts";
 import { getReviewService } from "./review/review-service.ts";
 import { getSongRepository } from "./song/song-repository.ts";
@@ -57,7 +57,14 @@ export const createContext = async (input?: ContextParams) => {
     if (payload) {
       const username = UsernameSchema.parse(payload.sub);
 
-      user = await userService.getByUsername(username);
+      user = await userService.getByUsername(username).catch(() => {
+        return null;
+      });
+
+      // The user cannot be found so we deem the token invalid.
+      if (!user) {
+        res?.setHeader("Set-Cookie", getCookie("", 0));
+      }
     }
   }
 

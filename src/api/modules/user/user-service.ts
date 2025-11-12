@@ -15,7 +15,7 @@ import { type Username } from "../../types/id.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface UserService {
-  create: (unhashedPassword: UserPasswordWrite, data: Omit<UserWrite, "avatarUri">) => Promise<User>;
+  create: (unhashedPassword: UserPasswordWrite, data: Omit<UserWrite, "avatarUri">, createdAt?: Date) => Promise<User>;
   findMany: (filter: UserFilter, page: UserPage) => Promise<Array<User>>;
   getByUsername: (username: Username) => Promise<User>;
   login: (username: Username, unhashedPassword: string) => Promise<AuthResponse>;
@@ -40,14 +40,18 @@ const hashPassword = async (password: string): Promise<string> => {
 
 export const getUserService = (userRepository: UserRepository): UserService => {
   return {
-    create: async (unhashedPassword, data) => {
+    create: async (unhashedPassword, data, createdAt) => {
       const avatarUri = generateAvatarUri(data.displayName);
       const hashedPassword = await hashPassword(unhashedPassword);
 
-      return userRepository.create(hashedPassword, {
-        ...data,
-        avatarUri,
-      });
+      return userRepository.create(
+        hashedPassword,
+        {
+          ...data,
+          avatarUri,
+        },
+        createdAt
+      );
     },
 
     findMany: async (filter, page) => {

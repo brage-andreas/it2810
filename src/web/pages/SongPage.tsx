@@ -51,7 +51,7 @@ function SongPage() {
 
   const colors = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
 
-  const released = format(song.date, "MMMM do yyyy", { locale: enGB });
+  const released = format(song.releasedAt, "MMMM do yyyy", { locale: enGB });
 
   return (
     <section className="flex flex-col gap-8">
@@ -69,7 +69,7 @@ function SongPage() {
         <img
           alt={`Album cover for ${song.title}`}
           className={cn("aspect-square object-cover rounded-md size-60")}
-          src={song.thumbnailUrl}
+          src={song.imageUrl}
         />
 
         <div className="flex flex-col gap-3">
@@ -122,7 +122,7 @@ function SongPage() {
             </UnstyledButton>
           )}
 
-          {song.audioPreviewUrl && <AudioPlayer src={song.audioPreviewUrl} />}
+          {song.previewUrl && <AudioPlayer src={song.previewUrl} />}
         </div>
       </div>
 

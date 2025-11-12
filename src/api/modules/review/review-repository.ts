@@ -4,7 +4,7 @@ import { type ReviewId, type SongId, type Username } from "../../types/id.ts";
 
 export interface ReviewRepository {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
-  create: (songId: SongId, username: Username, data: ReviewWrite) => Promise<Review>;
+  create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
   findByUsername: (username: Username) => Promise<Array<Review>>;
@@ -26,9 +26,10 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       return result._avg.rating ?? null;
     },
 
-    create: async (songId, username, data) => {
+    create: async (songId, username, data, createdAt) => {
       const review = await prisma.review.create({
         data: {
+          createdAt,
           rating: data.rating,
           songId,
           text: data.text,
@@ -51,6 +52,9 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
 
     findBySongId: async (songId) => {
       const reviews = await prisma.review.findMany({
+        orderBy: {
+          createdAt: "desc",
+        },
         where: {
           songId,
         },
@@ -61,6 +65,9 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
 
     findByUsername: async (username) => {
       const reviews = await prisma.review.findMany({
+        orderBy: {
+          createdAt: "desc",
+        },
         where: {
           username,
         },

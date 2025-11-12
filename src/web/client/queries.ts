@@ -8,25 +8,31 @@ const songs = (filter: SongsQueryInput, page: Page<z.ZodString>) => {
       songs(input: $input, first: $first, after: $after) {
         nodes {
           id
+          createdAt
           artists {
             id
+            createdAt
             name
             imageUrl
+            popularity
+            genres
           }
-          audioPreviewUrl
-          embedUrl
-          thumbnailUrl
+          previewUrl
+          imageUrl
           title
-          date
+          popularity
+          releasedAt
           reviews {
             id
+            createdAt
             song {
               id
-              audioPreviewUrl
-              embedUrl
-              thumbnailUrl
+              createdAt
+              previewUrl
+              imageUrl
               title
-              date
+              popularity
+              releasedAt
               averageRating
             }
             user {
@@ -59,25 +65,31 @@ const song = (songId: Song["id"]) => {
     query Song($songId: ID!) {
       song(id: $songId) {
         id
+        createdAt
         artists {
           id
+          createdAt
           name
           imageUrl
+          popularity
+          genres
         }
-        audioPreviewUrl
-        embedUrl
-        thumbnailUrl
+        previewUrl
+        imageUrl
         title
-        date
+        popularity
+        releasedAt
         reviews {
           id
+          createdAt
           song {
             id
-            audioPreviewUrl
-            embedUrl
-            thumbnailUrl
+            createdAt
+            previewUrl
+            imageUrl
             title
-            date
+            popularity
+            releasedAt
             averageRating
           }
           user {
@@ -105,16 +117,20 @@ const spotifyTrack = (trackUrl: string) => {
     query SpotifyTrack($trackUrl: String!) {
       spotifyTrack(trackUrl: $trackUrl) {
         id
+        createdAt
         artists {
           id
+          createdAt
           name
           imageUrl
+          popularity
+          genres
         }
-        audioPreviewUrl
-        date
-        embedUrl
-        thumbnailUrl
+        previewUrl
+        releasedAt
+        imageUrl
         title
+        popularity
       }
     }
   `);
@@ -130,8 +146,11 @@ const artist = (artistId: Artist["id"]) => {
     query Artist($artistId: ID!) {
       artist(id: $artistId) {
         id
+        createdAt
         name
         imageUrl
+        popularity
+        genres
       }
     }
   `);
@@ -148,8 +167,11 @@ const artists = (filter: ArtistsQueryInput, page: Page<z.ZodString>) => {
       artists(input: $input) {
         nodes {
           id
+          createdAt
           name
           imageUrl
+          popularity
+          genres
         }
         pageInfo {
           hasNextPage
@@ -175,18 +197,23 @@ const me = () => {
         createdAt
         reviews {
           id
+          createdAt
           song {
             id
+            createdAt
             artists {
               id
+              createdAt
               name
               imageUrl
+              popularity
+              genres
             }
-            audioPreviewUrl
-            embedUrl
-            thumbnailUrl
+            previewUrl
+            imageUrl
             title
-            date
+            popularity
+            releasedAt
             averageRating
           }
           user {

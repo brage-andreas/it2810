@@ -8,9 +8,13 @@ datasource db {
 }
 
 model Artist {
-    id       String @id
-    name     String
-    imageUrl String @map("imageUrl")
+    id         String   @id
+    createdAt  DateTime @default(now()) @map("created_at")
+    name       String
+    imageUrl   String   @map("image_url")
+    genres     String[]
+    /// Spotify's popularity score from 0 to 100
+    popularity Int
 
     songArtist SongArtist[]
 
@@ -28,12 +32,14 @@ model SongArtist {
 }
 
 model Song {
-    id              String   @id
-    title           String
-    date            DateTime
-    embedUrl        String   @map("embed_url")
-    thumbnailUrl    String   @map("thumbnail_url")
-    audioPreviewUrl String?  @map("audio_preview_url")
+    id         String   @id
+    createdAt  DateTime @default(now()) @map("created_at")
+    title      String
+    releasedAt DateTime @map("released_at")
+    imageUrl   String   @map("image_url")
+    previewUrl String?  @map("preview_url")
+    /// Spotify's popularity score from 0 to 100
+    popularity Int
 
     reviews    Review[]
     songArtist SongArtist[]
@@ -42,9 +48,10 @@ model Song {
 }
 
 model Review {
-    id     String  @id @default(uuid())
-    rating Int
-    text   String?
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now()) @map("created_at")
+    rating    Int
+    text      String?
 
     songId   String @map("song_id")
     song     Song   @relation(fields: [songId], references: [id])
@@ -57,8 +64,8 @@ model Review {
 
 model User {
     username    String   @id
-    displayName String
     createdAt   DateTime @default(now()) @map("created_at")
+    displayName String
     avatarUri   String   @map("avatar_uri")
     /// Hashed password
     password    String

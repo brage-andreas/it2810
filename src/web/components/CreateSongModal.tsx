@@ -72,17 +72,31 @@ export const CreateSongModal = ({ createSong, isOpen, onClose, onSuccess }: Prop
       return;
     }
 
-    const { artists, id: spotifyId, ...data } = spotifyTrack;
+    const artists = spotifyTrack.artists.map((artist) => {
+      return {
+        genres: artist.genres,
+        id: artist.id,
+        imageUrl: artist.imageUrl,
+        name: artist.name,
+        popularity: artist.popularity,
+      };
+    });
 
     await createSong({
       input: {
         artists,
-        data,
-        id: spotifyId,
+        data: {
+          imageUrl: spotifyTrack.imageUrl,
+          popularity: spotifyTrack.popularity,
+          previewUrl: spotifyTrack.previewUrl,
+          releasedAt: spotifyTrack.releasedAt,
+          title: spotifyTrack.title,
+        },
+        id: spotifyTrack.id,
       },
     });
 
-    onSuccess?.(spotifyId);
+    onSuccess?.(spotifyTrack.id);
 
     close();
   };
@@ -92,6 +106,8 @@ export const CreateSongModal = ({ createSong, isOpen, onClose, onSuccess }: Prop
     setSpotifyTrack(null);
     onClose();
   };
+
+  const embedUrl = spotifyTrack ? `https://open.spotify.com/embed/track/${spotifyTrack.id}` : null;
 
   return (
     <Dialog onClose={close} open={isOpen} size="4xl">
@@ -122,12 +138,12 @@ export const CreateSongModal = ({ createSong, isOpen, onClose, onSuccess }: Prop
         </form>
 
         <div className="flex flex-col">
-          {spotifyTrack ? (
+          {spotifyTrack && embedUrl ? (
             <iframe
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               className="h-[152px] w-full min-w-[280px] rounded-lg"
               loading="lazy"
-              src={spotifyTrack.embedUrl}
+              src={embedUrl}
               title={`${spotifyTrack.title} preview`}
             />
           ) : (

@@ -15,16 +15,19 @@ export const createSong = graphql(`
   mutation CreateSong($input: CreateSongInput!) {
     createSong(input: $input) {
       id
+      createdAt
       artists {
         id
+        createdAt
         name
         imageUrl
+        popularity
+        genres
       }
-      audioPreviewUrl
-      embedUrl
-      thumbnailUrl
+      previewUrl
+      imageUrl
       title
-      date
+      releasedAt
     }
   }
 `);
@@ -33,18 +36,22 @@ const createReview = graphql(`
   mutation CreateReview($input: CreateReviewInput!) {
     createReview(input: $input) {
       id
+      createdAt
       song {
         id
+        createdAt
         artists {
           id
+          createdAt
           name
           imageUrl
+          popularity
+          genres
         }
-        audioPreviewUrl
-        embedUrl
-        thumbnailUrl
+        previewUrl
+        imageUrl
         title
-        date
+        releasedAt
         reviews {
           id
           rating
@@ -73,18 +80,23 @@ const login = graphql(`
       createdAt
       reviews {
         id
+        createdAt
         song {
           id
+          createdAt
           artists {
             id
+            createdAt
             name
             imageUrl
+            popularity
+            genres
           }
-          audioPreviewUrl
-          embedUrl
-          thumbnailUrl
+          previewUrl
+          imageUrl
           title
-          date
+          releasedAt
+          popularity
           averageRating
         }
         user {
@@ -115,18 +127,23 @@ const registerUser = graphql(`
       createdAt
       reviews {
         id
+        createdAt
         song {
           id
+          createdAt
           artists {
             id
+            createdAt
             name
             imageUrl
+            popularity
+            genres
           }
-          audioPreviewUrl
-          embedUrl
-          thumbnailUrl
+          previewUrl
+          imageUrl
           title
-          date
+          releasedAt
+          popularity
           averageRating
         }
         user {

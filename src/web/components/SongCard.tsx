@@ -42,7 +42,7 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
         <img
           alt={`Album cover for ${song.title}`}
           className={cn("aspect-square object-cover rounded-t-lg", h, w)}
-          src={song.thumbnailUrl}
+          src={song.imageUrl}
         />
 
         <div

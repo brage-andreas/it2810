@@ -38,29 +38,34 @@ function getLargestImage(images?: Array<{ height: number; url: string; width: nu
 }
 
 export const mapSpotifyTrackToSong = (spotifyTrack: Track, spotifyArtists: Array<SpotifyArtist>): Song => {
-  const signedTrackId = SongIdSchema.parse(spotifyTrack.id);
-  const date = new Date(spotifyTrack.album.release_date).toISOString();
+  const id = SongIdSchema.parse(spotifyTrack.id);
+  const releasedAt = new Date(spotifyTrack.album.release_date).toISOString();
+  const imageUrl = getLargestImage(spotifyTrack.album.images);
 
-  const thumbnailUrl = getLargestImage(spotifyTrack.album.images);
+  const createdAt = new Date().toISOString();
 
   const artists = spotifyArtists.map((artist) => {
     const imageUrl = getLargestImage(artist.images);
     const id = ArtistIdSchema.parse(artist.id);
 
     return ArtistSchema.parse({
+      createdAt,
+      genres: artist.genres,
       id,
       imageUrl,
       name: artist.name,
+      popularity: artist.popularity,
     });
   });
 
   return SongSchema.parse({
     artists,
-    audioPreviewUrl: spotifyTrack.preview_url,
-    date,
-    embedUrl: `https://open.spotify.com/embed/track/${signedTrackId}`,
-    id: signedTrackId,
-    thumbnailUrl,
+    createdAt,
+    id,
+    imageUrl,
+    popularity: spotifyTrack.popularity,
+    previewUrl: spotifyTrack.preview_url,
+    releasedAt,
     title: spotifyTrack.name,
   });
 };

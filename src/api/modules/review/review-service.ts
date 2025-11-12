@@ -8,7 +8,7 @@ import { NotFoundError } from "../error.ts";
 export interface ReviewService {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
   averageRatingsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, null | number>>;
-  create: (songId: SongId, username: Username, data: ReviewWrite) => Promise<Review>;
+  create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
   findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<Review>>>;
   findByUsernames: (usernames: Array<Username>) => Promise<Map<Username, Array<Review>>>;
@@ -44,7 +44,7 @@ export const getReviewService = (
       return new Map(entries);
     },
 
-    create: async (songId, username, data) => {
+    create: async (songId, username, data, createdAt) => {
       const song = await songRepository.findById(songId);
 
       if (!song) {
@@ -57,7 +57,7 @@ export const getReviewService = (
         throw new NotFoundError(`User(Username=${username}) not found`);
       }
 
-      return await reviewRepository.create(songId, username, data);
+      return await reviewRepository.create(songId, username, data, createdAt);
     },
 
     findBySongId: async (songId) => {

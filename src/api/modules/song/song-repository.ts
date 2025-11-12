@@ -1,10 +1,10 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
 import { type Song, type SongFilter, type SongPage, SongSchema, type SongWrite } from "./song-types.ts";
-import { type Artist } from "../artist/artist-types.ts";
+import { type ArtistWrite } from "../artist/artist-types.ts";
 import { type SongId } from "../../types/id.ts";
 
 export interface SongRepository {
-  create: (songId: SongId, artists: Array<Artist>, data: SongWrite) => Promise<Song>;
+  create: (songId: SongId, artists: Array<ArtistWrite>, data: SongWrite) => Promise<Song>;
   findById: (songId: SongId) => Promise<null | Song>;
   findMany: (filter: SongFilter, page: SongPage) => Promise<Array<Song>>;
 }
@@ -50,14 +50,14 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
 
       const song = await prisma.song.create({
         data: {
-          audioPreviewUrl: data.audioPreviewUrl,
-          date: data.date,
-          embedUrl: data.embedUrl,
           id,
+          imageUrl: data.imageUrl,
+          popularity: data.popularity,
+          previewUrl: data.previewUrl,
+          releasedAt: data.releasedAt,
           songArtist: {
             createMany: createSongArtistsArgs,
           },
-          thumbnailUrl: data.thumbnailUrl,
           title: data.title,
         },
         include: SONG_INCLUDES,
@@ -123,7 +123,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         switch (filter.orderBy) {
           case "date": {
             orderBy = {
-              date: direction,
+              releasedAt: direction,
             };
 
             break;

@@ -24,9 +24,12 @@ export type Scalars = {
 
 export type Artist = {
   __typename?: 'Artist';
+  createdAt: Scalars['String']['output'];
+  genres: Array<Scalars['String']['output']>;
   id: Scalars['String']['output'];
   imageUrl: Scalars['String']['output'];
   name: Scalars['String']['output'];
+  popularity: Scalars['Int']['output'];
 };
 
 export type ArtistConnection = {
@@ -36,9 +39,11 @@ export type ArtistConnection = {
 };
 
 export type ArtistWriteInput = {
+  genres: Array<Scalars['String']['input']>;
   id: Scalars['String']['input'];
   imageUrl: Scalars['String']['input'];
   name: Scalars['String']['input'];
+  popularity: Scalars['Int']['input'];
 };
 
 export type ArtistsQueryInput = {
@@ -50,11 +55,12 @@ export type ArtistsQueryInput = {
 export type BaseSong = Track & {
   __typename?: 'BaseSong';
   artists: Array<Artist>;
-  audioPreviewUrl?: Maybe<Scalars['String']['output']>;
-  date: Scalars['String']['output'];
-  embedUrl: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
   id: Scalars['String']['output'];
-  thumbnailUrl: Scalars['String']['output'];
+  imageUrl: Scalars['String']['output'];
+  popularity: Scalars['Int']['output'];
+  previewUrl?: Maybe<Scalars['String']['output']>;
+  releasedAt: Scalars['String']['output'];
   title: Scalars['String']['output'];
 };
 
@@ -186,6 +192,7 @@ export type QueryUsersArgs = {
 
 export type Review = {
   __typename?: 'Review';
+  createdAt: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   rating: Scalars['Int']['output'];
   song: Song;
@@ -201,13 +208,14 @@ export type ReviewWriteInput = {
 export type Song = Track & {
   __typename?: 'Song';
   artists: Array<Artist>;
-  audioPreviewUrl?: Maybe<Scalars['String']['output']>;
   averageRating?: Maybe<Scalars['Float']['output']>;
-  date: Scalars['String']['output'];
-  embedUrl: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
   id: Scalars['String']['output'];
+  imageUrl: Scalars['String']['output'];
+  popularity: Scalars['Int']['output'];
+  previewUrl?: Maybe<Scalars['String']['output']>;
+  releasedAt: Scalars['String']['output'];
   reviews: Array<Review>;
-  thumbnailUrl: Scalars['String']['output'];
   title: Scalars['String']['output'];
 };
 
@@ -218,10 +226,10 @@ export type SongConnection = {
 };
 
 export type SongWriteInput = {
-  audioPreviewUrl?: InputMaybe<Scalars['String']['input']>;
-  date: Scalars['String']['input'];
-  embedUrl: Scalars['String']['input'];
-  thumbnailUrl: Scalars['String']['input'];
+  imageUrl: Scalars['String']['input'];
+  popularity: Scalars['Int']['input'];
+  previewUrl?: InputMaybe<Scalars['String']['input']>;
+  releasedAt: Scalars['String']['input'];
   title: Scalars['String']['input'];
 };
 
@@ -235,11 +243,12 @@ export type SongsQueryInput = {
 
 export type Track = {
   artists: Array<Artist>;
-  audioPreviewUrl?: Maybe<Scalars['String']['output']>;
-  date: Scalars['String']['output'];
-  embedUrl: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
   id: Scalars['String']['output'];
-  thumbnailUrl: Scalars['String']['output'];
+  imageUrl: Scalars['String']['output'];
+  popularity: Scalars['Int']['output'];
+  previewUrl?: Maybe<Scalars['String']['output']>;
+  releasedAt: Scalars['String']['output'];
   title: Scalars['String']['output'];
 };
 
@@ -407,9 +416,12 @@ export type ResolversParentTypes = {
 };
 
 export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Artist'] = ResolversParentTypes['Artist']> = {
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 };
 
 export type ArtistConnectionResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['ArtistConnection'] = ResolversParentTypes['ArtistConnection']> = {
@@ -419,11 +431,12 @@ export type ArtistConnectionResolvers<ContextType = Ctx, ParentType extends Reso
 
 export type BaseSongResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['BaseSong'] = ResolversParentTypes['BaseSong']> = {
   artists?: Resolver<Array<ResolversTypes['Artist']>, ParentType, ContextType>;
-  audioPreviewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  date?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  embedUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  thumbnailUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  previewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  releasedAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 };
@@ -456,6 +469,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
 };
 
 export type ReviewResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Review'] = ResolversParentTypes['Review']> = {
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   rating?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   song?: Resolver<ResolversTypes['Song'], ParentType, ContextType>;
@@ -465,13 +479,14 @@ export type ReviewResolvers<ContextType = Ctx, ParentType extends ResolversParen
 
 export type SongResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Song'] = ResolversParentTypes['Song']> = {
   artists?: Resolver<Array<ResolversTypes['Artist']>, ParentType, ContextType>;
-  audioPreviewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
-  date?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  embedUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  previewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  releasedAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType>;
-  thumbnailUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 };

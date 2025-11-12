@@ -52,11 +52,12 @@ describe("SongCard", () => {
                 song={{
                   artists: [],
                   averageRating: 4.5,
-                  date: "2023-01-01",
-                  embedUrl: "https://example.com/embed",
+                  createdAt: "2023-01-01",
                   id: "1",
+                  imageUrl: "https://example.com/thumbnail.jpg",
+                  popularity: 50,
+                  releasedAt: "2023-01-01",
                   reviews: [],
-                  thumbnailUrl: "https://example.com/thumbnail.jpg",
                   title: "Test Song",
                 }}
               />
@@ -96,11 +97,14 @@ describe("SongCard", () => {
                 song={{
                   artists: [],
                   averageRating: 5,
-                  date: "2023-01-01",
-                  embedUrl: "https://example.com/embed",
+                  createdAt: "2023-01-01",
                   id: "1",
+                  imageUrl: "https://example.com/thumbnail.jpg",
+                  popularity: 20,
+                  releasedAt: "2023-01-01",
                   reviews: [
                     {
+                      createdAt: new Date().toISOString(),
                       id: "1",
                       rating: 5,
                       song: {
@@ -115,7 +119,6 @@ describe("SongCard", () => {
                       },
                     },
                   ],
-                  thumbnailUrl: "https://example.com/thumbnail.jpg",
                   title: "Test Song 2",
                 }}
               />
@@ -143,11 +146,14 @@ describe("SongCard", () => {
                 song={{
                   artists: [],
                   averageRating: 4,
-                  date: "2023-01-01",
-                  embedUrl: "https://example.com/embed",
+                  createdAt: "2023-01-01",
                   id: "1",
+                  imageUrl: "https://example.com/thumbnail.jpg",
+                  popularity: 30,
+                  releasedAt: "2023-01-01",
                   reviews: [
                     {
+                      createdAt: new Date().toISOString(),
                       id: "1",
                       rating: 4,
                       song: {
@@ -162,6 +168,7 @@ describe("SongCard", () => {
                       },
                     },
                     {
+                      createdAt: new Date().toISOString(),
                       id: "2",
                       rating: 4,
                       song: {
@@ -176,7 +183,6 @@ describe("SongCard", () => {
                       },
                     },
                   ],
-                  thumbnailUrl: "https://example.com/thumbnail.jpg",
                   title: "Test Song 3",
                 }}
               />

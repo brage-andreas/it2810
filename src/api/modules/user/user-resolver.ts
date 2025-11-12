@@ -1,11 +1,9 @@
-import { serialize } from "cookie";
 import { InternalServerError, NotFoundError, UnauthorizedError } from "../error.ts";
 import { UserFilterInputSchema, UserInputSchema } from "./user-types.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
 import { UsernameSchema } from "../../types/id.ts";
-
-const ONE_DAY_IN_SECONDS = 60 * 60 * 24;
+import { getCookie } from "../../auth.ts";
 
 export const User: Resolvers["User"] = {
   reviews: async (parent, _, ctx) => {
@@ -73,14 +71,7 @@ export const Mutation: Resolvers["Mutation"] = {
 
     const { token, user } = await ctx.service.user.login(username.data, password);
 
-    const cookie = serialize("access_token", token, {
-      httpOnly: true,
-      maxAge: ONE_DAY_IN_SECONDS,
-      path: "/",
-      sameSite: "lax",
-    });
-
-    ctx.res.setHeader("Set-Cookie", cookie);
+    ctx.res.setHeader("Set-Cookie", getCookie(token));
 
     return user;
   },
@@ -95,14 +86,7 @@ export const Mutation: Resolvers["Mutation"] = {
       throw new InternalServerError("Response object is not available in context.");
     }
 
-    const cookie = serialize("access_token", "", {
-      httpOnly: true,
-      maxAge: 0,
-      path: "/",
-      sameSite: "lax",
-    });
-
-    ctx.res.setHeader("Set-Cookie", cookie);
+    ctx.res.setHeader("Set-Cookie", getCookie("", 0));
 
     return true;
   },
