@@ -5,6 +5,7 @@ import { getReviewColorScheme } from "../utils/review-colors.ts";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { type SongFragment } from "../../types/client.ts";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
+import { useSession } from "../session/use-session.ts";
 import { FavoriteButton } from "./FavoriteButton.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { type RootState } from "../store.ts";
@@ -30,6 +31,8 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
   const isFavorite = useSelector((s: RootState) => {
     return s.favorites.ids.includes(song.id);
   });
+
+  const session = useSession();
 
   const colorScheme = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
 
@@ -85,13 +88,15 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
           </div>
         </section>
 
-        <FavoriteButton
-          className="drop-shadow-md"
-          isFavorite={isFavorite}
-          onClick={() => {
-            dispatch(toggleFavorite(song.id));
-          }}
-        />
+        {session.status === "authenticated" && (
+          <FavoriteButton
+            className="drop-shadow-md"
+            isFavorite={isFavorite}
+            onClick={() => {
+              dispatch(toggleFavorite(song.id));
+            }}
+          />
+        )}
       </div>
     </section>
   );

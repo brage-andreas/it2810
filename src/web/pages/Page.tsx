@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { CreateSongModal } from "../components/CreateSongModal.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { type SongsQueryInput } from "../../types/client.ts";
+import { Text } from "../components/catalyst-ui/Text.tsx";
 import SongFilters from "../components/SongFilters.tsx";
+import { useSession } from "../session/use-session.ts";
 import { SongList } from "../components/SongList.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
@@ -15,6 +17,7 @@ function Page() {
   const [isOpen, setIsOpen] = useState(false);
   const [filter, setFilter] = useState<SongsQueryInput>({});
   const [cursor, setCursor] = useState<null | string>(null);
+  const session = useSession();
 
   // Reset cursor when filter changes to avoid skipping items
   useEffect(() => {
@@ -68,15 +71,24 @@ function Page() {
         }}
       />
 
-      <Button
-        className="shrink-0 h-fit mt-auto ml-auto"
-        onClick={() => {
-          return setIsOpen(true);
-        }}
-        plain
-      >
-        Add song
-      </Button>
+      {session.status === "authenticated" ? (
+        <Button
+          className="shrink-0 h-fit mt-auto ml-auto"
+          onClick={() => {
+            return setIsOpen(true);
+          }}
+          plain
+        >
+          Add song
+        </Button>
+      ) : (
+        <Text className="shrink-0 h-fit mt-auto ml-auto text-white text-shadow-white">
+          <Link className="underline text-white" to="/sign-in">
+            Sign in
+          </Link>{" "}
+          to start adding songs!
+        </Text>
+      )}
 
       <div className="flex flex-col gap-4">
         <SongFilters setFilter={setFilter} />

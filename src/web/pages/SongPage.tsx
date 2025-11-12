@@ -14,6 +14,7 @@ import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import AudioPlayer from "../components/AudioPlayer.tsx";
+import { useSession } from "../session/use-session.ts";
 import ReviewCard from "../components/ReviewCard.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
@@ -31,6 +32,8 @@ function SongPage() {
   const isFavorite = useSelector((s: RootState) => {
     return s.favorites.ids.includes(songId ?? "");
   });
+
+  const session = useSession();
 
   if (fetching || data === undefined) {
     return <Text>Loading...</Text>;
@@ -104,16 +107,20 @@ function SongPage() {
           ) : (
             <Text>No reviews yet</Text>
           )}
-
-          <UnstyledButton
-            className="group flex flex-row w-fit p-1.5 -m-1.5 items-center gap-2 hover:cursor-pointer"
-            onClick={() => {
-              dispatch(toggleFavorite(song.id));
-            }}
-          >
-            <FavoriteButton className="p-0" isFavorite={isFavorite} size={16} span />
-            <Text className="group-hover:text-white">{isFavorite ? "Remove from favorites" : "Add to favorites"}</Text>
-          </UnstyledButton>
+          {session.status === "authenticated" && (
+            <UnstyledButton
+              className="group flex flex-row w-fit p-1.5 -m-1.5 items-center gap-2 hover:cursor-pointer"
+              onClick={() => {
+                dispatch(toggleFavorite(song.id));
+              }}
+            >
+              {" "}
+              <FavoriteButton className="p-0" isFavorite={isFavorite} size={16} span />
+              <Text className="group-hover:text-white">
+                {isFavorite ? "Remove from favorites" : "Add to favorites"}
+              </Text>
+            </UnstyledButton>
+          )}
 
           {song.audioPreviewUrl && <AudioPlayer src={song.audioPreviewUrl} />}
         </div>
@@ -132,16 +139,25 @@ function SongPage() {
         <div className="flex flex-row justify-between items-center">
           <Heading className="text-xl dark:text-zinc-400">Reviews</Heading>
 
-          <Button
-            className="flex flex-row items-center gap-2"
-            onClick={() => {
-              return setIsOpen(true);
-            }}
-            plain
-          >
-            <IconPlus size="1.33em" />
-            Write a review
-          </Button>
+          {session.status === "authenticated" ? (
+            <Button
+              className="flex flex-row items-center gap-2"
+              onClick={() => {
+                return setIsOpen(true);
+              }}
+              plain
+            >
+              <IconPlus size="1.33em" />
+              Write a review
+            </Button>
+          ) : (
+            <Text>
+              <Link className="underline text-white" to="/sign-in">
+                Sign in
+              </Link>{" "}
+              to write a review
+            </Text>
+          )}
         </div>
 
         <div className="flex flex-col gap-4">

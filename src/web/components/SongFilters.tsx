@@ -4,6 +4,7 @@ import { IconX } from "@tabler/icons-react";
 import { useSelector } from "react-redux";
 import { SongSort, SortDefaultKey, type SortKey, SortKeyLabelMap, SortKeySchema } from "./SongSort.tsx";
 import { type SongsQueryInput } from "../../types/client.ts";
+import { useSession } from "../session/use-session.ts";
 import { ArtistCombobox } from "./ArtistCombobox.tsx";
 import { BadgeButton } from "./catalyst-ui/Badge.tsx";
 import { Button } from "./catalyst-ui/Button.tsx";
@@ -25,6 +26,8 @@ function SongFilters({ setFilter }: Props) {
     artistId: parseAsString,
     artistName: parseAsString,
   });
+
+  const session = useSession();
 
   const [sort, setSort] = useQueryState(
     "sort",
@@ -117,15 +120,17 @@ function SongFilters({ setFilter }: Props) {
           setSort={setSort}
           sort={sort}
         />
-        <Button
-          className="shrink-0 h-fit mt-auto ml-auto min-w-[125px]"
-          onClick={() => {
-            return void setShowFavorites(!showFavorites);
-          }}
-          outline
-        >
-          {showFavorites ? "Show all" : "Show favorites"}
-        </Button>
+        {session.status === "authenticated" && (
+          <Button
+            className="shrink-0 h-fit mt-auto ml-auto min-w-[125px]"
+            onClick={() => {
+              return void setShowFavorites(!showFavorites);
+            }}
+            outline
+          >
+            {showFavorites ? "Show all" : "Show favorites"}
+          </Button>
+        )}
       </div>
 
       <div className="flex flex-row gap-2 flex-wrap">
