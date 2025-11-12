@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { useDebounce } from "use-debounce";
 import { useEffect } from "react";
@@ -9,6 +9,7 @@ import { ErrorMessage, Field, Label } from "../components/catalyst-ui/Fieldset.t
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { Input } from "../components/catalyst-ui/Input.tsx";
+import { Text } from "../components/catalyst-ui/Text.tsx";
 import { useSession } from "../session/use-session.ts";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
@@ -93,27 +94,37 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex flex-col gap-8">
-      <Heading>Become a RAYS member</Heading>
-      {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
-      <form className="flex flex-col w-full gap-4 max-w-sm" onSubmit={form.handleSubmit(onSubmit)}>
-        <Field>
-          <Label>Username</Label>
-          <Input aria-required="true" autoComplete="username" type="text" {...form.register("username")} />
-          <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
-        </Field>
-        <Field>
-          <Label>Display name</Label>
-          <Input aria-required="true" type="text" {...form.register("displayName")} />
-          <ErrorMessage role="alert">{form.formState.errors.displayName?.message}</ErrorMessage>
-        </Field>
-        <Field>
-          <Label>Password</Label>
-          <Input aria-required="true" autoComplete="new-password" type="password" {...form.register("password")} />
-          <ErrorMessage role="alert">{form.formState.errors.password?.message}</ErrorMessage>
-        </Field>
-        <Button type="submit">Register</Button>
-      </form>
-    </div>
+    <main className="flex flex-grow items-center justify-center">
+      <section className="max-w-md w-full p-10 rounded-3xl bg-white/5 border border-white/10 flex flex-col gap-8 items-center">
+        <Heading>Become a RAYS member</Heading>
+        {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
+        <form className="flex flex-col w-full gap-4 max-w-sm" onSubmit={form.handleSubmit(onSubmit)}>
+          <Field>
+            <Label>Username</Label>
+            <Input aria-required="true" autoComplete="username" type="text" {...form.register("username")} />
+            <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
+          </Field>
+          <Field>
+            <Label>Display name</Label>
+            <Input aria-required="true" type="text" {...form.register("displayName")} />
+            <ErrorMessage role="alert">{form.formState.errors.displayName?.message}</ErrorMessage>
+          </Field>
+          <Field>
+            <Label>Password</Label>
+            <Input aria-required="true" autoComplete="new-password" type="password" {...form.register("password")} />
+            <ErrorMessage role="alert">{form.formState.errors.password?.message}</ErrorMessage>
+          </Field>
+          <Button color="violet" type="submit">
+            Register
+          </Button>
+        </form>
+        <Text>
+          Already have an account?{" "}
+          <Link className="text-white underline" to="/sign-in">
+            Sign in
+          </Link>
+        </Text>
+      </section>
+    </main>
   );
 }
