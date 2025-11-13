@@ -1,5 +1,6 @@
 import { IconHeart, IconLoader2, IconLogin, IconLogout2, IconMusic, IconUser, IconUserPlus } from "@tabler/icons-react";
 import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import {
   Dropdown,
   DropdownButton,
@@ -14,21 +15,43 @@ import { useSession } from "../session/use-session.ts";
 import { Heading } from "./catalyst-ui/Heading.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { Link } from "./catalyst-ui/Link.tsx";
+import { cn } from "../utils/cn.ts";
+
+const SCROLL_PIXEL_THRESHOLD = 10;
 
 export default function Navbar() {
   const session = useSession();
   const { pathname } = useLocation();
 
-  return (
-    <NavbarComponent className="sticky top-0 z-10 flex flex-row gap-4 items-center">
-      <Link aria-label="Home" className="flex flex-row gap-4 items-center" to="/">
-        <img alt="R☆YS Logo" className="w-12 h-12 rounded-md" src="rays.png" />
+  const [scrolled, setScrolled] = useState(false);
 
-        <div className="flex flex-col gap-0">
-          <Heading className="dark:text-[#f6e0bb] text-xl/5 font-bold" level={1}>
+  useEffect(() => {
+    const onScroll = () => {
+      return setScrolled(window.scrollY > SCROLL_PIXEL_THRESHOLD);
+    };
+
+    window.addEventListener("scroll", onScroll);
+
+    return () => {
+      return window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <NavbarComponent
+      className={cn(
+        "sticky top-8 z-10 flex flex-row gap-4 items-center rounded-xl transition-all duration-300",
+        scrolled && "px-3 -mx-3 backdrop-blur-md bg-amber-900/50"
+      )}
+    >
+      <Link aria-label="Home" className="flex flex-row gap-4 items-center" to="/">
+        <img alt="R☆YS Logo" className={cn("w-12 h-12 rounded-md", scrolled && "drop-shadow-md")} src="rays.png" />
+
+        <div className="flex flex-col gap-0 max-md:hidden">
+          <Heading className={cn("dark:text-[#f6e0bb] text-xl/5 font-bold", scrolled && "drop-shadow-md")} level={1}>
             RAYS
           </Heading>
-          <Text className="dark:text-[#ecab3d] font-normal/5 font-lacquer [@media(max-width:350px)]:hidden">
+          <Text className={cn("dark:text-[#ecab3d] font-normal/5 font-lacquer", scrolled && "drop-shadow-md")}>
             Rate your songs
           </Text>
         </div>

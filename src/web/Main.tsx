@@ -28,11 +28,11 @@ createRoot(element).render(
                 <div className="bg-blob bg-blob-b" />
               </div>
 
-              <div className="relative min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">
-                <div className="container flex flex-col gap-8 max-w-3xl mx-auto">
+              <main className="min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">
+                <section className="relative container flex flex-col gap-8 max-w-3xl mx-auto">
                   <App />
-                </div>
-              </div>
+                </section>
+              </main>
             </NuqsAdapter>
           </SessionProvider>
         </UrqlProvider>
