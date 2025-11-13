@@ -93,7 +93,7 @@ function Page() {
       <div className="flex flex-col gap-4">
         <SongFilters setFilter={setFilter} />
 
-        <SongList error={error} fetching={fetching && data === undefined} songs={songs} />
+        <SongList error={error} fetching={fetching} initialFetching={fetching && data === undefined} songs={songs} />
         <div ref={loaderRef} />
       </div>
     </div>

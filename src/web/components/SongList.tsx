@@ -7,15 +7,16 @@ import { SongCard } from "./SongCard.tsx";
 interface Props {
   error: CombinedError | undefined;
   fetching: boolean;
+  initialFetching: boolean;
   songs: Array<SongFragment>;
 }
 
-export const SongList = ({ error, fetching, songs }: Props) => {
+export const SongList = ({ error, fetching, initialFetching, songs }: Props) => {
   if (error) {
     return <Text>Error: {error.message}</Text>;
   }
 
-  if (songs.length === 0 && !fetching) {
+  if (songs.length === 0 && !initialFetching) {
     return (
       <div className="flex flex-col gap-1">
         <Text>No songs found.</Text>
@@ -26,13 +27,14 @@ export const SongList = ({ error, fetching, songs }: Props) => {
 
   return (
     <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3" role="list">
-      {fetching ? (
+      {initialFetching ? (
         <SongListSkeleton />
       ) : (
         songs.map((song) => {
           return <SongCard fill key={song.id} song={song} />;
         })
       )}
+      {fetching && <SongListSkeleton />}
     </div>
   );
 };
