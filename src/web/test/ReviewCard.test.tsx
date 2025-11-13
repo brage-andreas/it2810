@@ -14,6 +14,16 @@ describe("ReviewCard", () => {
             id: "1",
             rating: 5,
             song: {
+              artists: [
+                {
+                  createdAt: new Date().toISOString(),
+                  genres: [],
+                  id: "artist1",
+                  imageUrl: "",
+                  name: "Artist 1",
+                  popularity: 0,
+                },
+              ],
               averageRating: 3,
               createdAt: new Date().toISOString(),
               id: "123",

@@ -40,23 +40,31 @@ export const ReviewFragment = graphql(`
   fragment Review on Review {
     id
     createdAt
-    rating
-    text
+    song {
+      id
+      createdAt
+      artists {
+        id
+        createdAt
+        name
+        imageUrl
+        popularity
+        genres
+      }
+      previewUrl
+      imageUrl
+      title
+      popularity
+      releasedAt
+      averageRating
+    }
     user {
       username
       displayName
       avatarUri
       createdAt
     }
-    song {
-      id
-      createdAt
-      title
-      imageUrl
-      previewUrl
-      releasedAt
-      popularity
-      averageRating
-    }
+    rating
+    text
   }
 `);

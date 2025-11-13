@@ -162,7 +162,7 @@ function SongPage() {
 
         <div className="flex flex-col gap-4">
           {song.reviews.map((review) => {
-            return <ReviewCard key={review.id} review={review} />;
+            return <ReviewCard displayUser key={review.id} review={review} />;
           })}
         </div>
       </section>

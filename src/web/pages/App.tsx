@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar.tsx";
 import SignInPage from "./SignInPage.tsx";
 import ArtistPage from "./ArtistPage";
 import SongPage from "./SongPage";
+import UserPage from "./UserPage";
 import Page from "./Page";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route element={<ArtistPage />} path="/artist/:id" />
         <Route element={<SignInPage />} path="/sign-in" />
         <Route element={<RegisterPage />} path="/register" />
+        <Route element={<UserPage />} path="/user/:username" />
       </Routes>
 
       <footer className="flex flex-row gap-4 mt-16 mb-4">

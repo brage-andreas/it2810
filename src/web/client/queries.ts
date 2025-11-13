@@ -1,5 +1,12 @@
 import type z from "zod";
-import { type Artist, type ArtistsQueryInput, graphql, type Song, type SongsQueryInput } from "../../types/client.ts";
+import {
+  type Artist,
+  type ArtistsQueryInput,
+  graphql,
+  type Song,
+  type SongsQueryInput,
+  type User,
+} from "../../types/client.ts";
 import { type Page } from "../../types/pagination.ts";
 
 const songs = (filter: SongsQueryInput, page: Page<z.ZodString>) => {
@@ -85,6 +92,14 @@ const song = (songId: Song["id"]) => {
           song {
             id
             createdAt
+            artists {
+              id
+              createdAt
+              name
+              imageUrl
+              popularity
+              genres
+            }
             previewUrl
             imageUrl
             title
@@ -235,6 +250,54 @@ const me = () => {
   };
 };
 
+const user = (username: User["username"]) => {
+  const query = graphql(`
+    query User($username: String!) {
+      user(username: $username) {
+        username
+        displayName
+        avatarUri
+        createdAt
+        reviews {
+          id
+          createdAt
+          song {
+            id
+            createdAt
+            artists {
+              id
+              createdAt
+              name
+              imageUrl
+              popularity
+              genres
+            }
+            previewUrl
+            imageUrl
+            title
+            popularity
+            releasedAt
+            averageRating
+          }
+          user {
+            username
+            displayName
+            avatarUri
+            createdAt
+          }
+          rating
+          text
+        }
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { username },
+  };
+};
+
 const usernameExists = (username: string) => {
   const query = graphql(`
     query UsernameExists($username: String!) {
@@ -255,5 +318,6 @@ export const queries = {
   song,
   songs,
   spotifyTrack,
+  user,
   usernameExists,
 };
