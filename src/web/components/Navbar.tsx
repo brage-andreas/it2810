@@ -1,4 +1,13 @@
-import { IconHeart, IconLoader2, IconLogin, IconLogout2, IconMusic, IconUser, IconUserPlus } from "@tabler/icons-react";
+import {
+  IconHeart,
+  IconLaurelWreathFilled,
+  IconLoader2,
+  IconLogin,
+  IconLogout2,
+  IconMusic,
+  IconUser,
+  IconUserPlus,
+} from "@tabler/icons-react";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
@@ -60,6 +69,10 @@ export default function Navbar() {
       <NavbarItem aria-label="Sign in" current={pathname === "/"} to="/">
         <IconMusic size="1.25rem" />
         <span className="max-sm:hidden">Home</span>
+      </NavbarItem>
+      <NavbarItem aria-label="Sign in" current={pathname === "/leaderboard"} to="/leaderboard">
+        <IconLaurelWreathFilled size="1.25rem" />
+        <span className="max-sm:hidden">Leaderboard</span>
       </NavbarItem>
 
       <NavbarSpacer />

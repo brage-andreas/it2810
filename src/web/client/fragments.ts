@@ -68,3 +68,15 @@ export const ReviewFragment = graphql(`
     text
   }
 `);
+
+export const LeaderboardUserFragment = graphql(`
+  fragment LeaderboardUser on User {
+    username
+    displayName
+    avatarUri
+    createdAt
+    reviews {
+      id
+    }
+  }
+`);

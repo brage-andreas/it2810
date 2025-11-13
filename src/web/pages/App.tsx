@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Text } from "../components/catalyst-ui/Text.tsx";
+import { LeaderboardPage } from "./Leaderboard.tsx";
 import RegisterPage from "./RegisterPage.tsx";
 import Navbar from "../components/Navbar.tsx";
 import SignInPage from "./SignInPage.tsx";
@@ -20,6 +21,7 @@ function App() {
         <Route element={<SignInPage />} path="/sign-in" />
         <Route element={<RegisterPage />} path="/register" />
         <Route element={<UserPage />} path="/user/:username" />
+        <Route element={<LeaderboardPage />} path="/leaderboard" />
       </Routes>
 
       <footer className="flex flex-row gap-4 mt-16 mb-4">

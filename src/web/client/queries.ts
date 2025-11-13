@@ -6,6 +6,7 @@ import {
   type Song,
   type SongsQueryInput,
   type User,
+  type UsersQueryInput,
 } from "../../types/client.ts";
 import { type Page } from "../../types/pagination.ts";
 
@@ -63,7 +64,7 @@ const songs = (filter: SongsQueryInput, page: Page<z.ZodString>) => {
 
   return {
     query,
-    variables: { input: { ...filter }, ...page },
+    variables: { input: filter, ...page },
   };
 };
 
@@ -311,9 +312,37 @@ const usernameExists = (username: string) => {
   };
 };
 
+const leaderboardUsers = (filter: UsersQueryInput, page: Page<z.ZodString>) => {
+  const query = graphql(`
+    query LeaderboardUsers($input: UsersQueryInput!, $first: Int, $after: String) {
+      users(input: $input, first: $first, after: $after) {
+        nodes {
+          username
+          displayName
+          avatarUri
+          createdAt
+          reviews {
+            id
+          }
+        }
+        pageInfo {
+          endCursor
+          hasNextPage
+        }
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { input: filter, ...page },
+  };
+};
+
 export const queries = {
   artist,
   artists,
+  leaderboardUsers,
   me,
   song,
   songs,
