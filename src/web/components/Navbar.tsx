@@ -21,7 +21,6 @@ import {
 import { Navbar as NavbarComponent, NavbarItem, NavbarSection, NavbarSpacer } from "./catalyst-ui/Navbar.tsx";
 import { type SessionContextValue } from "../session/SessionContext.tsx";
 import { useSession } from "../session/use-session.ts";
-import { Heading } from "./catalyst-ui/Heading.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { Link } from "./catalyst-ui/Link.tsx";
 import { cn } from "../utils/cn.ts";
@@ -55,20 +54,11 @@ export default function Navbar() {
     >
       <Link aria-label="Home" className="flex flex-row gap-4 items-center" to="/">
         <img alt="R☆YS Logo" className={cn("w-12 h-12 rounded-md", scrolled && "drop-shadow-md")} src="rays.png" />
-
-        <div className="flex flex-col gap-0 max-md:hidden">
-          <Heading className={cn("dark:text-[#f6e0bb] text-xl/5 font-bold", scrolled && "drop-shadow-md")} level={1}>
-            RAYS
-          </Heading>
-          <Text className={cn("dark:text-[#ecab3d] font-normal/5 font-lacquer", scrolled && "drop-shadow-md")}>
-            Rate your songs
-          </Text>
-        </div>
       </Link>
 
-      <NavbarItem aria-label="Sign in" current={pathname === "/"} to="/">
+      <NavbarItem aria-label="Songs" current={pathname === "/"} to="/">
         <IconMusic size="1.25rem" />
-        <span className="max-sm:hidden">Home</span>
+        <span className="max-sm:hidden">Songs</span>
       </NavbarItem>
       <NavbarItem aria-label="Sign in" current={pathname === "/leaderboard"} to="/leaderboard">
         <IconLaurelWreathFilled size="1.25rem" />
