@@ -44,7 +44,7 @@ export const getUserFixtures = (userCount: number): Array<Omit<UserWrite, "avata
       unparsedUsername = faker.internet.username({ firstName, lastName }).toLowerCase();
     } while (invalidUsername(userFixtures, unparsedUsername));
 
-    const username = UsernameSchema.parse(`${unparsedUsername}-mock-${i}`);
+    const username = UsernameSchema.parse(unparsedUsername);
 
     userFixtures.push({
       displayName,
