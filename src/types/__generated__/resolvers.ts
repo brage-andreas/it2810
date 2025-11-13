@@ -47,8 +47,8 @@ export type ArtistWriteInput = {
 };
 
 export type ArtistsQueryInput = {
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -143,6 +143,8 @@ export type QueryArtistArgs = {
 
 
 export type QueryArtistsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
   input?: InputMaybe<ArtistsQueryInput>;
 };
 

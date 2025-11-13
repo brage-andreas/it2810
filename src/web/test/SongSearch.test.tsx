@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { useState } from "react";
-import { SongSearch } from "../components/SongSearch";
+import { MusicSearch } from "../components/MusicSearch";
 
 vi.mock("nuqs", async () => {
   const React = await import("react");
@@ -19,7 +19,7 @@ vi.mock("nuqs", async () => {
 function SongSearchWrapper({ onChange }: { onChange: (search: string) => void }) {
   const [search, setSearch] = useState("");
 
-  return <SongSearch onChange={onChange} search={search} setSearch={setSearch} />;
+  return <MusicSearch onChange={onChange} search={search} setSearch={setSearch} type="song" />;
 }
 
 describe("SongSearch", () => {

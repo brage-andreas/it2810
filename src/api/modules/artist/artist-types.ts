@@ -23,6 +23,8 @@ export const ArtistWriteSchema = ArtistSchema.pick({
 });
 
 export const ArtistFilterSchema = z.object({
+  orderBy: z.enum(["name", "popularity"]).optional(),
+  orderDirection: z.enum(["asc", "desc"]).optional(),
   searchTerm: z.string().optional(),
 });
 

@@ -12,6 +12,7 @@ export const client = createClient({
       },
       resolvers: {
         Query: {
+          artists: relayPagination(),
           songs: relayPagination(),
         },
       },
@@ -36,6 +37,14 @@ export const client = createClient({
 
             for (const t of targets) {
               cache.invalidate("Query", "songs", t.arguments || {});
+            }
+
+            const artistQueries = all.filter((f) => {
+              return f.fieldName === "artists";
+            });
+
+            for (const query of artistQueries) {
+              cache.invalidate("Query", "artists", query.arguments || {});
             }
           },
         },

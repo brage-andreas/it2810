@@ -179,8 +179,8 @@ const artist = (artistId: Artist["id"]) => {
 
 const artists = (filter: ArtistsQueryInput, page: Page<z.ZodString>) => {
   const query = graphql(`
-    query Artists($input: ArtistsQueryInput!) {
-      artists(input: $input) {
+    query Artists($input: ArtistsQueryInput!, $first: Int, $after: String) {
+      artists(input: $input, first: $first, after: $after) {
         nodes {
           id
           createdAt
@@ -199,7 +199,7 @@ const artists = (filter: ArtistsQueryInput, page: Page<z.ZodString>) => {
 
   return {
     query,
-    variables: { input: { ...filter, ...page } },
+    variables: { input: filter, ...page },
   };
 };
 

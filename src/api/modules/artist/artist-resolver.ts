@@ -1,4 +1,5 @@
 import { type Resolvers } from "../../../types/resolvers.ts";
+import { getPageSchema } from "../../../types/pagination.ts";
 import { ArtistFilterInputSchema } from "./artist-types.ts";
 import { ArtistIdSchema } from "../../types/id.ts";
 
@@ -11,19 +12,21 @@ export const Query: Resolvers["Query"] = {
     return artist;
   },
 
-  artists: async (_, { input }, ctx) => {
+  artists: async (_, { after, first, input }, ctx) => {
     const filter = ArtistFilterInputSchema.parse(input);
+    const page = getPageSchema(ArtistIdSchema).parse({ after, first });
 
     const searchTerm = filter.searchTerm?.trim();
-    const after = filter.after;
-    const first = filter.first + 1;
 
-    const artists = await ctx.service.artist.findMany({ searchTerm }, { after, first });
+    const artists = await ctx.service.artist.findMany(
+      { ...filter, searchTerm },
+      { after: page.after, first: page.first + 1 }
+    );
 
     const nodes = artists;
 
     const endCursor = artists.at(-1)?.id ?? null;
-    const hasNextPage = artists.length > first;
+    const hasNextPage = artists.length > page.first;
 
     return {
       nodes,

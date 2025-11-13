@@ -69,6 +69,17 @@ export const ReviewFragment = graphql(`
   }
 `);
 
+export const ArtistFragment = graphql(`
+  fragment Artist on Artist {
+    id
+    createdAt
+    name
+    imageUrl
+    popularity
+    genres
+  }
+`);
+
 export const LeaderboardUserFragment = graphql(`
   fragment LeaderboardUser on User {
     username

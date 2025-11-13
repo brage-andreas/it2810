@@ -79,8 +79,8 @@ export const typeDefs = `#graphql
 
   input ArtistsQueryInput {
     searchTerm: String
-    first: Int
-    after: String
+    orderBy: String
+    orderDirection: String
   }
 
   type User {
@@ -106,7 +106,7 @@ export const typeDefs = `#graphql
 
   type Query {
     artist(id: ID!): Artist
-    artists(input: ArtistsQueryInput): ArtistConnection!
+    artists(input: ArtistsQueryInput, first: Int, after: String): ArtistConnection!
     song(id: ID!): Song
     songs(input: SongsQueryInput, first: Int, after: String): SongConnection!
     reviews(songId: ID!): [Review!]!

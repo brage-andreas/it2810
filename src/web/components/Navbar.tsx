@@ -4,6 +4,7 @@ import {
   IconLoader2,
   IconLogin,
   IconLogout2,
+  IconMicrophone2,
   IconMusic,
   IconUser,
   IconUserPlus,
@@ -60,6 +61,12 @@ export default function Navbar() {
         <IconMusic size="1.25rem" />
         <span className="max-sm:hidden">Songs</span>
       </NavbarItem>
+
+      <NavbarItem aria-label="Artists" current={pathname === "/artists"} to="/artists">
+        <IconMicrophone2 size="1.25rem" />
+        <span className="max-sm:hidden">Artists</span>
+      </NavbarItem>
+
       <NavbarItem aria-label="Sign in" current={pathname === "/leaderboard"} to="/leaderboard">
         <IconLaurelWreathFilled size="1.25rem" />
         <span className="max-sm:hidden">Leaderboard</span>

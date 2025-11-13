@@ -8,7 +8,7 @@ import { useSession } from "../session/use-session.ts";
 import { ArtistCombobox } from "./ArtistCombobox.tsx";
 import { BadgeButton } from "./catalyst-ui/Badge.tsx";
 import { Button } from "./catalyst-ui/Button.tsx";
-import { SongSearch } from "./SongSearch.tsx";
+import { MusicSearch } from "./MusicSearch.tsx";
 import { type RootState } from "../store.ts";
 
 interface Props {
@@ -71,7 +71,7 @@ function SongFilters({ setFilter }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
-        <SongSearch
+        <MusicSearch
           onChange={(values) => {
             setFilter((prev) => {
               return {
@@ -83,6 +83,7 @@ function SongFilters({ setFilter }: Props) {
           search={search}
           // eslint-disable-next-line @typescript-eslint/no-misused-promises
           setSearch={setSearch}
+          type="song"
         />
         <ArtistCombobox
           artist={artist}

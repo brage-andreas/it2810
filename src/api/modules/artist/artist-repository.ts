@@ -41,13 +41,37 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
         };
       }
 
+      let orderBy: Prisma.ArtistOrderByWithRelationInput | undefined = undefined;
+
+      if (filter.orderBy) {
+        const direction = filter.orderDirection ?? "asc";
+
+        switch (filter.orderBy) {
+          case "name": {
+            {
+              orderBy = {
+                name: "asc",
+              };
+            }
+
+            break;
+          }
+
+          case "popularity": {
+            orderBy = {
+              popularity: direction,
+            };
+
+            break;
+          }
+        }
+      }
+
       const artists = await prisma.artist.findMany({
         cursor,
-        orderBy: {
-          name: "asc",
-        },
+        orderBy,
         skip,
-        take: page.first,
+        take: page.first + 1,
         where: {
           name,
         },
