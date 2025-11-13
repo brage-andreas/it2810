@@ -1,12 +1,12 @@
 import { type Request, type Response } from "express";
+import { type ArtistRepository, getArtistRepository } from "./artist/artist-repository.ts";
+import { getReviewRepository, type ReviewRepository } from "./review/review-repository.ts";
+import { getSongRepository, type SongRepository } from "./song/song-repository.ts";
+import { getUserRepository, type UserRepository } from "./user/user-repository.ts";
 import { extractAccessToken, getCookie, verifyAccessToken } from "../auth.ts";
-import { getReviewRepository } from "./review/review-repository.ts";
-import { getArtistRepository } from "./artist/artist-repository.ts";
 import { getSpotifyService } from "./spotify/spotify-service.ts";
-import { getReviewService } from "./review/review-service.ts";
-import { getSongRepository } from "./song/song-repository.ts";
 import { getArtistService } from "./artist/artist-service.ts";
-import { getUserRepository } from "./user/user-repository.ts";
+import { getReviewService } from "./review/review-service.ts";
 import { getReviewLoader } from "./review/review-loader.ts";
 import { getSongService } from "./song/song-service.ts";
 import { getUserService } from "./user/user-service.ts";
@@ -15,18 +15,24 @@ import { UsernameSchema } from "../types/id.ts";
 import { prisma } from "../db/prisma.ts";
 
 interface ContextParams {
-  req: Request;
-  res: Response;
+  repositories?: Partial<{
+    artist: ArtistRepository;
+    review: ReviewRepository;
+    song: SongRepository;
+    user: UserRepository;
+  }>;
+  req?: Request;
+  res?: Response;
 }
 
 export const createContext = async (input?: ContextParams) => {
   const req = input?.req ?? null;
   const res = input?.res ?? null;
 
-  const artistRepository = getArtistRepository(prisma);
-  const reviewRepository = getReviewRepository(prisma);
-  const songRepository = getSongRepository(prisma);
-  const userRepository = getUserRepository(prisma);
+  const artistRepository = input?.repositories?.artist ?? getArtistRepository(prisma);
+  const reviewRepository = input?.repositories?.review ?? getReviewRepository(prisma);
+  const songRepository = input?.repositories?.song ?? getSongRepository(prisma);
+  const userRepository = input?.repositories?.user ?? getUserRepository(prisma);
 
   const artistService = getArtistService(artistRepository);
   const reviewService = getReviewService(reviewRepository, songRepository, userRepository);
