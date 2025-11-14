@@ -18,12 +18,15 @@
     "generate": "prisma generate --schema=./src/api/db/schema.prisma",
     "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma",
     "migrate:reset": "prisma migrate reset --schema=./src/api/db/schema.prisma",
+    "migrate:reset-force": "prisma migrate reset --schema=./src/api/db/schema.prisma --force --skip-generate",
     "migrate:fixtures": "prisma migrate dev --schema=./src/api/db/schema.prisma && tsx src/api/db/fixtures/fixtures.ts",
     "seed": "tsx src/scripts/seed-song-fixture-data.ts",
     "test": "vitest",
     "type-check": "tsc --noEmit --project tsconfig.app.json",
     "precommit": "lint-staged",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:e2e:install": "npx playwright install --with-deps",
+    "test:e2e": "npx playwright test"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
@@ -74,6 +77,7 @@
     "@faker-js/faker": "^10.1.0",
     "@graphql-codegen/cli": "^6.0.0",
     "@graphql-codegen/client-preset": "^5.0.2",
+    "@playwright/test": "^1.56.1",
     "@stylistic/eslint-plugin": "^5.4.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",

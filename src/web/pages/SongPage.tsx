@@ -142,6 +142,7 @@ function SongPage() {
           {session.status === "authenticated" ? (
             <Button
               className="flex flex-row items-center gap-2"
+              data-testid="open-add-review-modal-button"
               onClick={() => {
                 return setIsOpen(true);
               }}

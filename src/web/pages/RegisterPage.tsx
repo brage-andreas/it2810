@@ -101,20 +101,37 @@ export default function RegisterPage() {
         <form className="flex flex-col w-full gap-4 max-w-sm" onSubmit={form.handleSubmit(onSubmit)}>
           <Field>
             <Label>Username</Label>
-            <Input aria-required="true" autoComplete="username" type="text" {...form.register("username")} />
+            <Input
+              aria-required="true"
+              autoComplete="username"
+              type="text"
+              {...form.register("username")}
+              data-testid="register-username"
+            />
             <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
           </Field>
           <Field>
             <Label>Display name</Label>
-            <Input aria-required="true" type="text" {...form.register("displayName")} />
+            <Input
+              aria-required="true"
+              type="text"
+              {...form.register("displayName")}
+              data-testid="register-display-name"
+            />
             <ErrorMessage role="alert">{form.formState.errors.displayName?.message}</ErrorMessage>
           </Field>
           <Field>
             <Label>Password</Label>
-            <Input aria-required="true" autoComplete="new-password" type="password" {...form.register("password")} />
+            <Input
+              aria-required="true"
+              autoComplete="new-password"
+              type="password"
+              {...form.register("password")}
+              data-testid="register-password"
+            />
             <ErrorMessage role="alert">{form.formState.errors.password?.message}</ErrorMessage>
           </Field>
-          <Button color="violet" type="submit">
+          <Button color="violet" data-testid="register-submit" type="submit">
             Register
           </Button>
         </form>

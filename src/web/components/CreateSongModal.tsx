@@ -142,6 +142,7 @@ export const CreateSongModal = ({ createSong, isOpen, onClose, onSuccess }: Prop
             <iframe
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               className="h-[152px] w-full min-w-[280px] rounded-lg"
+              data-testid="spotify-track-embed"
               loading="lazy"
               src={embedUrl}
               title={`${spotifyTrack.title} preview`}

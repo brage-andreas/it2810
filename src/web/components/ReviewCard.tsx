@@ -21,7 +21,9 @@ const ReviewCard = ({ displaySong = false, displayUser = false, review }: Review
         {displayUser && (
           <Link className="group flex flex-row gap-2 items-center" to={`/user/${review.user.username}`}>
             <img className="h-6 w-6 rounded-full bg-white" src={review.user.avatarUri} />
-            <Text className="group-hover:text-white text-base">{review.user.displayName}</Text>
+            <Text className="group-hover:text-white text-base" data-testid="review-user-display-name">
+              {review.user.displayName}
+            </Text>
           </Link>
         )}
 

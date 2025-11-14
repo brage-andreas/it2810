@@ -108,7 +108,7 @@ function NotSignedInButtons(props?: { pathname: string }) {
         <span className="max-sm:hidden">Sign in</span>
       </NavbarItem>
 
-      <NavbarItem aria-label="Register" current={isRegister} to="/register">
+      <NavbarItem aria-label="Register" current={isRegister} data-testid="to-register" to="/register">
         <IconUserPlus size="1.25rem" />
         <span className="max-sm:hidden">Register</span>
       </NavbarItem>
@@ -126,10 +126,10 @@ function SignedInButtons(props: { onLogout?: () => void; session: SessionContext
   return (
     <NavbarSection>
       <Dropdown>
-        <DropdownButton as={NavbarItem}>
+        <DropdownButton aria-label="User menu" as={NavbarItem} data-testid="user-menu">
           <img alt="User avatar" className="size-8 rounded-full" src={avatarUri} />
         </DropdownButton>
-        <DropdownMenu anchor="bottom end" className="min-w-96">
+        <DropdownMenu anchor="bottom end" className="min-w-96" data-testid="user-menu-dropdown">
           <img
             alt="User avatar"
             className="col-start-1 row-start-1 rounded-sm size-5 sm:size-4 justify-self-center self-center"

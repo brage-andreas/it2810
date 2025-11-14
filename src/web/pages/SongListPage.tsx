@@ -85,6 +85,7 @@ function Page() {
           <Button
             className="w-fit"
             color="violet"
+            data-testid="open-add-song-modal-button"
             onClick={() => {
               return setIsOpen(true);
             }}

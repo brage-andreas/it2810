@@ -53,9 +53,25 @@ npm run dev
 
 #### Running tests
 
+To run end-to-end tests, you need a separate test database.
+
 ```bash
+# Create a PostgreSQL database for tests
+createdb -U postgres rate_your_songs_test
+# assuming username "Postgres" and password "admin"
+```
+
+Then, you can run the tests:
+
+```bash
+# Run backend and frontend tests
 npm run test
-# This will run both backend and frontend tests
+
+# Install dependencies for end-to-end tests
+npm run test:e2e:install
+
+# Run end-to-end tests
+npm run test:e2e
 ```
 
 #### Generating types

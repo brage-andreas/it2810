@@ -16,7 +16,7 @@ export default tseslint.config([
   globalIgnores(["dist", "node_modules", "src/types/__generated__", "src/web/components/catalyst-ui"]),
 
   {
-    files: ["**/*.{ts,tsx}", "codegen.ts"],
+    files: ["**/*.{ts,tsx}", "codegen.ts", "playwright.config.ts"],
 
     extends: [
       js.configs.recommended,
@@ -167,7 +167,7 @@ export default tseslint.config([
   },
 
   {
-    files: ["src/**/*.ts"],
+    files: ["src/**/*.ts", "e2e/**/*.ts"],
     rules: {
       "unicorn/filename-case": [
         "error",

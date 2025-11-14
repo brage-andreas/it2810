@@ -1,5 +1,7 @@
 src/scripts/*.json
 
+test-results/
+
 # Logs
 logs
 *.log

@@ -42,7 +42,12 @@ export const SongCard = ({ className, song }: SongCardProps) => {
           className="absolute inset-x-0 bottom-0 h-20 rounded-t-sm bg-linear-to-t from-black/75 via-black/45 to-transparent"
         />
         <div className="absolute inset-x-2 bottom-2 flex flex-col gap-0 overflow-hidden">
-          <Subheading className="text-white text-lg/5 truncate drop-shadow-lg" level={3} title={song.title}>
+          <Subheading
+            className="text-white text-lg/5 truncate drop-shadow-lg"
+            data-testid="song-card-title"
+            level={3}
+            title={song.title}
+          >
             {song.title}
           </Subheading>
 
