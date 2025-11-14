@@ -24,14 +24,14 @@ createRoot(element).render(
           <SessionProvider>
             <NuqsAdapter>
               <div aria-hidden className="animate-bg-layer backdrop-blur-3xl">
-                <div className="bg-blob bg-blob-a" />
-                <div className="bg-blob bg-blob-b" />
+                <div aria-hidden className="bg-blob bg-blob-a" />
+                <div aria-hidden className="bg-blob bg-blob-b" />
               </div>
 
               <main className="min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">
-                <section className="relative container flex flex-col gap-8 max-w-3xl mx-auto">
+                <div className="relative container flex flex-col gap-8 max-w-5xl mx-auto">
                   <App />
-                </section>
+                </div>
               </main>
             </NuqsAdapter>
           </SessionProvider>

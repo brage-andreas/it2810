@@ -16,7 +16,7 @@ export function LeaderboardPage() {
   const others = data?.users.nodes.slice(3) || [];
 
   return (
-    <div className="flex flex-col gap-12">
+    <section className="flex flex-col gap-12">
       <Heading className="text-2xl" level={1}>
         The Great Podium of Honor and Glory
       </Heading>
@@ -24,15 +24,15 @@ export function LeaderboardPage() {
       {fetching ? (
         <Text>Loading...</Text>
       ) : data ? (
-        <main className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           <Podium users={podium} />
 
           <UserList users={others} />
-        </main>
+        </div>
       ) : (
         <Text>No data available.</Text>
       )}
-    </div>
+    </section>
   );
 }
 
