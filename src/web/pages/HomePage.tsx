@@ -1,6 +1,6 @@
 import { useDraggable } from "react-use-draggable-scroll";
+import { type ReactNode, useRef } from "react";
 import { useQuery } from "urql";
-import { useRef } from "react";
 import { SongCardSkeleton } from "../components/SongCardSkeleton";
 import { Heading } from "../components/catalyst-ui/Heading";
 import { type SongFragment } from "../../types/client";
@@ -13,6 +13,7 @@ import { queries } from "../client/queries";
 import { cn } from "../utils/cn";
 
 interface CarouselSectionProps {
+  fallback: ReactNode;
   fetching: boolean;
   link: string;
   songs: Array<SongFragment>;
@@ -71,24 +72,28 @@ function HomePage() {
 
       <div className="flex flex-col gap-12">
         <CarouselSection
+          fallback={<NoSongsFallback text="Maybe your masterpiece will be the first?" title="No popular songs yet." />}
           fetching={popularFetching}
           link="/songs?orderBy=popularity"
           songs={popularSongs?.songs.nodes ?? []}
           title="Popular"
         />
         <CarouselSection
+          fallback={<NoSongsFallback text="Be the first to judge. Harshly, preferably." title="No reviews yet." />}
           fetching={mostReviewedFetching}
           link="/songs?orderBy=reviewCount"
           songs={mostReviewedSongs?.songs.nodes ?? []}
           title="Most reviewed"
         />
         <CarouselSection
+          fallback={<NoSongsFallback text="Someone should add a banger. Just saying." title="Nothing new here." />}
           fetching={newlyAddedFetching}
           link="/songs?orderBy=createdAt"
           songs={newlyAddedSongs?.songs.nodes ?? []}
           title="Newly added"
         />
         <CarouselSection
+          fallback={<NoSongsFallback text="The music industry is sleeping on you." title="No fresh releases." />}
           fetching={newlyReleasedFetching}
           link="/songs?orderBy=releasedAt"
           songs={newlyReleasedSongs?.songs.nodes ?? []}
@@ -99,16 +104,19 @@ function HomePage() {
   );
 }
 
-const CarouselSection = ({ fetching, link, songs, title }: CarouselSectionProps) => {
+const CarouselSection = ({ fallback, fetching, link, songs, title }: CarouselSectionProps) => {
+  const noSongs = songs.length === 0 && !fetching;
+
   return (
-    <section className="flex flex-col gap-4">
+    <section className={cn("flex flex-col", noSongs ? "gap-2" : "gap-4")}>
       <div className="flex items-center justify-between">
         <Heading className="dark:text-zinc-400 text-2xl font-black uppercase font-inconsolata">{title}</Heading>
         <Link aria-label={`See more ${title.toLowerCase()} songs`} className="dark:text-white" to={link}>
           See more
         </Link>
       </div>
-      <Carousel fetching={fetching} songs={songs} />
+
+      {noSongs ? fallback : <Carousel fetching={fetching} songs={songs} />}
     </section>
   );
 };
@@ -147,6 +155,20 @@ const SongCarouselSkeleton = () => {
   return Array.from({ length: 5 }).map((_, i) => {
     return <SongCardSkeleton className="flex-none w-64" key={i} />;
   });
+};
+
+interface NoSongsFallbackProps {
+  text: string;
+  title: string;
+}
+
+const NoSongsFallback = ({ text, title }: NoSongsFallbackProps) => {
+  return (
+    <div className="flex flex-col gap-1">
+      <Text>{title}</Text>
+      <Text className="text-xs">{text}</Text>
+    </div>
+  );
 };
 
 export default HomePage;
