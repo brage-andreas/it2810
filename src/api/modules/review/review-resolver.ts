@@ -1,6 +1,7 @@
+import { ReviewFilterSchema, ReviewInputSchema } from "./review-types.ts";
+import { ReviewIdSchema, SongIdSchema } from "../../types/id.ts";
+import { getPageSchema } from "../../../types/pagination.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
-import { ReviewInputSchema } from "./review-types.ts";
-import { SongIdSchema } from "../../types/id.ts";
 import { UnauthorizedError } from "../error.ts";
 
 export const Review: Resolvers["Review"] = {
@@ -20,10 +21,24 @@ export const Query: Resolvers["Query"] = {
     return await ctx.loader.review.averageRatingBySongId.load(songId);
   },
 
-  reviews: async (_, input, ctx) => {
-    const songId = SongIdSchema.parse(input.songId);
+  reviews: async (_, { after, first, input }, ctx) => {
+    const filter = ReviewFilterSchema.parse(input);
 
-    return await ctx.loader.review.reviewsBySongId.load(songId);
+    const page = getPageSchema(ReviewIdSchema).parse({ after, first });
+
+    const data = await ctx.service.review.findMany(filter, { after: page.after, first: page.first + 1 });
+    const reviews = data.slice(0, page.first);
+
+    const endCursor = reviews.at(-1)?.id ?? null;
+    const hasNextPage = data.length > page.first;
+
+    return {
+      nodes: reviews,
+      pageInfo: {
+        endCursor,
+        hasNextPage,
+      },
+    };
   },
 };
 

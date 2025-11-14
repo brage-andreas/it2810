@@ -8,6 +8,7 @@ import {
   type User,
   type UsersQueryInput,
 } from "../../types/client.ts";
+import { type ReviewsQueryInput } from "../../types/resolvers.ts";
 import { type Page } from "../../types/pagination.ts";
 
 const songs = (filter: SongsQueryInput, page: Page<z.ZodString>) => {
@@ -87,36 +88,6 @@ const song = (songId: Song["id"]) => {
         title
         popularity
         releasedAt
-        reviews {
-          id
-          createdAt
-          song {
-            id
-            createdAt
-            artists {
-              id
-              createdAt
-              name
-              imageUrl
-              popularity
-              genres
-            }
-            previewUrl
-            imageUrl
-            title
-            popularity
-            releasedAt
-            averageRating
-          }
-          user {
-            username
-            displayName
-            avatarUri
-            createdAt
-          }
-          rating
-          text
-        }
         averageRating
       }
     }
@@ -259,7 +230,21 @@ const user = (username: User["username"]) => {
         displayName
         avatarUri
         createdAt
-        reviews {
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { username },
+  };
+};
+
+const reviews = (filter: ReviewsQueryInput, page: Page<z.ZodString>) => {
+  const query = graphql(`
+    query Reviews($input: ReviewsQueryInput!, $first: Int, $after: String) {
+      reviews(input: $input, first: $first, after: $after) {
+        nodes {
           id
           createdAt
           song {
@@ -289,13 +274,17 @@ const user = (username: User["username"]) => {
           rating
           text
         }
+        pageInfo {
+          endCursor
+          hasNextPage
+        }
       }
     }
   `);
 
   return {
     query,
-    variables: { username },
+    variables: { input: filter, ...page },
   };
 };
 
@@ -344,6 +333,7 @@ export const queries = {
   artists,
   leaderboardUsers,
   me,
+  reviews,
   song,
   songs,
   spotifyTrack,

@@ -2,8 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import { LeaderboardPage } from "./Leaderboard.tsx";
 import ArtistListPage from "./ArtistListPage.tsx";
-import RegisterPage from "./RegisterPage.tsx";
 import Navbar from "../components/Navbar.tsx";
+import RegisterPage from "./RegisterPage.tsx";
 import SongListPage from "./SongListPage.tsx";
 import SignInPage from "./SignInPage.tsx";
 import ArtistPage from "./ArtistPage";
@@ -29,7 +29,7 @@ function App() {
       </Routes>
 
       <footer className="flex flex-row gap-4 mt-16 mb-4">
-        <img alt="R☆YS Logo" className="w-12 h-12 rounded-md" src="rays.png" />
+        <img alt="R☆YS Logo" className="w-12 h-12 rounded-md" src="/project2/rays.png" />
 
         <div className="flex flex-col gap-0">
           <Text>R☆YS</Text>

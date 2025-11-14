@@ -38,27 +38,72 @@ describe("ArtistList", () => {
       response: null,
     });
 
-    render(<ArtistList artists={[]} error={error} fetching={false} />);
+    render(
+      <ArtistList
+        artists={[]}
+        error={error}
+        fetching={false}
+        hasNextPage={false}
+        initialFetching={false}
+        onLoadMore={() => {
+          /* empty */
+        }}
+      />
+    );
 
     expect(screen.getByText(/Error: /i)).toBeInTheDocument();
     expect(screen.getByText(/Oops/i)).toBeInTheDocument();
   });
 
   it("renders empty state when no artists and not fetching", () => {
-    render(<ArtistList artists={[]} error={undefined} fetching={false} />);
+    render(
+      <ArtistList
+        artists={[]}
+        error={undefined}
+        fetching={false}
+        hasNextPage={false}
+        initialFetching={false}
+        onLoadMore={() => {
+          /* empty */
+        }}
+      />
+    );
 
     expect(screen.getByText("No artists found.")).toBeInTheDocument();
     expect(screen.getByText("Try adjusting your search.")).toBeInTheDocument();
   });
 
   it("renders artist cards when artists exist", () => {
-    render(<ArtistList artists={[mockArtist]} error={undefined} fetching={false} />);
+    render(
+      <ArtistList
+        artists={[mockArtist]}
+        error={undefined}
+        fetching={false}
+        hasNextPage={false}
+        initialFetching={false}
+        onLoadMore={() => {
+          /* empty */
+        }}
+      />
+    );
 
     expect(screen.getByTestId("artist-card-1")).toBeInTheDocument();
   });
 
   it("renders the correct amount skeletons when fetching", () => {
-    render(<ArtistList artists={[]} error={undefined} fetching={true} />);
+    render(
+      <ArtistList
+        artists={[]}
+        error={undefined}
+        fetching={true}
+        hasNextPage={false}
+        initialFetching={false}
+        onLoadMore={() => {
+          /* empty */
+        }}
+      />
+    );
+
     const skeletons = screen.queryAllByTestId("skeleton");
 
     expect(skeletons[0]).toBeInTheDocument();

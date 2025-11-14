@@ -13,6 +13,7 @@ import { getReviewColorScheme } from "../utils/review-colors.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { Button } from "../components/catalyst-ui/Button.tsx";
+import { useInfiniteScroll } from "../use-infinite-scroll.ts";
 import AudioPlayer from "../components/AudioPlayer.tsx";
 import { useSession } from "../session/use-session.ts";
 import ReviewCard from "../components/ReviewCard.tsx";
@@ -22,11 +23,32 @@ import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
 
 function SongPage() {
+  const [cursor, setCursor] = useState<null | string>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { id: songId } = useParams<{ id: string }>();
 
-  const [{ data, error, fetching }] = useQuery(queries.song(songId ?? ""));
+  const [{ data: songData, error: songError, fetching: songFetching }] = useQuery(queries.song(songId ?? ""));
+  const [{ data: reviewsData, error: reviewsError, fetching: reviewsFetching }] = useQuery(
+    queries.reviews({ songId: songId ?? "" }, { after: cursor, first: 10 })
+  );
+
   const [, createReview] = useMutation(mutations.createReview);
+
+  const fetching = songFetching || reviewsFetching;
+  const error = songError || reviewsError;
+
+  const hasNextPage = reviewsData?.reviews.pageInfo.hasNextPage ?? false;
+  const endCursor = reviewsData?.reviews.pageInfo.endCursor ?? null;
+
+  const initialFetching = fetching && reviewsData === undefined;
+
+  const loaderRef = useInfiniteScroll({
+    hasNextPage,
+    isLoading: fetching,
+    onLoadMore: () => {
+      setCursor(endCursor);
+    },
+  });
 
   const dispatch = useDispatch();
   const isFavorite = useSelector((s: RootState) => {
@@ -35,7 +57,7 @@ function SongPage() {
 
   const session = useSession();
 
-  if (fetching || data === undefined) {
+  if (initialFetching) {
     return <Text>Loading...</Text>;
   }
 
@@ -43,13 +65,14 @@ function SongPage() {
     return <Text>Error: {error.message}</Text>;
   }
 
-  const song = data.song;
+  const song = songData?.song;
+  const reviews = reviewsData?.reviews.nodes ?? [];
 
   if (!song) {
     return <Text>Song not found.</Text>;
   }
 
-  const colors = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
+  const colors = getReviewColorScheme(song.averageRating ?? null, reviews.length);
 
   const released = format(song.releasedAt, "MMMM do yyyy", { locale: enGB });
 
@@ -162,9 +185,10 @@ function SongPage() {
         </div>
 
         <div className="flex flex-col gap-4">
-          {song.reviews.map((review) => {
+          {reviews.map((review) => {
             return <ReviewCard displayUser key={review.id} review={review} />;
           })}
+          <div ref={loaderRef} />
         </div>
       </section>
     </section>

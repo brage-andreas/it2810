@@ -1,6 +1,6 @@
-import { type Review, type ReviewWrite } from "./review-types.ts";
-import { type UserRepository } from "../user/user-repository.ts";
+import { type Review, type ReviewFilter, type ReviewPage, type ReviewWrite } from "./review-types.ts";
 import { type SongRepository } from "../song/song-repository.ts";
+import { type UserRepository } from "../user/user-repository.ts";
 import { type SongId, type Username } from "../../types/id.ts";
 import { type ReviewRepository } from "./review-repository.ts";
 import { NotFoundError } from "../error.ts";
@@ -12,6 +12,7 @@ export interface ReviewService {
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
   findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<Review>>>;
   findByUsernames: (usernames: Array<Username>) => Promise<Map<Username, Array<Review>>>;
+  findMany: (filter: ReviewFilter, page: ReviewPage) => Promise<Array<Review>>;
 }
 
 export const getReviewService = (
@@ -94,6 +95,10 @@ export const getReviewService = (
       const entries = await Promise.all(calls);
 
       return new Map(entries);
+    },
+
+    findMany: async (username, page) => {
+      return await reviewRepository.findMany(username, page);
     },
   };
 };

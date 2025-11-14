@@ -13,7 +13,9 @@ export const client = createClient({
       resolvers: {
         Query: {
           artists: relayPagination(),
+          reviews: relayPagination(),
           songs: relayPagination(),
+          users: relayPagination(),
         },
       },
       updates: {

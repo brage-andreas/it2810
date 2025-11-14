@@ -1,16 +1,39 @@
 import { useParams } from "react-router-dom";
+import { useState } from "react";
 import { useQuery } from "urql";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
+import { useInfiniteScroll } from "../use-infinite-scroll.ts";
 import { Text } from "../components/catalyst-ui/Text.tsx";
 import ReviewCard from "../components/ReviewCard.tsx";
 import { queries } from "../client/queries";
 
 function UserPage() {
+  const [cursor, setCursor] = useState<null | string>(null);
+
   const { username } = useParams<{ username: string }>();
 
-  const [{ data, error, fetching }] = useQuery(queries.user(username ?? ""));
+  const [{ data: userData, error: userError, fetching: userFetching }] = useQuery(queries.user(username ?? ""));
+  const [{ data: reviewsData, error: reviewsError, fetching: reviewsFetching }] = useQuery(
+    queries.reviews({ username: username ?? "" }, { after: cursor, first: 10 })
+  );
 
-  if (fetching) {
+  const fetching = userFetching || reviewsFetching;
+  const error = userError || reviewsError;
+
+  const hasNextPage = reviewsData?.reviews.pageInfo.hasNextPage ?? false;
+  const endCursor = reviewsData?.reviews.pageInfo.endCursor ?? null;
+
+  const initialFetching = fetching && reviewsData === undefined;
+
+  const loaderRef = useInfiniteScroll({
+    hasNextPage,
+    isLoading: fetching,
+    onLoadMore: () => {
+      setCursor(endCursor);
+    },
+  });
+
+  if (initialFetching) {
     return <Text>Loading user...</Text>;
   }
 
@@ -18,7 +41,8 @@ function UserPage() {
     return <Text>Error loading artist: {error.message}</Text>;
   }
 
-  const user = data?.user;
+  const user = userData?.user;
+  const reviews = reviewsData?.reviews.nodes ?? [];
 
   if (user != null) {
     return (
@@ -34,9 +58,10 @@ function UserPage() {
 
         <Heading className=" dark:text-zinc-400">Reviews</Heading>
         <div className="flex flex-col gap-10">
-          {user.reviews.map((review) => {
+          {reviews.map((review) => {
             return <ReviewCard displaySong={true} key={review.id} review={review} />;
           })}
+          <div ref={loaderRef} />
         </div>
       </section>
     );

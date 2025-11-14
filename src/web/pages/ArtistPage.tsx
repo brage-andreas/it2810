@@ -1,19 +1,24 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useParams } from "react-router-dom";
+import { useState } from "react";
 import { useQuery } from "urql";
 import { Text, TextLink } from "../components/catalyst-ui/Text.tsx";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
-import { SongCard } from "../components/SongCard.tsx";
+import { SongList } from "../components/SongList.tsx";
 import { queries } from "../client/queries";
 import { cn } from "../utils/cn.ts";
 
 function ArtistPage() {
+  const [cursor, setCursor] = useState<null | string>(null);
   const { id: artistId } = useParams<{ id: string }>();
 
   const [{ data: artistData, error: artistError, fetching: artistFetching }] = useQuery(queries.artist(artistId ?? ""));
   const [{ data: songsData, error: songsError, fetching: songsFetching }] = useQuery(
-    queries.songs({ artistIds: [artistId ?? ""] }, { after: null, first: 20 })
+    queries.songs({ artistIds: [artistId ?? ""] }, { after: cursor, first: 20 })
   );
+
+  const hasNextPage = songsData?.songs.pageInfo.hasNextPage ?? false;
+  const endCursor = songsData?.songs.pageInfo.endCursor ?? null;
 
   const data = {
     artist: artistData?.artist,
@@ -52,22 +57,16 @@ function ArtistPage() {
 
         <div className="flex flex-col gap-4">
           <Heading className="text-xl dark:text-zinc-400">Discography</Heading>
-
-          {songsFetching && <Text>Loading songs...</Text>}
-          {songsError && <Text>Error loading songs {songsError.message}</Text>}
-
-          {songs !== undefined && songs.length > 0 ? (
-            <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-              {songs.map((song) => {
-                return <SongCard key={song.id} song={song} />;
-              })}
-            </div>
-          ) : (
-            <div className="flex flex-col gap-1">
-              <Text className="">No songs found.</Text>
-              <Text className="text-xs">Try adjusting your search or adding the song you are looking for.</Text>
-            </div>
-          )}
+          <SongList
+            error={songsError}
+            fetching={songsFetching}
+            hasNextPage={hasNextPage}
+            initialFetching={songsFetching && songsData === undefined}
+            onLoadMore={() => {
+              return setCursor(endCursor);
+            }}
+            songs={songs ?? []}
+          />
         </div>
       </section>
     );

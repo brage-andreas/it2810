@@ -1,6 +1,9 @@
 import z from "zod";
 import { ReviewIdSchema, SongIdSchema, UsernameSchema } from "../../types/id.ts";
+import { getPageSchema } from "../../../types/pagination.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
+
+export const ReviewPageSchema = getPageSchema(ReviewIdSchema);
 
 export const ReviewSchema = z.object({
   createdAt: IsoDateTime,
@@ -16,10 +19,17 @@ export const ReviewWriteSchema = ReviewSchema.pick({
   text: true,
 });
 
+export const ReviewFilterSchema = z.object({
+  songId: SongIdSchema.optional(),
+  username: UsernameSchema.optional(),
+});
+
 export const ReviewInputSchema = z.object({
   data: ReviewWriteSchema,
   songId: ReviewSchema.shape.songId,
 });
 
 export type Review = z.infer<typeof ReviewSchema>;
+export type ReviewFilter = z.infer<typeof ReviewFilterSchema>;
+export type ReviewPage = z.infer<typeof ReviewPageSchema>;
 export type ReviewWrite = z.infer<typeof ReviewWriteSchema>;

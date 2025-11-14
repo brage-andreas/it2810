@@ -67,34 +67,50 @@ describe("ArtistPage", () => {
   });
 
   it("renders artist and songs", () => {
-    // Artist query
-    mockedUseQuery.mockReturnValueOnce([
-      {
-        data: {
-          artist: {
-            id: "123",
-            imageUrl: "http://img",
-            name: "Test Artist",
+    mockedUseQuery.mockImplementation((args) => {
+      if (args.query === "artist") {
+        return [
+          {
+            data: {
+              artist: {
+                id: "123",
+                imageUrl: "http://img",
+                name: "Test Artist",
+              },
+            },
+            fetching: false,
           },
-        },
-        fetching: false,
-      },
-    ]);
+        ];
+      }
 
-    // Songs query
-    mockedUseQuery.mockReturnValueOnce([
-      {
-        data: {
-          songs: {
-            nodes: [
-              { id: "1", name: "Song A" },
-              { id: "2", name: "Song B" },
-            ],
+      if (args.query === "songs") {
+        return [
+          {
+            data: {
+              songs: {
+                nodes: [
+                  { id: "1", name: "Song A" },
+                  { id: "2", name: "Song B" },
+                ],
+                pageInfo: {
+                  endCursor: null,
+                  hasNextPage: false,
+                },
+              },
+            },
+            fetching: false,
           },
+        ];
+      }
+
+      return [
+        {
+          data: undefined,
+          error: undefined,
+          fetching: false,
         },
-        fetching: false,
-      },
-    ]);
+      ];
+    });
 
     render(<ArtistPage />);
 
@@ -104,31 +120,47 @@ describe("ArtistPage", () => {
   });
 
   it("renders 'No songs found' when empty list is returned", () => {
-    // Artist query
-    mockedUseQuery.mockReturnValueOnce([
-      {
-        data: {
-          artist: {
-            id: "123",
-            imageUrl: "http://img",
-            name: "Test Artist",
+    mockedUseQuery.mockImplementation((args) => {
+      if (args.query === "artist") {
+        return [
+          {
+            data: {
+              artist: {
+                id: "123",
+                imageUrl: "http://img",
+                name: "Test Artist",
+              },
+            },
+            fetching: false,
           },
-        },
-        fetching: false,
-      },
-    ]);
+        ];
+      }
 
-    // Songs query
-    mockedUseQuery.mockReturnValueOnce([
-      {
-        data: {
-          songs: {
-            nodes: [],
+      if (args.query === "songs") {
+        return [
+          {
+            data: {
+              songs: {
+                nodes: [],
+                pageInfo: {
+                  endCursor: null,
+                  hasNextPage: false,
+                },
+              },
+            },
+            fetching: false,
           },
+        ];
+      }
+
+      return [
+        {
+          data: undefined,
+          error: undefined,
+          fetching: false,
         },
-        fetching: false,
-      },
-    ]);
+      ];
+    });
 
     render(<ArtistPage />);
 

@@ -1,16 +1,33 @@
 import { IconLaurelWreath1Filled, IconLaurelWreath2Filled, IconLaurelWreath3Filled } from "@tabler/icons-react";
+import { useState } from "react";
 import { useQuery } from "urql";
 import { type LeaderboardUserFragment } from "../../types/client.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
-import { Text } from "../components/catalyst-ui/Text.tsx";
+import { useInfiniteScroll } from "../use-infinite-scroll.ts";
 import { Link } from "../components/catalyst-ui/Link.tsx";
+import { Text } from "../components/catalyst-ui/Text.tsx";
 import { queries } from "../client/queries.ts";
 import { cn } from "../utils/cn.ts";
 
 export function LeaderboardPage() {
+  const [cursor, setCursor] = useState<null | string>(null);
+
   const [{ data, fetching }] = useQuery(
-    queries.leaderboardUsers({ orderBy: "reviewCount", orderDirection: "desc" }, { after: null, first: 25 })
+    queries.leaderboardUsers({ orderBy: "reviewCount", orderDirection: "desc" }, { after: cursor, first: 25 })
   );
+
+  const hasNextPage = data?.users.pageInfo.hasNextPage ?? false;
+  const endCursor = data?.users.pageInfo.endCursor ?? null;
+
+  const initialFetching = fetching && data === undefined;
+
+  const loaderRef = useInfiniteScroll({
+    hasNextPage,
+    isLoading: fetching,
+    onLoadMore: () => {
+      return setCursor(endCursor);
+    },
+  });
 
   const podium = data?.users.nodes.slice(0, 3) || [];
   const others = data?.users.nodes.slice(3) || [];
@@ -21,13 +38,14 @@ export function LeaderboardPage() {
         The Great Podium of Honor and Glory
       </Heading>
 
-      {fetching ? (
+      {initialFetching ? (
         <Text>Loading...</Text>
       ) : data ? (
         <div className="flex flex-col gap-4">
           <Podium users={podium} />
 
           <UserList users={others} />
+          <div ref={loaderRef} />
         </div>
       ) : (
         <Text>No data available.</Text>

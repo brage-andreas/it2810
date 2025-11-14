@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { CreateSongModal } from "../components/CreateSongModal.tsx";
@@ -38,29 +38,6 @@ function Page() {
 
   const hasNextPage = data?.songs.pageInfo.hasNextPage ?? false;
   const endCursor = data?.songs.pageInfo.endCursor ?? null;
-
-  const loaderRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        return;
-      }
-
-      if (fetching || !hasNextPage) {
-        return;
-      }
-
-      setCursor(endCursor);
-    });
-
-    if (loaderRef.current) {
-      observer.observe(loaderRef.current);
-    }
-
-    return () => {
-      return observer.disconnect();
-    };
-  }, [fetching, hasNextPage, endCursor]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -102,8 +79,16 @@ function Page() {
       <div className="flex flex-col gap-4">
         <SongFilters setFilter={setFilter} />
 
-        <SongList error={error} fetching={fetching} initialFetching={fetching && data === undefined} songs={songs} />
-        <div ref={loaderRef} />
+        <SongList
+          error={error}
+          fetching={fetching}
+          hasNextPage={hasNextPage}
+          initialFetching={fetching && data === undefined}
+          onLoadMore={() => {
+            return setCursor(endCursor);
+          }}
+          songs={songs}
+        />
       </div>
     </div>
   );

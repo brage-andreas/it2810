@@ -1,4 +1,5 @@
 import { type CombinedError } from "urql";
+import { useInfiniteScroll } from "../use-infinite-scroll.ts";
 import { type SongFragment } from "../../types/client.ts";
 import { SongCardSkeleton } from "./SongCardSkeleton.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
@@ -7,11 +8,19 @@ import { SongCard } from "./SongCard.tsx";
 interface Props {
   error: CombinedError | undefined;
   fetching: boolean;
+  hasNextPage: boolean;
   initialFetching: boolean;
+  onLoadMore: () => void;
   songs: Array<SongFragment>;
 }
 
-export const SongList = ({ error, fetching, initialFetching, songs }: Props) => {
+export const SongList = ({ error, fetching, hasNextPage, initialFetching, onLoadMore, songs }: Props) => {
+  const loaderRef = useInfiniteScroll({
+    hasNextPage,
+    isLoading: fetching,
+    onLoadMore,
+  });
+
   if (error) {
     return <Text>Error: {error.message}</Text>;
   }
@@ -35,6 +44,7 @@ export const SongList = ({ error, fetching, initialFetching, songs }: Props) => 
         })
       )}
       {fetching && <SongListSkeleton />}
+      <div ref={loaderRef} />
     </div>
   );
 };

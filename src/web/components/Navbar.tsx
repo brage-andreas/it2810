@@ -23,8 +23,8 @@ import {
 import { Navbar as NavbarComponent, NavbarItem, NavbarSection, NavbarSpacer } from "./catalyst-ui/Navbar.tsx";
 import { type SessionContextValue } from "../session/SessionContext.tsx";
 import { useSession } from "../session/use-session.ts";
-import { Text } from "./catalyst-ui/Text.tsx";
 import { Link } from "./catalyst-ui/Link.tsx";
+import { Text } from "./catalyst-ui/Text.tsx";
 import { cn } from "../utils/cn.ts";
 
 const SCROLL_PIXEL_THRESHOLD = 10;
@@ -55,7 +55,11 @@ export default function Navbar() {
       )}
     >
       <Link aria-label="Home" className="flex flex-row gap-4 items-center" to="/">
-        <img alt="R☆YS Logo" className={cn("w-12 h-12 rounded-md", scrolled && "drop-shadow-md")} src="rays.png" />
+        <img
+          alt="R☆YS Logo"
+          className={cn("w-12 h-12 rounded-md", scrolled && "drop-shadow-md")}
+          src="/project2/rays.png"
+        />
       </Link>
 
       <NavbarItem aria-label="Songs" current={pathname === "/"} to="/">

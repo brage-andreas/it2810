@@ -127,7 +127,7 @@ export type Query = {
   artists: ArtistConnection;
   averageRating?: Maybe<Scalars['Float']['output']>;
   me?: Maybe<User>;
-  reviews: Array<Review>;
+  reviews: ReviewConnection;
   song?: Maybe<Song>;
   songs: SongConnection;
   spotifyTrack?: Maybe<BaseSong>;
@@ -155,7 +155,9 @@ export type QueryAverageRatingArgs = {
 
 
 export type QueryReviewsArgs = {
-  songId: Scalars['ID']['input'];
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  input: ReviewsQueryInput;
 };
 
 
@@ -202,9 +204,20 @@ export type Review = {
   user: User;
 };
 
+export type ReviewConnection = {
+  __typename?: 'ReviewConnection';
+  nodes: Array<Review>;
+  pageInfo: PageInfo;
+};
+
 export type ReviewWriteInput = {
   rating: Scalars['Int']['input'];
   text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ReviewsQueryInput = {
+  songId?: InputMaybe<Scalars['ID']['input']>;
+  username?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Song = Track & {
@@ -374,7 +387,9 @@ export type ResolversTypes = {
   PageInfo: ResolverTypeWrapper<PageInfo>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Review: ResolverTypeWrapper<ReviewModel>;
+  ReviewConnection: ResolverTypeWrapper<Omit<ReviewConnection, 'nodes'> & { nodes: Array<ResolversTypes['Review']> }>;
   ReviewWriteInput: ReviewWriteInput;
+  ReviewsQueryInput: ReviewsQueryInput;
   Song: ResolverTypeWrapper<SongModel>;
   SongConnection: ResolverTypeWrapper<Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversTypes['Song']> }>;
   SongWriteInput: SongWriteInput;
@@ -405,7 +420,9 @@ export type ResolversParentTypes = {
   PageInfo: PageInfo;
   Query: Record<PropertyKey, never>;
   Review: ReviewModel;
+  ReviewConnection: Omit<ReviewConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Review']> };
   ReviewWriteInput: ReviewWriteInput;
+  ReviewsQueryInput: ReviewsQueryInput;
   Song: SongModel;
   SongConnection: Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Song']> };
   SongWriteInput: SongWriteInput;
@@ -461,7 +478,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   artists?: Resolver<ResolversTypes['ArtistConnection'], ParentType, ContextType, Partial<QueryArtistsArgs>>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType, RequireFields<QueryAverageRatingArgs, 'songId'>>;
   me?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType>;
-  reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType, RequireFields<QueryReviewsArgs, 'songId'>>;
+  reviews?: Resolver<ResolversTypes['ReviewConnection'], ParentType, ContextType, RequireFields<QueryReviewsArgs, 'input'>>;
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
   songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;
   spotifyTrack?: Resolver<Maybe<ResolversTypes['BaseSong']>, ParentType, ContextType, RequireFields<QuerySpotifyTrackArgs, 'trackUrl'>>;
@@ -477,6 +494,11 @@ export type ReviewResolvers<ContextType = Ctx, ParentType extends ResolversParen
   song?: Resolver<ResolversTypes['Song'], ParentType, ContextType>;
   text?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   user?: Resolver<ResolversTypes['User'], ParentType, ContextType>;
+};
+
+export type ReviewConnectionResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['ReviewConnection'] = ResolversParentTypes['ReviewConnection']> = {
+  nodes?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType>;
+  pageInfo?: Resolver<ResolversTypes['PageInfo'], ParentType, ContextType>;
 };
 
 export type SongResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Song'] = ResolversParentTypes['Song']> = {
@@ -523,6 +545,7 @@ export type Resolvers<ContextType = Ctx> = {
   PageInfo?: PageInfoResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
   Review?: ReviewResolvers<ContextType>;
+  ReviewConnection?: ReviewConnectionResolvers<ContextType>;
   Song?: SongResolvers<ContextType>;
   SongConnection?: SongConnectionResolvers<ContextType>;
   Track?: TrackResolvers<ContextType>;

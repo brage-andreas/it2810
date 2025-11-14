@@ -1,5 +1,5 @@
-import { type PrismaClient } from "@prisma/client";
-import { type Review, ReviewSchema, type ReviewWrite } from "./review-types.ts";
+import { type Prisma, type PrismaClient } from "@prisma/client";
+import { type Review, type ReviewFilter, type ReviewPage, ReviewSchema, type ReviewWrite } from "./review-types.ts";
 import { type ReviewId, type SongId, type Username } from "../../types/id.ts";
 
 export interface ReviewRepository {
@@ -8,6 +8,7 @@ export interface ReviewRepository {
   delete: (reviewId: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
   findByUsername: (username: Username) => Promise<Array<Review>>;
+  findMany: (filter: ReviewFilter, page: ReviewPage) => Promise<Array<Review>>;
   update: (reviewId: ReviewId, data: ReviewWrite) => Promise<Review>;
 }
 
@@ -69,6 +70,42 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
           createdAt: "desc",
         },
         where: {
+          username,
+        },
+      });
+
+      return ReviewSchema.array().parse(reviews);
+    },
+
+    findMany: async (filter, page) => {
+      const cursor = page.after ? { id: page.after } : undefined;
+      const skip = page.after ? 1 : 0;
+
+      let username: Prisma.ReviewWhereInput["username"] | undefined = undefined;
+
+      if (filter.username) {
+        username = {
+          equals: filter.username,
+        };
+      }
+
+      let songId: Prisma.ReviewWhereInput["songId"] | undefined = undefined;
+
+      if (filter.songId) {
+        songId = {
+          equals: filter.songId,
+        };
+      }
+
+      const reviews = await prisma.review.findMany({
+        cursor,
+        orderBy: {
+          createdAt: "desc",
+        },
+        skip,
+        take: page.first,
+        where: {
+          songId,
           username,
         },
       });

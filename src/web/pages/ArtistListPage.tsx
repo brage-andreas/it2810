@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "urql";
 import { type ArtistsQueryInput } from "../../types/client.ts";
 import ArtistFilters from "../components/ArtistFilters.tsx";
@@ -23,34 +23,19 @@ function ArtistListPage() {
   const hasNextPage = data?.artists.pageInfo.hasNextPage ?? false;
   const endCursor = data?.artists.pageInfo.endCursor ?? null;
 
-  const loaderRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        return;
-      }
-
-      if (fetching || !hasNextPage) {
-        return;
-      }
-
-      setCursor(endCursor);
-    });
-
-    if (loaderRef.current) {
-      observer.observe(loaderRef.current);
-    }
-
-    return () => {
-      return observer.disconnect();
-    };
-  }, [fetching, hasNextPage, endCursor]);
-
   return (
     <div className="flex flex-col gap-4">
       <ArtistFilters setFilter={setFilter} />
-      <ArtistList artists={artists} error={error} fetching={fetching && data === undefined} />
-      <div ref={loaderRef} />
+      <ArtistList
+        artists={artists}
+        error={error}
+        fetching={fetching}
+        hasNextPage={hasNextPage}
+        initialFetching={fetching && data === undefined}
+        onLoadMore={() => {
+          return setCursor(endCursor);
+        }}
+      />
     </div>
   );
 }

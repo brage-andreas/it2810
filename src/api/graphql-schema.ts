@@ -59,6 +59,16 @@ export const typeDefs = `#graphql
     hasNextPage: Boolean!
   }
 
+  type ReviewConnection {
+    nodes: [Review!]!
+    pageInfo: PageInfo!
+  }
+
+  input ReviewsQueryInput {
+    songId: ID
+    username: String
+  }
+
   type SongConnection {
     nodes: [Song!]!
     pageInfo: PageInfo!
@@ -109,7 +119,7 @@ export const typeDefs = `#graphql
     artists(input: ArtistsQueryInput, first: Int, after: String): ArtistConnection!
     song(id: ID!): Song
     songs(input: SongsQueryInput, first: Int, after: String): SongConnection!
-    reviews(songId: ID!): [Review!]!
+    reviews(input: ReviewsQueryInput!, first: Int, after: String): ReviewConnection!
     averageRating(songId: ID!): Float
     spotifyTrack(trackUrl: String!): BaseSong
     user(username: String!): User

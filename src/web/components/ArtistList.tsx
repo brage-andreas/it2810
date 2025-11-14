@@ -1,16 +1,26 @@
 import { type CombinedError } from "urql";
+import { useInfiniteScroll } from "../use-infinite-scroll.ts";
 import { type ArtistFragment } from "../../types/client.ts";
 import { SongCardSkeleton } from "./SongCardSkeleton.tsx";
-import { Text } from "./catalyst-ui/Text.tsx";
 import { ArtistCard } from "./ArtistCard.tsx";
+import { Text } from "./catalyst-ui/Text.tsx";
 
 interface Props {
   artists: Array<ArtistFragment>;
   error: CombinedError | undefined;
   fetching: boolean;
+  hasNextPage: boolean;
+  initialFetching: boolean;
+  onLoadMore: () => void;
 }
 
-export const ArtistList = ({ artists, error, fetching }: Props) => {
+export const ArtistList = ({ artists, error, fetching, hasNextPage, initialFetching, onLoadMore }: Props) => {
+  const loaderRef = useInfiniteScroll({
+    hasNextPage,
+    isLoading: fetching,
+    onLoadMore,
+  });
+
   if (error) {
     return <Text>Error: {error.message}</Text>;
   }
@@ -26,19 +36,21 @@ export const ArtistList = ({ artists, error, fetching }: Props) => {
 
   return (
     <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3" role="list">
-      {fetching ? (
-        <SongListSkeleton />
+      {initialFetching ? (
+        <ArtistListSkeleton />
       ) : (
         artists.map((artist) => {
           return <ArtistCard artist={artist} key={artist.id} />;
         })
       )}
+      {fetching && <ArtistListSkeleton />}
+      <div ref={loaderRef} />
     </div>
   );
 };
 
 // These are skeletons for songs, but artists are similar enough to use here too.
-const SongListSkeleton = () => {
+const ArtistListSkeleton = () => {
   return Array.from({ length: 9 }).map((_, i) => {
     return <SongCardSkeleton key={i} />;
   });
