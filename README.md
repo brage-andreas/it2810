@@ -51,6 +51,13 @@ npm run dev
 #   npm run dev:web
 ```
 
+#### Running tests
+
+```bash
+npm run test
+# This will run both backend and frontend tests
+```
+
 #### Generating types
 
 ```bash
