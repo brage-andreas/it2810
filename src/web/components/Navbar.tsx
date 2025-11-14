@@ -133,7 +133,7 @@ function SignedInButtons(props: { onLogout?: () => void; session: SessionContext
         <DropdownButton aria-label="User menu" as={NavbarItem} data-testid="user-menu">
           <img alt="User avatar" className="size-8 rounded-full" src={avatarUri} />
         </DropdownButton>
-        <DropdownMenu anchor="bottom end" className="min-w-96" data-testid="user-menu-dropdown">
+        <DropdownMenu anchor="bottom end" className="z-11" data-testid="user-menu-dropdown">
           <img
             alt="User avatar"
             className="col-start-1 row-start-1 rounded-sm size-5 sm:size-4 justify-self-center self-center"
