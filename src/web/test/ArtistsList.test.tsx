@@ -1,0 +1,67 @@
+import "@testing-library/jest-dom/vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { CombinedError } from "urql";
+import { ArtistList } from "../components/ArtistList";
+
+// Mock ArtistCard to avoid rendering full component
+vi.mock("../components/ArtistCard", () => {
+  return {
+    ArtistCard: ({ artist }: { artist: { id: string } }) => {
+      return <div data-testid={`artist-card-${artist.id}`}>{artist.id}</div>;
+    },
+  };
+});
+
+vi.mock("../components/SongCardSkeleton", () => {
+  return {
+    SongCardSkeleton: () => {
+      return <div data-testid="skeleton" />;
+    },
+  };
+});
+
+describe("ArtistList", () => {
+  const mockArtist = {
+    createdAt: new Date().toISOString(),
+    genres: ["rock"],
+    id: "1",
+    imageUrl: "https://example.com",
+    name: "Test Artist",
+    popularity: 42,
+  };
+
+  it("renders error state", () => {
+    const error = new CombinedError({
+      graphQLErrors: [],
+      networkError: new Error("Oops"),
+      response: null,
+    });
+
+    render(<ArtistList artists={[]} error={error} fetching={false} />);
+
+    expect(screen.getByText(/Error: /i)).toBeInTheDocument();
+    expect(screen.getByText(/Oops/i)).toBeInTheDocument();
+  });
+
+  it("renders empty state when no artists and not fetching", () => {
+    render(<ArtistList artists={[]} error={undefined} fetching={false} />);
+
+    expect(screen.getByText("No artists found.")).toBeInTheDocument();
+    expect(screen.getByText("Try adjusting your search.")).toBeInTheDocument();
+  });
+
+  it("renders artist cards when artists exist", () => {
+    render(<ArtistList artists={[mockArtist]} error={undefined} fetching={false} />);
+
+    expect(screen.getByTestId("artist-card-1")).toBeInTheDocument();
+  });
+
+  it("renders the correct amount skeletons when fetching", () => {
+    render(<ArtistList artists={[]} error={undefined} fetching={true} />);
+    const skeletons = screen.queryAllByTestId("skeleton");
+
+    expect(skeletons[0]).toBeInTheDocument();
+    expect(skeletons).toHaveLength(9);
+  });
+});

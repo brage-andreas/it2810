@@ -33,8 +33,11 @@ export const ArtistCard = ({ artist, className }: ArtistCardProps) => {
         </div>
       </Link>
 
-      <div className={cn("flex rounded-b-lg justify-between items-center px-2 py-1 gap-2", colorScheme.bg)}>
-        <Text className={cn("truncate", colorScheme.text)}>{colorScheme.label}</Text>
+      <div
+        className={cn("flex rounded-b-lg justify-between items-center px-2 py-1 gap-2", colorScheme.bg)}
+        data-testid="artist-card-bottom-section"
+      >
+        <Text className={cn("truncate", colorScheme.text)}>{colorScheme.label} </Text>
       </div>
     </section>
   );

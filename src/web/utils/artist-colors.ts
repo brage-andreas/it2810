@@ -1,5 +1,12 @@
 /* eslint-disable perfectionist/sort-objects */
 export const PopularityColors = {
+  None: {
+    label: "",
+    bg: "bg-zinc-600/35",
+    text: "dark:text-zinc-400",
+    dimmed: "dark:text-zinc-400",
+    border: "border-zinc-600/10",
+  },
   Mythical: {
     label: "Mythical find",
     bg: "bg-gradient-to-br from-red-900 via-red-700 to-red-500/40",
@@ -21,15 +28,15 @@ export const PopularityColors = {
     dimmed: "dark:text-fuchsia-300/75",
     border: "border-fuchsia-500/20",
   },
-  Mainstream: {
-    label: "Mainstream",
+  Popular: {
+    label: "Popular",
     bg: "bg-violet-500/20",
     text: "dark:text-violet-400",
     dimmed: "dark:text-violet-300/75",
     border: "border-violet-500/20",
   },
-  Popular: {
-    label: "Popular",
+  Mainstream: {
+    label: "Mainstream",
     bg: "bg-blue-500/20",
     text: "dark:text-blue-400",
     dimmed: "dark:text-blue-300/75",
@@ -52,7 +59,11 @@ export const PopularityColors = {
 } as const;
 /* eslint-enable perfectionist/sort-objects */
 
-export const getPopularityColorScheme = (popularity: number) => {
+export const getPopularityColorScheme = (popularity: null | number) => {
+  if (popularity == null) {
+    return PopularityColors.None;
+  }
+
   if (popularity >= 90) {
     return PopularityColors.PopStar;
   }

@@ -16,30 +16,50 @@ vi.mock("nuqs", async () => {
   };
 });
 
-function SongSearchWrapper({ onChange }: { onChange: (search: string) => void }) {
+function MusicSearchWrapper({ onChange, type }: { onChange: (search: string) => void; type: "artist" | "song" }) {
   const [search, setSearch] = useState("");
 
-  return <MusicSearch onChange={onChange} search={search} setSearch={setSearch} type="song" />;
+  return <MusicSearch onChange={onChange} search={search} setSearch={setSearch} type={type} />;
 }
 
-describe("SongSearch", () => {
+describe("MusicSearch", () => {
   it("renders search input", () => {
     render(
-      <SongSearchWrapper
+      <MusicSearchWrapper
         onChange={() => {
           /* empty */
         }}
+        type="song"
       />
     );
 
-    expect(screen.getByRole("search")).toBeInTheDocument();
+    const input = screen.getByRole("search");
+
+    expect(input).toBeInTheDocument();
+    expect(input).toHaveAttribute("placeholder", "Search songs…");
+  });
+
+  it("renders correct labels when type is artist", () => {
+    render(
+      <MusicSearchWrapper
+        onChange={() => {
+          /* empty */
+        }}
+        type="artist"
+      />
+    );
+
+    const input = screen.getByRole("search");
+
+    expect(input).toHaveAttribute("aria-label", "Search artists");
+    expect(input).toHaveAttribute("placeholder", "Search artists…");
   });
 
   it("calls onChange after debounce delay when typing", () => {
     vi.useFakeTimers();
     const onChange = vi.fn();
 
-    render(<SongSearchWrapper onChange={onChange} />);
+    render(<MusicSearchWrapper onChange={onChange} type="song" />);
 
     const input = screen.getByRole("search");
 
