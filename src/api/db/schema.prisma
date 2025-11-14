@@ -8,15 +8,15 @@ datasource db {
 }
 
 model Artist {
-    id         String   @id
-    createdAt  DateTime @default(now()) @map("created_at")
-    name       String
-    imageUrl   String   @map("image_url")
+    id        String   @id
+    createdAt DateTime @default(now()) @map("created_at")
+    name      String
+    imageUrl  String   @map("image_url")
 
     /// Spotify's popularity score from 0 to 100
     popularity Int
 
-    songArtist SongArtist[]
+    songArtist  SongArtist[]
     artistGenre ArtistGenre[]
 
     @@map("artist")
@@ -32,10 +32,10 @@ model Genre {
 }
 
 model ArtistGenre {
-    artistId   String @map("artist_id")
-    artist     Artist @relation(fields: [artistId], references: [id])
-    genreName  String @map("genre_name")
-    genre      Genre  @relation(fields: [genreName], references: [name])
+    artistId  String @map("artist_id")
+    artist    Artist @relation(fields: [artistId], references: [id])
+    genreName String @map("genre_name")
+    genre     Genre  @relation(fields: [genreName], references: [name])
 
     @@id([artistId, genreName])
     @@map("artist_genre")
@@ -61,10 +61,21 @@ model Song {
     /// Spotify's popularity score from 0 to 100
     popularity Int
 
-    reviews    Review[]
-    songArtist SongArtist[]
+    reviews       Review[]
+    songArtist    SongArtist[]
+    songFavorites SongFavorite[]
 
     @@map("song")
+}
+
+model SongFavorite {
+    username String
+    user     User   @relation(fields: [username], references: [username])
+    songId   String @map("song_id")
+    song     Song   @relation(fields: [songId], references: [id])
+
+    @@id([username, songId])
+    @@map("song_favorite")
 }
 
 model Review {
@@ -90,7 +101,8 @@ model User {
     /// Hashed password
     password    String
 
-    reviews Review[]
+    reviews   Review[]
+    favorites SongFavorite[]
 
     @@map("db_user")
 }

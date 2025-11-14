@@ -1,6 +1,6 @@
 import z from "zod";
+import { ArtistIdSchema, SongIdSchema, UsernameSchema } from "../../types/id.ts";
 import { ArtistSchema, ArtistWriteSchema } from "../artist/artist-types.ts";
-import { ArtistIdSchema, SongIdSchema } from "../../types/id.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
 
@@ -27,6 +27,7 @@ export const SongWriteSchema = SongSchema.pick({
 
 export const SongFilterSchema = z.object({
   artistIds: ArtistIdSchema.array().optional(),
+  favoriteUsernames: UsernameSchema.array().optional(),
   orderBy: z.enum(["releasedAt", "reviewCount", "createdAt", "popularity"]).optional(),
   orderDirection: z.enum(["asc", "desc"]).optional(),
   searchTerm: z.string().optional(),
@@ -39,11 +40,12 @@ export const SongInputSchema = z.object({
   id: SongIdSchema,
 });
 
-export const SongFilterInputSchema = SongPageSchema.extend(SongFilterSchema.shape)
-  .optional()
+export const SongFilterInputSchema = SongPageSchema.extend(SongFilterSchema.omit({ favoriteUsernames: true }).shape)
+  .extend({ onlyFavorites: z.boolean().optional() })
   .default({
+    onlyFavorites: false,
     ...SongPageSchema.parse({}),
-    ...SongFilterSchema.parse({}),
+    ...SongFilterSchema.omit({ favoriteUsernames: true }).parse({}),
   });
 
 export type Song = z.infer<typeof SongSchema>;

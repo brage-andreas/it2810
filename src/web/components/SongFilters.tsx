@@ -1,7 +1,6 @@
 import { IconArrowDown, IconArrowUp, IconHeart, IconHeartFilled, IconX } from "@tabler/icons-react";
 import { parseAsString, parseAsStringEnum, useQueryState, useQueryStates } from "nuqs";
 import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
 import {
   SongDefaultOrderBy,
   SongDefaultSortDir,
@@ -14,17 +13,20 @@ import {
 } from "./SongSort.tsx";
 import { type SongsQueryInput } from "../../types/client.ts";
 import { useSession } from "../session/use-session.ts";
+import { useFavorite } from "../utils/use-favorite.ts";
 import { ArtistCombobox } from "./ArtistCombobox.tsx";
 import { BadgeButton } from "./catalyst-ui/Badge.tsx";
 import { Button } from "./catalyst-ui/Button.tsx";
 import { MusicSearch } from "./MusicSearch.tsx";
-import { type RootState } from "../store.ts";
 
 interface Props {
   setFilter: Dispatch<SetStateAction<SongsQueryInput>>;
 }
 
 function SongFilters({ setFilter }: Props) {
+  const favorite = useFavorite(null);
+  const session = useSession();
+
   // SongFilters owns the filter states to allow clearing them from the badges
   const [search, setSearch] = useQueryState("search", {
     defaultValue: "",
@@ -35,8 +37,6 @@ function SongFilters({ setFilter }: Props) {
     artistId: parseAsString,
     artistName: parseAsString,
   });
-
-  const session = useSession();
 
   const [sort, setSort] = useQueryStates({
     orderBy: parseAsStringEnum<SongOrderBy>(SongOrderBySchema.options).withDefault(SongDefaultOrderBy),
@@ -52,17 +52,13 @@ function SongFilters({ setFilter }: Props) {
     },
   });
 
-  const favoriteSongsIds = useSelector((s: RootState) => {
-    return s.favorites.ids;
-  });
-
   // Makes sure to update the songs if favorite unselected while filtering
   useEffect(() => {
     if (showFavorites) {
       setFilter((prev) => {
         return {
           ...prev,
-          songIds: favoriteSongsIds.map((id) => {
+          songIds: favorite.songIds.map((id) => {
             return id;
           }),
         };
@@ -75,7 +71,7 @@ function SongFilters({ setFilter }: Props) {
         };
       });
     }
-  }, [favoriteSongsIds, setFilter, showFavorites]);
+  }, [favorite.songIds, setFilter, showFavorites]);
 
   return (
     <div className="flex flex-col gap-6">

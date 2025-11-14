@@ -78,36 +78,7 @@ const login = graphql(`
       displayName
       avatarUri
       createdAt
-      reviews {
-        id
-        createdAt
-        song {
-          id
-          createdAt
-          artists {
-            id
-            createdAt
-            name
-            imageUrl
-            popularity
-            genres
-          }
-          previewUrl
-          imageUrl
-          title
-          releasedAt
-          popularity
-          averageRating
-        }
-        user {
-          username
-          displayName
-          avatarUri
-          createdAt
-        }
-        rating
-        text
-      }
+      favoriteSongIds
     }
   }
 `);
@@ -159,12 +130,19 @@ const registerUser = graphql(`
   }
 `);
 
+const setSongFavorite = graphql(`
+  mutation SetSongFavorite($input: SetSongFavoriteInput!) {
+    setSongFavorite(input: $input)
+  }
+`);
+
 export const mutations = {
   createReview,
   createSong,
   login,
   logout,
   registerUser,
+  setSongFavorite,
 } as const;
 
 export type UseCreateReviewMutation = UseMutationExecute<CreateReviewMutation, Exact<{ input: CreateReviewInput }>>;

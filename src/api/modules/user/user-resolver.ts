@@ -1,5 +1,5 @@
+import { SetSongFavoriteInputSchema, UserFilterInputSchema, UserInputSchema } from "./user-types.ts";
 import { InternalServerError, NotFoundError, UnauthorizedError } from "../error.ts";
-import { UserFilterInputSchema, UserInputSchema } from "./user-types.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
 import { UsernameSchema } from "../../types/id.ts";
@@ -95,5 +95,17 @@ export const Mutation: Resolvers["Mutation"] = {
     const { password, ...data } = UserInputSchema.parse(input);
 
     return await ctx.service.user.create(password, data);
+  },
+
+  setSongFavorite: async (_, { input }, ctx) => {
+    if (!ctx.user) {
+      throw new UnauthorizedError("Unauthorized access for this request.");
+    }
+
+    const { favorite, songId } = SetSongFavoriteInputSchema.parse(input);
+
+    await ctx.service.user.setSongFavorite(ctx.user.username, songId, favorite);
+
+    return true;
   },
 };

@@ -182,36 +182,7 @@ const me = () => {
         displayName
         avatarUri
         createdAt
-        reviews {
-          id
-          createdAt
-          song {
-            id
-            createdAt
-            artists {
-              id
-              createdAt
-              name
-              imageUrl
-              popularity
-              genres
-            }
-            previewUrl
-            imageUrl
-            title
-            popularity
-            releasedAt
-            averageRating
-          }
-          user {
-            username
-            displayName
-            avatarUri
-            createdAt
-          }
-          rating
-          text
-        }
+        favoriteSongIds
       }
     }
   `);

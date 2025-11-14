@@ -90,9 +90,10 @@ export type Mutation = {
   __typename?: 'Mutation';
   createReview: Review;
   createSong: BaseSong;
-  login: User;
+  login: UserWithFavorites;
   logout: Scalars['Boolean']['output'];
   register: User;
+  setSongFavorite: Scalars['Boolean']['output'];
 };
 
 
@@ -115,6 +116,11 @@ export type MutationRegisterArgs = {
   input: CreateUserInput;
 };
 
+
+export type MutationSetSongFavoriteArgs = {
+  input: SetSongFavoriteInput;
+};
+
 export type PageInfo = {
   __typename?: 'PageInfo';
   endCursor?: Maybe<Scalars['String']['output']>;
@@ -126,7 +132,7 @@ export type Query = {
   artist?: Maybe<Artist>;
   artists: ArtistConnection;
   averageRating?: Maybe<Scalars['Float']['output']>;
-  me?: Maybe<User>;
+  me?: Maybe<UserWithFavorites>;
   reviews: ReviewConnection;
   song?: Maybe<Song>;
   songs: SongConnection;
@@ -220,6 +226,11 @@ export type ReviewsQueryInput = {
   username?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type SetSongFavoriteInput = {
+  favorite: Scalars['Boolean']['input'];
+  songId: Scalars['ID']['input'];
+};
+
 export type Song = Track & {
   __typename?: 'Song';
   artists: Array<Artist>;
@@ -280,6 +291,15 @@ export type UserConnection = {
   __typename?: 'UserConnection';
   nodes: Array<User>;
   pageInfo: PageInfo;
+};
+
+export type UserWithFavorites = {
+  __typename?: 'UserWithFavorites';
+  avatarUri: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
+  displayName: Scalars['String']['output'];
+  favoriteSongIds: Array<Scalars['ID']['output']>;
+  username: Scalars['String']['output'];
 };
 
 export type UsersQueryInput = {
@@ -390,6 +410,7 @@ export type ResolversTypes = {
   ReviewConnection: ResolverTypeWrapper<Omit<ReviewConnection, 'nodes'> & { nodes: Array<ResolversTypes['Review']> }>;
   ReviewWriteInput: ReviewWriteInput;
   ReviewsQueryInput: ReviewsQueryInput;
+  SetSongFavoriteInput: SetSongFavoriteInput;
   Song: ResolverTypeWrapper<SongModel>;
   SongConnection: ResolverTypeWrapper<Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversTypes['Song']> }>;
   SongWriteInput: SongWriteInput;
@@ -398,6 +419,7 @@ export type ResolversTypes = {
   Track: ResolverTypeWrapper<ResolversInterfaceTypes<ResolversTypes>['Track']>;
   User: ResolverTypeWrapper<UserModel>;
   UserConnection: ResolverTypeWrapper<Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversTypes['User']> }>;
+  UserWithFavorites: ResolverTypeWrapper<UserWithFavorites>;
   UsersQueryInput: UsersQueryInput;
 };
 
@@ -423,6 +445,7 @@ export type ResolversParentTypes = {
   ReviewConnection: Omit<ReviewConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Review']> };
   ReviewWriteInput: ReviewWriteInput;
   ReviewsQueryInput: ReviewsQueryInput;
+  SetSongFavoriteInput: SetSongFavoriteInput;
   Song: SongModel;
   SongConnection: Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Song']> };
   SongWriteInput: SongWriteInput;
@@ -431,6 +454,7 @@ export type ResolversParentTypes = {
   Track: ResolversInterfaceTypes<ResolversParentTypes>['Track'];
   User: UserModel;
   UserConnection: Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['User']> };
+  UserWithFavorites: UserWithFavorites;
   UsersQueryInput: UsersQueryInput;
 };
 
@@ -463,9 +487,10 @@ export type BaseSongResolvers<ContextType = Ctx, ParentType extends ResolversPar
 export type MutationResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = {
   createReview?: Resolver<ResolversTypes['Review'], ParentType, ContextType, RequireFields<MutationCreateReviewArgs, 'input'>>;
   createSong?: Resolver<ResolversTypes['BaseSong'], ParentType, ContextType, RequireFields<MutationCreateSongArgs, 'input'>>;
-  login?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationLoginArgs, 'input'>>;
+  login?: Resolver<ResolversTypes['UserWithFavorites'], ParentType, ContextType, RequireFields<MutationLoginArgs, 'input'>>;
   logout?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   register?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationRegisterArgs, 'input'>>;
+  setSongFavorite?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationSetSongFavoriteArgs, 'input'>>;
 };
 
 export type PageInfoResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['PageInfo'] = ResolversParentTypes['PageInfo']> = {
@@ -477,7 +502,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   artist?: Resolver<Maybe<ResolversTypes['Artist']>, ParentType, ContextType, RequireFields<QueryArtistArgs, 'id'>>;
   artists?: Resolver<ResolversTypes['ArtistConnection'], ParentType, ContextType, Partial<QueryArtistsArgs>>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType, RequireFields<QueryAverageRatingArgs, 'songId'>>;
-  me?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType>;
+  me?: Resolver<Maybe<ResolversTypes['UserWithFavorites']>, ParentType, ContextType>;
   reviews?: Resolver<ResolversTypes['ReviewConnection'], ParentType, ContextType, RequireFields<QueryReviewsArgs, 'input'>>;
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
   songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;
@@ -537,6 +562,14 @@ export type UserConnectionResolvers<ContextType = Ctx, ParentType extends Resolv
   pageInfo?: Resolver<ResolversTypes['PageInfo'], ParentType, ContextType>;
 };
 
+export type UserWithFavoritesResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['UserWithFavorites'] = ResolversParentTypes['UserWithFavorites']> = {
+  avatarUri?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  displayName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  favoriteSongIds?: Resolver<Array<ResolversTypes['ID']>, ParentType, ContextType>;
+  username?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+};
+
 export type Resolvers<ContextType = Ctx> = {
   Artist?: ArtistResolvers<ContextType>;
   ArtistConnection?: ArtistConnectionResolvers<ContextType>;
@@ -551,5 +584,6 @@ export type Resolvers<ContextType = Ctx> = {
   Track?: TrackResolvers<ContextType>;
   User?: UserResolvers<ContextType>;
   UserConnection?: UserConnectionResolvers<ContextType>;
+  UserWithFavorites?: UserWithFavoritesResolvers<ContextType>;
 };
 

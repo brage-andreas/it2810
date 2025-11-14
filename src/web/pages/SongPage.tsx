@@ -1,6 +1,5 @@
 import { IconArrowLeft, IconCalendarEventFilled, IconPlus, IconStarFilled } from "@tabler/icons-react";
 import { Button as UnstyledButton } from "@headlessui/react";
-import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "urql";
 import { enGB } from "date-fns/locale";
@@ -11,21 +10,24 @@ import { Text, TextLink } from "../components/catalyst-ui/Text.tsx";
 import { FavoriteButton } from "../components/FavoriteButton.tsx";
 import { getReviewColorScheme } from "../utils/review-colors.ts";
 import { Heading } from "../components/catalyst-ui/Heading.tsx";
-import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { Button } from "../components/catalyst-ui/Button.tsx";
 import { useInfiniteScroll } from "../use-infinite-scroll.ts";
 import AudioPlayer from "../components/AudioPlayer.tsx";
 import { useSession } from "../session/use-session.ts";
+import { useFavorite } from "../utils/use-favorite.ts";
 import ReviewCard from "../components/ReviewCard.tsx";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
-import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
 
 function SongPage() {
+  const { id: songId } = useParams<{ id: string }>();
+
+  const favorite = useFavorite(songId ?? null);
+  const session = useSession();
+
   const [cursor, setCursor] = useState<null | string>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const { id: songId } = useParams<{ id: string }>();
 
   const [{ data: songData, error: songError, fetching: songFetching }] = useQuery(queries.song(songId ?? ""));
   const [{ data: reviewsData, error: reviewsError, fetching: reviewsFetching }] = useQuery(
@@ -49,13 +51,6 @@ function SongPage() {
       setCursor(endCursor);
     },
   });
-
-  const dispatch = useDispatch();
-  const isFavorite = useSelector((s: RootState) => {
-    return s.favorites.ids.includes(songId ?? "");
-  });
-
-  const session = useSession();
 
   if (initialFetching) {
     return <Text>Loading...</Text>;
@@ -133,14 +128,12 @@ function SongPage() {
           {session.status === "authenticated" && (
             <UnstyledButton
               className="group flex flex-row w-fit p-1.5 -m-1.5 items-center gap-2 hover:cursor-pointer"
-              onClick={() => {
-                dispatch(toggleFavorite(song.id));
-              }}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
+              onClick={favorite.toggle}
             >
-              {" "}
-              <FavoriteButton className="p-0" isFavorite={isFavorite} size={16} span />
+              <FavoriteButton className="p-0" isFavorite={favorite.isFavorite} size={16} span />
               <Text className="group-hover:text-white">
-                {isFavorite ? "Remove from favorites" : "Add to favorites"}
+                {favorite.isFavorite ? "Remove from favorites" : "Add to favorites"}
               </Text>
             </UnstyledButton>
           )}

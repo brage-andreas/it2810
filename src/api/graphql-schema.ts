@@ -101,6 +101,14 @@ export const typeDefs = `#graphql
     reviews: [Review!]!
   }
 
+  type UserWithFavorites {
+    username: String!
+    displayName: String!
+    avatarUri: String!
+    createdAt: String!
+    favoriteSongIds: [ID!]!
+  }
+
   type UserConnection {
     nodes: [User!]!
     pageInfo: PageInfo!
@@ -124,7 +132,7 @@ export const typeDefs = `#graphql
     spotifyTrack(trackUrl: String!): BaseSong
     user(username: String!): User
     users(input: UsersQueryInput, first: Int, after: String): UserConnection!
-    me: User
+    me: UserWithFavorites
     usernameExists(username: String!): Boolean!
   }
 
@@ -172,11 +180,17 @@ export const typeDefs = `#graphql
     password: String!
   }
 
+  input SetSongFavoriteInput {
+    songId: ID!
+    favorite: Boolean!
+  }
+
   type Mutation {
     createSong(input: CreateSongInput!): BaseSong!
     createReview(input: CreateReviewInput!): Review!
     register(input: CreateUserInput!): User!
-    login(input: LoginInput!): User!
+    login(input: LoginInput!): UserWithFavorites!
     logout: Boolean!
+    setSongFavorite(input: SetSongFavoriteInput!): Boolean!
   }
 `;

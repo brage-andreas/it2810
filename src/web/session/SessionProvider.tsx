@@ -1,11 +1,15 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { useMutation, useQuery } from "urql";
 import { SessionContext, type SessionStatus, type SessionUser } from "./SessionContext.tsx";
+import { setFavorites } from "../reducers/favorites-slice.ts";
 import { type MeQuery } from "../../types/client.ts";
 import { mutations } from "../client/mutations.ts";
 import { queries } from "../client/queries.ts";
+import { useAppDispatch } from "../store.ts";
 
-const mapMeResultToSessionUser = (user: NonNullable<MeQuery["me"]>): SessionUser => {
+type RelaxedMeResult = Omit<NonNullable<MeQuery["me"]>, "__typename" | "favoriteSongIds">;
+
+const mapMeResultToSessionUser = (user: RelaxedMeResult): SessionUser => {
   return {
     avatarUri: user.avatarUri,
     createdAt: user.createdAt,
@@ -15,6 +19,8 @@ const mapMeResultToSessionUser = (user: NonNullable<MeQuery["me"]>): SessionUser
 };
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const dispatch = useAppDispatch();
+
   const [status, setStatus] = useState<SessionStatus>("loading");
   const [user, setUser] = useState<null | SessionUser>(null);
 
@@ -29,6 +35,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
 
     if (meResult.error || !meResult.data?.me) {
+      dispatch(setFavorites([]));
+
       setUser(null);
       setStatus("unauthenticated");
 
@@ -36,8 +44,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
 
     setUser(mapMeResultToSessionUser(meResult.data.me));
+    dispatch(setFavorites(meResult.data.me.favoriteSongIds));
     setStatus("authenticated");
-  }, [meResult.fetching, meResult.error, meResult.data]);
+  }, [meResult.fetching, meResult.error, meResult.data, dispatch]);
 
   const login = async (username: string, password: string) => {
     const loginResult = await loginMutation({ input: { password, username } });
@@ -47,6 +56,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
 
     setUser(mapMeResultToSessionUser(loginResult.data.login));
+    dispatch(setFavorites(loginResult.data.login.favoriteSongIds));
     setStatus("authenticated");
   };
 
@@ -58,6 +68,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
 
     setUser(null);
+    dispatch(setFavorites([]));
     setStatus("unauthenticated");
   };
 

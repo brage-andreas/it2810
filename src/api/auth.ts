@@ -2,7 +2,7 @@ import { type JWTPayload, jwtVerify, SignJWT } from "jose";
 import { type Request } from "express";
 import { serialize } from "cookie";
 import z from "zod";
-import { UserSchema } from "./modules/user/user-types.ts";
+import { UserWithFavoritesSchema } from "./modules/user/user-types.ts";
 import { JWT_SECRET } from "../env.ts";
 
 const ENCODED_JWT_SECRET = new TextEncoder().encode(JWT_SECRET);
@@ -29,7 +29,7 @@ export const verifyAccessToken = async (accessToken: string) => {
 
 export const AuthResponseSchema = z.object({
   token: z.string(),
-  user: UserSchema,
+  user: UserWithFavoritesSchema,
 });
 
 export type AuthResponse = z.infer<typeof AuthResponseSchema>;

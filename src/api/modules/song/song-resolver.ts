@@ -1,7 +1,7 @@
 import { SongFilterInputSchema, SongInputSchema, SongSchema } from "./song-types.ts";
+import { SongIdSchema, type Username } from "../../types/id.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
 import { type Resolvers } from "../../../types/resolvers.ts";
-import { SongIdSchema } from "../../types/id.ts";
 import { UnauthorizedError } from "../error.ts";
 
 export const Song: Resolvers["Song"] = {
@@ -29,10 +29,27 @@ export const Query: Resolvers["Query"] = {
     const filter = SongFilterInputSchema.parse(input);
     const page = getPageSchema(SongIdSchema).parse({ after, first });
 
+    let favoriteUsernames: Array<Username> | undefined = undefined;
+
+    if (filter.onlyFavorites) {
+      if (!ctx.user) {
+        throw new UnauthorizedError("Unauthorized access for this request.");
+      }
+
+      favoriteUsernames = [ctx.user.username];
+    }
+
     const searchTerm = filter.searchTerm?.trim();
 
     const data = await ctx.service.song.findMany(
-      { ...filter, searchTerm },
+      {
+        artistIds: filter.artistIds,
+        favoriteUsernames,
+        orderBy: filter.orderBy,
+        orderDirection: filter.orderDirection,
+        searchTerm,
+        songIds: filter.songIds,
+      },
       { after: page.after, first: page.first + 1 }
     );
 

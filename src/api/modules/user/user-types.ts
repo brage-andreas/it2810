@@ -1,5 +1,5 @@
 import z from "zod";
-import { ReviewIdSchema, UsernameSchema } from "../../types/id.ts";
+import { ReviewIdSchema, SongIdSchema, UsernameSchema } from "../../types/id.ts";
 import { getPageSchema } from "../../../types/pagination.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
 
@@ -12,10 +12,14 @@ export const UserSchema = z.object({
   username: UsernameSchema,
 });
 
+export const UserWithFavoritesSchema = UserSchema.extend({
+  favoriteSongIds: SongIdSchema.array(),
+});
+
 /** Stored hashed password */
 export const UserPasswordSchema = z.string().length(60);
 
-export const UserWithPasswordHashSchema = UserSchema.extend({
+export const UserWithFavoritesAndPasswordHashSchema = UserWithFavoritesSchema.extend({
   password: UserPasswordSchema,
 });
 
@@ -47,10 +51,16 @@ export const UserFilterInputSchema = UserPageSchema.extend(UserFilterSchema.shap
     ...UserFilterSchema.parse({}),
   });
 
+export const SetSongFavoriteInputSchema = z.object({
+  favorite: z.boolean(),
+  songId: SongIdSchema,
+});
+
 export type User = z.infer<typeof UserSchema>;
 export type UserFilter = z.infer<typeof UserFilterSchema>;
 export type UserPage = z.infer<typeof UserPageSchema>;
 export type UserPassword = z.infer<typeof UserPasswordSchema>;
 export type UserPasswordWrite = z.infer<typeof UserPasswordWriteSchema>;
-export type UserWithPasswordHash = z.infer<typeof UserWithPasswordHashSchema>;
+export type UserWithFavorites = z.infer<typeof UserWithFavoritesSchema>;
+export type UserWithFavoritesAndPasswordHash = z.infer<typeof UserWithFavoritesAndPasswordHashSchema>;
 export type UserWrite = z.infer<typeof UserWriteSchema>;

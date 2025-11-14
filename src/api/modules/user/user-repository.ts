@@ -5,22 +5,40 @@ import {
   type UserPage,
   type UserPassword,
   UserSchema,
-  type UserWithPasswordHash,
-  UserWithPasswordHashSchema,
+  type UserWithFavoritesAndPasswordHash,
+  UserWithFavoritesAndPasswordHashSchema,
   type UserWrite,
 } from "./user-types.ts";
-import { type Username } from "../../types/id.ts";
+import { type SongId, type Username } from "../../types/id.ts";
 
 export interface UserRepository {
+  addSongFavorite: (username: Username, songId: SongId) => Promise<void>;
   create: (hashedPassword: UserPassword, data: UserWrite, createdAt?: Date) => Promise<User>;
   findByUsername: (username: Username) => Promise<null | User>;
-  findByUsernameWithPasswordHash: (username: Username) => Promise<null | UserWithPasswordHash>;
+  findByUsernameWithFavoritesAndPasswordHash: (username: Username) => Promise<null | UserWithFavoritesAndPasswordHash>;
   findMany: (filter: UserFilter, page: UserPage) => Promise<Array<User>>;
+  removeSongFavorite: (username: Username, songId: SongId) => Promise<void>;
   usernameExists: (username: Username) => Promise<boolean>;
 }
 
 export const getUserRepository = (prisma: PrismaClient): UserRepository => {
   return {
+    addSongFavorite: async (username, songId) => {
+      await prisma.songFavorite.upsert({
+        create: {
+          songId,
+          username,
+        },
+        update: {},
+        where: {
+          username_songId: {
+            songId,
+            username,
+          },
+        },
+      });
+    },
+
     create: async (hashedPassword, data, createdAt) => {
       const user = await prisma.user.create({
         data: {
@@ -45,14 +63,31 @@ export const getUserRepository = (prisma: PrismaClient): UserRepository => {
       return UserSchema.nullable().parse(user);
     },
 
-    findByUsernameWithPasswordHash: async (username) => {
+    findByUsernameWithFavoritesAndPasswordHash: async (username) => {
       const user = await prisma.user.findUnique({
+        include: {
+          favorites: {
+            select: {
+              songId: true,
+            },
+          },
+        },
         where: {
           username,
         },
       });
 
-      return UserWithPasswordHashSchema.nullable().parse(user);
+      if (!user) {
+        return null;
+      }
+
+      const { favorites, ...userWithoutFavorites } = user;
+
+      const favoriteSongIds = favorites.map((favorite) => {
+        return favorite.songId;
+      });
+
+      return UserWithFavoritesAndPasswordHashSchema.parse({ ...userWithoutFavorites, favoriteSongIds });
     },
 
     findMany: async (filter, page) => {
@@ -128,6 +163,21 @@ export const getUserRepository = (prisma: PrismaClient): UserRepository => {
       });
 
       return UserSchema.array().parse(users);
+    },
+
+    removeSongFavorite: async (username, songId) => {
+      await prisma.songFavorite
+        .delete({
+          where: {
+            username_songId: {
+              songId,
+              username,
+            },
+          },
+        })
+        .catch(() => {
+          return null;
+        });
     },
 
     usernameExists: async (username) => {

@@ -1,27 +1,32 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { type Song } from "../../types/client.ts";
+import { type Song } from "../../types/client";
 
 export interface FavoriteSlice {
-  ids: Array<Song["id"]>;
+  songIds: ReadonlyArray<Song["id"]>;
 }
 
-const initialState: FavoriteSlice = { ids: [] };
+const initialState: FavoriteSlice = { songIds: [] };
 
 const favoriteSlice = createSlice({
   initialState,
   name: "favorite",
   reducers: {
-    toggleFavorite(state, action: PayloadAction<string>) {
-      if (state.ids.includes(action.payload)) {
-        state.ids = state.ids.filter((id) => {
-          return id !== action.payload;
-        });
+    setFavorite(state, action: PayloadAction<{ id: Song["id"]; value: boolean }>) {
+      const { id, value } = action.payload;
+
+      if (value) {
+        state.songIds.push(id);
       } else {
-        state.ids.push(action.payload);
+        state.songIds = state.songIds.filter((songId) => {
+          return songId !== id;
+        });
       }
+    },
+    setFavorites(state, action: PayloadAction<Array<Song["id"]>>) {
+      state.songIds = [...action.payload];
     },
   },
 });
 
-export const { toggleFavorite } = favoriteSlice.actions;
+export const { setFavorite, setFavorites } = favoriteSlice.actions;
 export default favoriteSlice.reducer;

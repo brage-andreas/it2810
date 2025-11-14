@@ -1,14 +1,12 @@
-import { useDispatch, useSelector } from "react-redux";
 import { IconStarFilled } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { getReviewColorScheme } from "../utils/review-colors.ts";
-import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { type SongFragment } from "../../types/client.ts";
 import { useSession } from "../session/use-session.ts";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
+import { useFavorite } from "../utils/use-favorite.ts";
 import { FavoriteButton } from "./FavoriteButton.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
-import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
 
 interface SongCardProps {
@@ -17,11 +15,7 @@ interface SongCardProps {
 }
 
 export const SongCard = ({ className, song }: SongCardProps) => {
-  const dispatch = useDispatch();
-  const isFavorite = useSelector((s: RootState) => {
-    return s.favorites.ids.includes(song.id);
-  });
-
+  const favorite = useFavorite(song.id);
   const session = useSession();
 
   const colorScheme = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
@@ -88,10 +82,9 @@ export const SongCard = ({ className, song }: SongCardProps) => {
         {session.status === "authenticated" && (
           <FavoriteButton
             className="drop-shadow-md"
-            isFavorite={isFavorite}
-            onClick={() => {
-              dispatch(toggleFavorite(song.id));
-            }}
+            isFavorite={favorite.isFavorite}
+            // eslint-disable-next-line @typescript-eslint/no-misused-promises
+            onClick={favorite.toggle}
           />
         )}
       </div>

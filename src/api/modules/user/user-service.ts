@@ -6,19 +6,23 @@ import {
   type UserFilter,
   type UserPage,
   type UserPasswordWrite,
-  UserSchema,
+  type UserWithFavorites,
+  UserWithFavoritesSchema,
   type UserWrite,
 } from "./user-types.ts";
+import { type SongId, SongIdSchema, type Username } from "../../types/id.ts";
 import { type AuthResponse, createAccessToken } from "../../auth.ts";
+import { type SongRepository } from "../song/song-repository.ts";
 import { type UserRepository } from "./user-repository.ts";
-import { type Username } from "../../types/id.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface UserService {
   create: (unhashedPassword: UserPasswordWrite, data: Omit<UserWrite, "avatarUri">, createdAt?: Date) => Promise<User>;
   findMany: (filter: UserFilter, page: UserPage) => Promise<Array<User>>;
   getByUsername: (username: Username) => Promise<User>;
+  getByUsernameWithFavorites: (username: Username) => Promise<UserWithFavorites>;
   login: (username: Username, unhashedPassword: string) => Promise<AuthResponse>;
+  setSongFavorite: (username: Username, songId: SongId, favorite: boolean) => Promise<void>;
   usernameExists: (username: Username) => Promise<boolean>;
 }
 
@@ -38,7 +42,7 @@ const hashPassword = async (password: string): Promise<string> => {
   return bcrypt.hash(password, salt);
 };
 
-export const getUserService = (userRepository: UserRepository): UserService => {
+export const getUserService = (userRepository: UserRepository, songRepository: SongRepository): UserService => {
   return {
     create: async (unhashedPassword, data, createdAt) => {
       const avatarUri = generateAvatarUri(data.displayName);
@@ -68,8 +72,23 @@ export const getUserService = (userRepository: UserRepository): UserService => {
       return user;
     },
 
+    getByUsernameWithFavorites: async (username) => {
+      const user = await userRepository.findByUsername(username);
+
+      if (!user) {
+        throw new NotFoundError(`User(Username=${username}) not found`);
+      }
+
+      const favorites = await songRepository.findFavoriteIdsByUsername(username);
+
+      return UserWithFavoritesSchema.parse({
+        ...user,
+        favoriteSongIds: favorites,
+      });
+    },
+
     login: async (username, unhashedPassword) => {
-      const user = await userRepository.findByUsernameWithPasswordHash(username);
+      const user = await userRepository.findByUsernameWithFavoritesAndPasswordHash(username);
 
       if (!user) {
         throw new NotFoundError(`User(Username=${username}) not found`);
@@ -81,13 +100,35 @@ export const getUserService = (userRepository: UserRepository): UserService => {
         throw new NotFoundError(`User(Username=${username}) not found`);
       }
 
-      const userWithoutPassword = UserSchema.parse(user);
+      const userWithoutPassword = UserWithFavoritesSchema.parse(user);
       const token = await createAccessToken(user.username);
 
       return {
         token,
         user: userWithoutPassword,
       };
+    },
+
+    setSongFavorite: async (username, songId, favorite) => {
+      const user = await userRepository.findByUsername(username);
+
+      if (!user) {
+        throw new NotFoundError(`User(Username=${username}) not found`);
+      }
+
+      const parsedSongId = SongIdSchema.parse(songId);
+
+      const song = await songRepository.findById(parsedSongId);
+
+      if (!song) {
+        throw new NotFoundError(`Song(ID=${parsedSongId}) not found`);
+      }
+
+      if (favorite) {
+        await userRepository.addSongFavorite(username, parsedSongId);
+      } else {
+        await userRepository.removeSongFavorite(username, parsedSongId);
+      }
     },
 
     usernameExists: async (username) => {

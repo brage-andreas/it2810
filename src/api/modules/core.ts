@@ -5,12 +5,12 @@ import { getSongRepository, type SongRepository } from "./song/song-repository.t
 import { getUserRepository, type UserRepository } from "./user/user-repository.ts";
 import { extractAccessToken, getCookie, verifyAccessToken } from "../auth.ts";
 import { getSpotifyService } from "./spotify/spotify-service.ts";
+import { type UserWithFavorites } from "./user/user-types.ts";
 import { getArtistService } from "./artist/artist-service.ts";
 import { getReviewService } from "./review/review-service.ts";
 import { getReviewLoader } from "./review/review-loader.ts";
 import { getSongService } from "./song/song-service.ts";
 import { getUserService } from "./user/user-service.ts";
-import { type User } from "./user/user-types.ts";
 import { UsernameSchema } from "../types/id.ts";
 import { prisma } from "../db/prisma.ts";
 
@@ -38,7 +38,7 @@ export const createContext = async (input?: ContextParams) => {
   const reviewService = getReviewService(reviewRepository, songRepository, userRepository);
   const songService = getSongService(songRepository);
   const spotifyService = getSpotifyService();
-  const userService = getUserService(userRepository);
+  const userService = getUserService(userRepository, songRepository);
 
   const service = {
     artist: artistService,
@@ -53,7 +53,7 @@ export const createContext = async (input?: ContextParams) => {
   };
 
   const token = input?.req && extractAccessToken(input.req);
-  let user: null | User = null;
+  let user: null | UserWithFavorites = null;
 
   if (token) {
     const payload = await verifyAccessToken(token).catch(() => {
@@ -63,7 +63,7 @@ export const createContext = async (input?: ContextParams) => {
     if (payload) {
       const username = UsernameSchema.parse(payload.sub);
 
-      user = await userService.getByUsername(username).catch(() => {
+      user = await userService.getByUsernameWithFavorites(username).catch(() => {
         return null;
       });
 

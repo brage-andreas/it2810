@@ -2,7 +2,7 @@ import { combineReducers } from "@reduxjs/toolkit";
 import favoriteSlice from "./favorites-slice";
 
 const rootReducer = combineReducers({
-  favorites: favoriteSlice,
+  favorite: favoriteSlice,
 });
 
 export default rootReducer;

@@ -10,8 +10,8 @@ import { SongCard } from "../components/SongCard.tsx";
 
 export const mockStore = configureStore({
   reducer: {
-    favorites: () => {
-      return { ids: [] };
+    favorite: () => {
+      return { songIds: [] };
     },
   },
 });
@@ -40,6 +40,20 @@ export const MockSessionProvider = ({ children }: { children: React.ReactNode })
     </SessionContext.Provider>
   );
 };
+
+vi.mock("../utils/use-favorite.ts", () => {
+  return {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    useFavorite: (_songId: null | string) => {
+      return {
+        isFavorite: false,
+        loading: false,
+        songIds: [],
+        toggle: vi.fn(),
+      };
+    },
+  };
+});
 
 describe("SongCard", () => {
   beforeEach(() => {

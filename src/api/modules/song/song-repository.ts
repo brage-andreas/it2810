@@ -1,11 +1,12 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
 import { type Song, type SongFilter, type SongPage, SongSchema, type SongWrite } from "./song-types.ts";
+import { type SongId, SongIdSchema, type Username } from "../../types/id.ts";
 import { type ArtistWrite } from "../artist/artist-types.ts";
-import { type SongId } from "../../types/id.ts";
 
 export interface SongRepository {
   create: (songId: SongId, artists: Array<ArtistWrite>, data: SongWrite) => Promise<Song>;
   findById: (songId: SongId) => Promise<null | Song>;
+  findFavoriteIdsByUsername: (username: Username) => Promise<Array<SongId>>;
   findMany: (filter: SongFilter, page: SongPage) => Promise<Array<Song>>;
 }
 
@@ -128,6 +129,23 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
       return parseSong(song);
     },
 
+    findFavoriteIdsByUsername: async (username) => {
+      const songFavorites = await prisma.songFavorite.findMany({
+        select: {
+          songId: true,
+        },
+        where: {
+          username,
+        },
+      });
+
+      const ids = songFavorites.map((songFavorite) => {
+        return songFavorite.songId;
+      });
+
+      return SongIdSchema.array().parse(ids);
+    },
+
     findMany: async (filter, page) => {
       const cursor = page.after ? { id: page.after } : undefined;
       const skip = page.after ? 1 : 0;
@@ -159,6 +177,18 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
       if (filter.songIds && filter.songIds.length > 0) {
         songsByIds = {
           in: filter.songIds,
+        };
+      }
+
+      let songFavorites: Prisma.SongWhereInput["songFavorites"] = undefined;
+
+      if (filter.favoriteUsernames) {
+        songFavorites = {
+          some: {
+            username: {
+              in: filter.favoriteUsernames,
+            },
+          },
         };
       }
 
@@ -213,6 +243,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         where: {
           id: songsByIds,
           songArtist,
+          songFavorites,
           title,
         },
       });
