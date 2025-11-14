@@ -69,7 +69,7 @@ function HomePage() {
         <Text suppressHydrationWarning>{tagline}</Text>
       </section>
 
-      <section className="flex flex-col gap-12">
+      <div className="flex flex-col gap-12">
         <CarouselSection
           fetching={popularFetching}
           link="/songs?orderBy=popularity"
@@ -94,7 +94,7 @@ function HomePage() {
           songs={newlyReleasedSongs?.songs.nodes ?? []}
           title="Newly released"
         />
-      </section>
+      </div>
     </div>
   );
 }
@@ -103,9 +103,7 @@ const CarouselSection = ({ fetching, link, songs, title }: CarouselSectionProps)
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <Heading className="dark:text-white text-2xl font-black uppercase dark:text-zinc-400 font-inconsolata">
-          {title}
-        </Heading>
+        <Heading className="dark:text-zinc-400 text-2xl font-black uppercase font-inconsolata">{title}</Heading>
         <Link aria-label={`See more ${title.toLowerCase()} songs`} className="dark:text-white" to={link}>
           See more
         </Link>
@@ -126,7 +124,7 @@ const Carousel = ({ fetching, songs }: CarouselProps) => {
   const { events } = useDraggable(ref, { applyRubberBandEffect: true });
 
   return (
-    <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+    <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
       <div
         className={cn("overflow-x-auto select-none flex flex-row gap-8 no-scrollbar")}
         ref={ref}
@@ -137,7 +135,7 @@ const Carousel = ({ fetching, songs }: CarouselProps) => {
           <SongCarouselSkeleton />
         ) : (
           songs.map((song) => {
-            return <SongCard height="h-64" key={song.id} song={song} width="w-64" />;
+            return <SongCard className="flex-none w-64" key={song.id} song={song} />;
           })
         )}
       </div>
@@ -147,7 +145,7 @@ const Carousel = ({ fetching, songs }: CarouselProps) => {
 
 const SongCarouselSkeleton = () => {
   return Array.from({ length: 5 }).map((_, i) => {
-    return <SongCardSkeleton height="h-64" key={i} width="w-64" />;
+    return <SongCardSkeleton className="flex-none w-64" key={i} />;
   });
 };
 

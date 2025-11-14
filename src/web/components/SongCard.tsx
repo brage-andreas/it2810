@@ -12,16 +12,11 @@ import { type RootState } from "../store.ts";
 import { cn } from "../utils/cn.ts";
 
 interface SongCardProps {
-  fill?: boolean;
-  height?: `h-${number}`;
+  className?: string;
   song: SongFragment;
-  width?: `w-${number}`;
 }
 
-export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCardProps) => {
-  const w = fill ? "w-full" : width;
-  const h = fill ? "h-fit" : height;
-
+export const SongCard = ({ className, song }: SongCardProps) => {
   const dispatch = useDispatch();
   const isFavorite = useSelector((s: RootState) => {
     return s.favorites.ids.includes(song.id);
@@ -33,28 +28,25 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
 
   return (
     <section
-      className="flex flex-col gap-0 w-fit bg-white/5 border border-white/10 rounded-lg shrink-0"
+      className={cn("flex flex-col gap-0 w-full bg-white/5 border border-white/10 rounded-lg", className)}
       role="listitem"
     >
-      <Link className="relative w-fit" draggable={false} to={`/song/${song.id}`}>
+      <Link className="relative" draggable={false} to={`/song/${song.id}`}>
         <img
           alt={`Album cover for ${song.title}`}
-          className={cn("aspect-square object-cover rounded-t-lg pointer-events-none select-none", h, w)}
+          className="w-full aspect-square object-cover rounded-t-lg pointer-events-none select-none"
           src={song.imageUrl}
         />
-
         <div
           aria-hidden="true"
-          className={cn(
-            "absolute bottom-0 left-0 bg-gradient-to-t from-black/75 via-black/45 to-transparent h-20 rounded-t-sm",
-            w
-          )}
+          className="absolute inset-x-0 bottom-0 h-20 rounded-t-sm bg-linear-to-t from-black/75 via-black/45 to-transparent"
         />
-        <div className="absolute bottom-2 left-2 right-2 flex flex-col gap-0 overflow-hidden">
+        <div className="absolute inset-x-2 bottom-2 flex flex-col gap-0 overflow-hidden">
           <Subheading className="text-white text-lg/5 truncate drop-shadow-lg" level={3} title={song.title}>
             {song.title}
           </Subheading>
-          <Text className="truncate drop-shadow-md dark:text-zinc-300">
+
+          <Text className="dark:text-zinc-300 drop-shadow-md truncate">
             {song.artists.map((artist, index) => {
               const isLast = index === song.artists.length - 1;
 
@@ -71,16 +63,18 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
         <section className="flex flex-row gap-2 items-center">
           <IconStarFilled
             aria-label="star"
-            className={cn("drop-shadow", song.averageRating == null ? "text-amber-700/25" : "text-amber-400")}
+            className={cn("drop-shadow", song.averageRating == null ? "text-amber-600/50" : "text-amber-400")}
             size="1.2em"
           />
           <div className="flex flex-row gap-2 items-baseline">
             <Text className={colorScheme.text}>
               {song.averageRating == null ? "No rating" : song.averageRating.toFixed(1)}
             </Text>
+
             {song.reviews.length > 0 && (
-              <Text className={cn("text-xs", colorScheme.dimmed)}>
-                ({song.reviews.length} review{song.reviews.length === 1 ? "" : "s"})
+              <Text className={cn("text-xs text-nowrap", colorScheme.dimmed)}>
+                ({song.reviews.length}
+                <span className="max-[400px]:hidden"> review{song.reviews.length === 1 ? "" : "s"}</span>)
               </Text>
             )}
           </div>

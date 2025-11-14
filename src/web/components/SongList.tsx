@@ -26,12 +26,12 @@ export const SongList = ({ error, fetching, initialFetching, songs }: Props) => 
   }
 
   return (
-    <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3" role="list">
+    <div className="grid gap-4 grid-cols-1 min-[30rem]:grid-cols-2 md:grid-cols-3" role="list">
       {initialFetching ? (
         <SongListSkeleton />
       ) : (
         songs.map((song) => {
-          return <SongCard fill key={song.id} song={song} />;
+          return <SongCard key={song.id} song={song} />;
         })
       )}
       {fetching && <SongListSkeleton />}
@@ -41,6 +41,6 @@ export const SongList = ({ error, fetching, initialFetching, songs }: Props) => 
 
 const SongListSkeleton = () => {
   return Array.from({ length: 9 }).map((_, i) => {
-    return <SongCardSkeleton fill key={i} />;
+    return <SongCardSkeleton key={i} />;
   });
 };

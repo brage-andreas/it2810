@@ -59,7 +59,7 @@ function ArtistPage() {
           {songs !== undefined && songs.length > 0 ? (
             <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
               {songs.map((song) => {
-                return <SongCard fill key={song.id} song={song} />;
+                return <SongCard key={song.id} song={song} />;
               })}
             </div>
           ) : (

@@ -30,7 +30,7 @@ export const ArtistList = ({ artists, error, fetching }: Props) => {
         <SongListSkeleton />
       ) : (
         artists.map((artist) => {
-          return <ArtistCard artist={artist} fill key={artist.id} />;
+          return <ArtistCard artist={artist} key={artist.id} />;
         })
       )}
     </div>
@@ -40,6 +40,6 @@ export const ArtistList = ({ artists, error, fetching }: Props) => {
 // These are skeletons for songs, but artists are similar enough to use here too.
 const SongListSkeleton = () => {
   return Array.from({ length: 9 }).map((_, i) => {
-    return <SongCardSkeleton fill key={i} />;
+    return <SongCardSkeleton key={i} />;
   });
 };
