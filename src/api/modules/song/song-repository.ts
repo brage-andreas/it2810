@@ -12,7 +12,15 @@ export interface SongRepository {
 const SONG_INCLUDES = {
   songArtist: {
     include: {
-      artist: true,
+      artist: {
+        include: {
+          artistGenre: {
+            include: {
+              genre: true,
+            },
+          },
+        },
+      },
     },
   },
 } satisfies Prisma.SongInclude;
@@ -23,7 +31,16 @@ function parseSong(song: SongWithIncludes): Song {
   const { songArtist, ...data } = song;
 
   const artists = songArtist.map((sa) => {
-    return sa.artist;
+    const { artistGenre, ...artistData } = sa.artist;
+
+    const genres = artistGenre.map((ag) => {
+      return ag.genre.name;
+    });
+
+    return {
+      ...artistData,
+      genres,
+    };
   });
 
   return SongSchema.parse({
@@ -35,10 +52,32 @@ function parseSong(song: SongWithIncludes): Song {
 export const getSongRepository = (prisma: PrismaClient): SongRepository => {
   return {
     create: async (id, artists, data) => {
-      await prisma.artist.createMany({
-        data: artists,
-        skipDuplicates: true,
-      });
+      for (const artist of artists) {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { genres, ...artistData } = artist;
+
+        await prisma.artist.upsert({
+          create: {
+            ...artistData,
+            artistGenre: {
+              create: artist.genres.map((genre) => {
+                return {
+                  genre: {
+                    connectOrCreate: {
+                      create: { name: genre },
+                      where: { name: genre },
+                    },
+                  },
+                };
+              }),
+            },
+          },
+          update: {},
+          where: {
+            id: artist.id,
+          },
+        });
+      }
 
       const createSongArtistsArgs: Prisma.SongArtistCreateManySongInputEnvelope = {
         data: artists.map((artist) => {

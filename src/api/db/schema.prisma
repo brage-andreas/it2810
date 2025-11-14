@@ -12,13 +12,33 @@ model Artist {
     createdAt  DateTime @default(now()) @map("created_at")
     name       String
     imageUrl   String   @map("image_url")
-    genres     String[]
+
     /// Spotify's popularity score from 0 to 100
     popularity Int
 
     songArtist SongArtist[]
+    artistGenre ArtistGenre[]
 
     @@map("artist")
+}
+
+model Genre {
+    name      String   @id
+    createdAt DateTime @default(now()) @map("created_at")
+
+    artistGenre ArtistGenre[]
+
+    @@map("genre")
+}
+
+model ArtistGenre {
+    artistId   String @map("artist_id")
+    artist     Artist @relation(fields: [artistId], references: [id])
+    genreName  String @map("genre_name")
+    genre      Genre  @relation(fields: [genreName], references: [name])
+
+    @@id([artistId, genreName])
+    @@map("artist_genre")
 }
 
 model SongArtist {

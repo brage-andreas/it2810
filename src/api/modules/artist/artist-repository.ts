@@ -1,20 +1,37 @@
-import { type Artist as DbArtist, type Prisma, type PrismaClient } from "@prisma/client";
+import { type Prisma, type PrismaClient } from "@prisma/client";
 import { type Artist, type ArtistFilter, type ArtistPage, ArtistSchema } from "./artist-types.ts";
 import { type ArtistId } from "../../types/id.ts";
+
+const ARTIST_INCLUDES = {
+  artistGenre: {
+    include: {
+      genre: true,
+    },
+  },
+} satisfies Prisma.ArtistInclude;
 
 export interface ArtistRepository {
   findById: (artistId: ArtistId) => Promise<Artist | null>;
   findMany: (filter: ArtistFilter, page: ArtistPage) => Promise<Array<Artist>>;
 }
 
-function parseArtist(artist: DbArtist): Artist {
-  return ArtistSchema.parse(artist);
+type ArtistWithIncludes = Prisma.ArtistGetPayload<{ include: typeof ARTIST_INCLUDES }>;
+
+function parseArtist(artist: ArtistWithIncludes): Artist {
+  const { artistGenre, ...data } = artist;
+
+  const genres = artistGenre.map((ag) => {
+    return ag.genre.name;
+  });
+
+  return ArtistSchema.parse({ ...data, genres });
 }
 
 export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
   return {
     findById: async (id) => {
       const artist = await prisma.artist.findUnique({
+        include: ARTIST_INCLUDES,
         where: {
           id,
         },
@@ -69,6 +86,7 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
 
       const artists = await prisma.artist.findMany({
         cursor,
+        include: ARTIST_INCLUDES,
         orderBy,
         skip,
         take: page.first + 1,
