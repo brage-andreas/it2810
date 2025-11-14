@@ -4,11 +4,12 @@ import { LeaderboardPage } from "./Leaderboard.tsx";
 import ArtistListPage from "./ArtistListPage.tsx";
 import RegisterPage from "./RegisterPage.tsx";
 import Navbar from "../components/Navbar.tsx";
+import SongListPage from "./SongListPage.tsx";
 import SignInPage from "./SignInPage.tsx";
 import ArtistPage from "./ArtistPage";
+import HomePage from "./HomePage.tsx";
 import SongPage from "./SongPage";
 import UserPage from "./UserPage";
-import Page from "./Page";
 
 function App() {
   return (
@@ -16,7 +17,8 @@ function App() {
       <Navbar />
 
       <Routes>
-        <Route element={<Page />} path="/" />
+        <Route element={<HomePage />} path="/" />
+        <Route element={<SongListPage />} path="/songs" />
         <Route element={<SongPage />} path="/song/:id" />
         <Route element={<ArtistPage />} path="/artist/:id" />
         <Route element={<ArtistListPage />} path="artists" />

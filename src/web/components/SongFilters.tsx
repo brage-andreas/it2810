@@ -1,8 +1,17 @@
+import { IconArrowDown, IconArrowUp, IconHeart, IconHeartFilled, IconX } from "@tabler/icons-react";
 import { parseAsString, parseAsStringEnum, useQueryState, useQueryStates } from "nuqs";
 import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
-import { IconX } from "@tabler/icons-react";
 import { useSelector } from "react-redux";
-import { SongSort, SortDefaultKey, type SortKey, SortKeyLabelMap, SortKeySchema } from "./SongSort.tsx";
+import {
+  SongDefaultOrderBy,
+  SongDefaultSortDir,
+  type SongOrderBy,
+  type SongOrderByDir,
+  SongOrderByDirSchema,
+  SongOrderBySchema,
+  SongOrderByToLabel,
+  SongSort,
+} from "./SongSort.tsx";
 import { type SongsQueryInput } from "../../types/client.ts";
 import { useSession } from "../session/use-session.ts";
 import { ArtistCombobox } from "./ArtistCombobox.tsx";
@@ -29,14 +38,14 @@ function SongFilters({ setFilter }: Props) {
 
   const session = useSession();
 
-  const [sort, setSort] = useQueryState(
-    "sort",
-    parseAsStringEnum<SortKey>(SortKeySchema.options).withDefault(SortDefaultKey)
-  );
+  const [sort, setSort] = useQueryStates({
+    orderBy: parseAsStringEnum<SongOrderBy>(SongOrderBySchema.options).withDefault(SongDefaultOrderBy),
+    orderDirection: parseAsStringEnum<SongOrderByDir>(SongOrderByDirSchema.options).withDefault(SongDefaultSortDir),
+  });
 
   const showSearchFilter = search.length > 0;
   const showArtistFilter = artist.artistId && artist.artistName;
-  const showSortFilter = sort !== SortDefaultKey;
+  const showSortFilter = sort.orderBy !== SongDefaultOrderBy || sort.orderDirection !== SongDefaultSortDir;
   const [showFavorites, setShowFavorites] = useQueryState("favorites", {
     parse: (value) => {
       return value === "true";
@@ -70,7 +79,7 @@ function SongFilters({ setFilter }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
+      <div className="flex flex-row gap-4 flex-wrap sm:flex-nowrap">
         <MusicSearch
           onChange={(values) => {
             setFilter((prev) => {
@@ -123,18 +132,23 @@ function SongFilters({ setFilter }: Props) {
         />
         {session.status === "authenticated" && (
           <Button
-            className="shrink-0 h-fit mt-auto ml-auto min-w-[125px]"
+            aria-label={showFavorites ? "Show all songs" : "Show only favorite songs"}
+            className="inline-flex items-center"
             onClick={() => {
               return void setShowFavorites(!showFavorites);
             }}
             outline
           >
-            {showFavorites ? "Show all" : "Show favorites"}
+            {showFavorites ? (
+              <IconHeartFilled className="text-red-500" size={16} />
+            ) : (
+              <IconHeart size={16} stroke={2.25} />
+            )}
           </Button>
         )}
       </div>
 
-      <div className="flex flex-row gap-2 flex-wrap">
+      <div className="flex flex-row gap-2 flex-wrap min-h-6">
         {showSearchFilter && (
           <BadgeButton
             color="cyan"
@@ -167,19 +181,25 @@ function SongFilters({ setFilter }: Props) {
             }}
             title="Clear sorting"
           >
-            Sort: {SortKeyLabelMap[sort]} <IconX size={16} />
+            Sort:
+            <span className="inline-flex flex-row items-center gap-0.5">
+              {sort.orderDirection === "desc" ? <IconArrowDown size={16} /> : <IconArrowUp size={16} />}
+              {SongOrderByToLabel[sort.orderBy as keyof typeof SongOrderByToLabel]}
+            </span>
+            <IconX size={16} />
           </BadgeButton>
         )}
 
         {showFavorites && (
           <BadgeButton
+            aria-label="Clear favorites filter"
             color="pink"
             onClick={() => {
               void setShowFavorites(null);
             }}
-            title="Clear favorites"
+            title="Clear favorites filter"
           >
-            Showing favorites <IconX size={16} />
+            Favorites only <IconX size={16} />
           </BadgeButton>
         )}
 

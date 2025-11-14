@@ -1,61 +1,81 @@
+import { IconArrowDown, IconArrowUp } from "@tabler/icons-react";
 import { useEffect } from "react";
 import z from "zod";
 import { Listbox, ListboxLabel, ListboxOption } from "./catalyst-ui/Listbox";
-import { SongFilterSchema } from "../../api/modules/song/song-types";
+import { Button } from "./catalyst-ui/Button.tsx";
 
-export const SongSortSchema = SongFilterSchema.pick({
-  orderBy: true,
-  orderDirection: true,
-});
+export const SongOrderBySchema = z.enum(["popularity", "reviewCount", "createdAt", "releasedAt"]);
 
-export const SortKeySchema = z.enum(["date_desc", "date_asc", "reviewCount_desc", "reviewCount_asc"]);
-export type SortKey = z.infer<typeof SortKeySchema>;
+export type SongOrderBy = z.infer<typeof SongOrderBySchema>;
 
-export const SortKeyLabelMap: Record<SortKey, string> = {
-  date_asc: "Oldest",
-  date_desc: "Newest",
-  reviewCount_asc: "Least Reviewed",
-  reviewCount_desc: "Most Reviewed",
-} as const;
+export const SongOrderByDirSchema = z.enum(["asc", "desc"]);
 
-const SortKeyValueMap = {
-  date_asc: { orderBy: "date", orderDirection: "asc" } as const,
-  date_desc: { orderBy: "date", orderDirection: "desc" } as const,
-  reviewCount_asc: { orderBy: "reviewCount", orderDirection: "asc" } as const,
-  reviewCount_desc: { orderBy: "reviewCount", orderDirection: "desc" } as const,
-};
+export const SongOrderByToLabel = {
+  createdAt: "Date added",
+  popularity: "Popularity",
+  releasedAt: "Release date",
+  reviewCount: "Number of reviews",
+} as const satisfies Record<SongOrderBy, string>;
 
-export type SongSort = z.infer<typeof SongSortSchema>;
+export type SongOrderByDir = z.infer<typeof SongOrderByDirSchema>;
 
-export const SortDefaultKey: SortKey = SortKeySchema.enum.date_desc;
+interface SongSort {
+  orderBy: SongOrderBy;
+  orderDirection: SongOrderByDir;
+}
+
+export const SongDefaultOrderBy = SongOrderBySchema.enum.releasedAt;
+export const SongDefaultSortDir = SongOrderByDirSchema.enum.desc;
 
 interface Props {
   onChange: (sort: null | SongSort) => void;
-  setSort: (sort: null | SortKey) => void;
-  sort: null | SortKey;
+  setSort: (sort: SongSort) => void;
+  sort: SongSort;
 }
 
 export const SongSort = ({ onChange, setSort, sort }: Props) => {
   useEffect(() => {
-    onChange(sort ? SortKeyValueMap[sort] : null);
+    onChange({
+      orderBy: sort.orderBy,
+      orderDirection: sort.orderDirection,
+    });
   }, [sort, onChange]);
 
   return (
-    <Listbox
-      anchor="bottom"
-      defaultValue={SortDefaultKey}
-      onChange={(val) => {
-        setSort(val);
-      }}
-      value={sort}
-    >
-      {SortKeySchema.options.map((option) => {
-        return (
-          <ListboxOption key={option} value={option}>
-            <ListboxLabel>{SortKeyLabelMap[option]}</ListboxLabel>
-          </ListboxOption>
-        );
-      })}
-    </Listbox>
+    <div className="flex flex-row gap-2">
+      <Listbox
+        anchor="bottom"
+        defaultValue={SongDefaultOrderBy}
+        onChange={(val) => {
+          setSort({
+            orderBy: val,
+            orderDirection: sort.orderDirection,
+          });
+        }}
+        value={sort.orderBy}
+      >
+        {SongOrderBySchema.options.map((option) => {
+          return (
+            <ListboxOption key={option} value={option}>
+              <ListboxLabel>{SongOrderByToLabel[option]}</ListboxLabel>
+            </ListboxOption>
+          );
+        })}
+      </Listbox>
+      <Button
+        aria-label={`Sort songs ${sort.orderDirection}`}
+        className="inline-flex items-center"
+        onClick={() => {
+          const newDir = sort.orderDirection === "asc" ? "desc" : "asc";
+          setSort({
+            orderBy: sort.orderBy,
+            orderDirection: newDir,
+          });
+        }}
+        outline
+      >
+        {sort.orderDirection === "desc" ? <IconArrowDown size={16} /> : <IconArrowUp size={16} />}
+      </Button>
+    </div>
   );
 };

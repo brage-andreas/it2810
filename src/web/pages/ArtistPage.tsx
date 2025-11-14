@@ -34,7 +34,10 @@ function ArtistPage() {
   if (artist != null) {
     return (
       <section className="flex flex-col gap-8">
-        <TextLink className="inline-flex items-center gap-2 text-sm dark:text-zinc-400 data-hover:text-white" to="/">
+        <TextLink
+          className="inline-flex items-center gap-2 text-sm dark:text-zinc-400 data-hover:text-white"
+          to="/songs"
+        >
           <IconArrowLeft size={16} /> Return to songs
         </TextLink>
         <div className={cn("flex sm:flex-row flex-col gap-4 sm:gap-6 rounded-2xl items-center")}>

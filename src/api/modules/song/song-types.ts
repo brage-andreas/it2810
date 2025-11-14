@@ -27,7 +27,7 @@ export const SongWriteSchema = SongSchema.pick({
 
 export const SongFilterSchema = z.object({
   artistIds: ArtistIdSchema.array().optional(),
-  orderBy: z.enum(["date", "reviewCount"]).optional(),
+  orderBy: z.enum(["releasedAt", "reviewCount", "createdAt", "popularity"]).optional(),
   orderDirection: z.enum(["asc", "desc"]).optional(),
   searchTerm: z.string().optional(),
   songIds: SongIdSchema.array().optional(),

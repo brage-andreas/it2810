@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 import { getReviewColorScheme } from "../utils/review-colors.ts";
 import { toggleFavorite } from "../reducers/favorites-slice.ts";
 import { type SongFragment } from "../../types/client.ts";
-import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { useSession } from "../session/use-session.ts";
+import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { FavoriteButton } from "./FavoriteButton.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { type RootState } from "../store.ts";
@@ -22,11 +22,6 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
   const w = fill ? "w-full" : width;
   const h = fill ? "h-fit" : height;
 
-  // This is to respect the padding added by the text container (left + right = 4)
-  const textContainerWidth = fill
-    ? "w-[calc(100%-var(--spacing)*4)]"
-    : `w-[calc(var(--spacing)*(${width.slice(2)}-4))]`;
-
   const dispatch = useDispatch();
   const isFavorite = useSelector((s: RootState) => {
     return s.favorites.ids.includes(song.id);
@@ -37,11 +32,14 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
   const colorScheme = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
 
   return (
-    <section className="flex flex-col gap-0 w-fit bg-white/5 border border-white/10 rounded-lg">
-      <Link className="relative w-fit" to={`/song/${song.id}`}>
+    <section
+      className="flex flex-col gap-0 w-fit bg-white/5 border border-white/10 rounded-lg shrink-0"
+      role="listitem"
+    >
+      <Link className="relative w-fit" draggable={false} to={`/song/${song.id}`}>
         <img
           alt={`Album cover for ${song.title}`}
-          className={cn("aspect-square object-cover rounded-t-lg", h, w)}
+          className={cn("aspect-square object-cover rounded-t-lg pointer-events-none select-none", h, w)}
           src={song.imageUrl}
         />
 
@@ -52,11 +50,11 @@ export const SongCard = ({ fill, height = "h-48", song, width = "w-48" }: SongCa
             w
           )}
         />
-        <div className={cn("absolute bottom-2 left-2 flex flex-col gap-0 overflow-hidden", textContainerWidth)}>
-          <Subheading className="text-white text-lg/5 max-w-full truncate drop-shadow-lg" level={3} title={song.title}>
+        <div className="absolute bottom-2 left-2 right-2 flex flex-col gap-0 overflow-hidden">
+          <Subheading className="text-white text-lg/5 truncate drop-shadow-lg" level={3} title={song.title}>
             {song.title}
           </Subheading>
-          <Text className="max-w-full truncate drop-shadow-md dark:text-zinc-300">
+          <Text className="truncate drop-shadow-md dark:text-zinc-300">
             {song.artists.map((artist, index) => {
               const isLast = index === song.artists.length - 1;
 

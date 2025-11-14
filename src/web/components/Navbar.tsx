@@ -1,5 +1,6 @@
 import {
   IconHeart,
+  IconHome,
   IconLaurelWreathFilled,
   IconLoader2,
   IconLogin,
@@ -58,6 +59,10 @@ export default function Navbar() {
       </Link>
 
       <NavbarItem aria-label="Songs" current={pathname === "/"} to="/">
+        <IconHome size="1.25rem" />
+        <span className="max-sm:hidden">Home</span>
+      </NavbarItem>
+      <NavbarItem aria-label="Songs" current={pathname === "/songs"} to="/songs">
         <IconMusic size="1.25rem" />
         <span className="max-sm:hidden">Songs</span>
       </NavbarItem>

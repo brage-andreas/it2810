@@ -121,7 +121,23 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         const direction = filter.orderDirection ?? "asc";
 
         switch (filter.orderBy) {
-          case "date": {
+          case "createdAt": {
+            orderBy = {
+              createdAt: direction,
+            };
+
+            break;
+          }
+
+          case "popularity": {
+            orderBy = {
+              popularity: direction,
+            };
+
+            break;
+          }
+
+          case "releasedAt": {
             orderBy = {
               releasedAt: direction,
             };

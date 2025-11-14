@@ -31,13 +31,15 @@ export const Query: Resolvers["Query"] = {
 
     const searchTerm = filter.searchTerm?.trim();
 
-    const songs = await ctx.service.song.findMany(
+    const data = await ctx.service.song.findMany(
       { ...filter, searchTerm },
       { after: page.after, first: page.first + 1 }
     );
 
+    const songs = data.slice(0, page.first);
+
     const endCursor = songs.at(-1)?.id ?? null;
-    const hasNextPage = songs.length > page.first;
+    const hasNextPage = data.length > page.first;
 
     return {
       nodes: songs,
