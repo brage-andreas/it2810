@@ -24,11 +24,11 @@ export function LeaderboardPage() {
       {fetching ? (
         <Text>Loading...</Text>
       ) : data ? (
-        <div className="flex flex-col gap-4">
+        <main className="flex flex-col gap-4">
           <Podium users={podium} />
 
           <UserList users={others} />
-        </div>
+        </main>
       ) : (
         <Text>No data available.</Text>
       )}
@@ -36,21 +36,26 @@ export function LeaderboardPage() {
   );
 }
 
-const UserBox = (props: { user: LeaderboardUserFragment }) => {
+const UserBox = (props: { small?: boolean; user: LeaderboardUserFragment }) => {
   return (
     <Link
-      className="relative flex flex-row w-fit gap-3 p-1.5 rounded-lg items-center hover:bg-white/5"
+      className={cn(
+        "relative flex flex-row p-1.5 rounded-lg items-center flex-1 min-w-0 hover:bg-white/5",
+        props.small ? "gap-1.5" : "gap-3"
+      )}
       to={`/user/${props.user.username}`}
     >
       <img
         alt={`${props.user.displayName}'s avatar`}
-        className={cn("rounded-full w-10 h-10")}
+        className={cn("rounded-full", props.small ? "w-6 h-6" : "w-10 h-10")}
         src={props.user.avatarUri}
       />
 
-      <div className="flex flex-col gap-0">
-        <Text className="text-xl dark:text-white font-bold font-lacquer">{props.user.displayName}</Text>
-        <Text className="text-xs">@{props.user.username}</Text>
+      <div className="flex flex-col gap-0 flex-1 min-w-0">
+        <Text className={cn("dark:text-white font-lacquer truncate", props.small ? "text-lg" : "text-xl font-bold")}>
+          {props.user.displayName}
+        </Text>
+        {!props.small && <Text className="text-xs truncate">@{props.user.username}</Text>}
       </div>
     </Link>
   );
@@ -76,14 +81,56 @@ const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
     const Icon = firstPlace ? IconLaurelWreath1Filled : secondPlace ? IconLaurelWreath2Filled : IconLaurelWreath3Filled;
 
     const reviewStyles = cn(
-      "text-nowrap font-bold dark:text-white",
-      firstPlace && "text-2xl text-shadow-lg text-shadow-amber-400/50",
-      secondPlace && "text-xl text-shadow-md text-shadow-amber-400/36",
+      "text-nowrap font-semibold sm:font-bold dark:text-white",
+      firstPlace && "text-xl sm:text-2xl text-shadow-lg text-shadow-amber-400/50",
+      secondPlace && "text-lg sm:text-xl text-shadow-md text-shadow-amber-400/36",
       thirdPlace && "text-lg text-shadow-sm text-shadow-amber-400/25"
     );
 
+    const contentBig = (
+      <div className="max-sm:hidden relative flex flex-row items-center gap-6 px-4 py-2 rounded-lg backdrop-blur-lg border border-white/10">
+        <Icon
+          className={cn(
+            "text-amber-400",
+            firstPlace && "w-16 h-16",
+            secondPlace && "w-13 h-13",
+            thirdPlace && "w-10 h-10"
+          )}
+        />
+
+        <Text className={reviewStyles}>{user.reviews.length} reviews</Text>
+
+        <Text className="text-nowrap">made by</Text>
+
+        <UserBox user={user} />
+      </div>
+    );
+
+    const contentSmall = (
+      <div className="sm:hidden relative flex flex-row items-center gap-3 px-4 py-2 rounded-lg backdrop-blur-lg border border-white/10">
+        <Icon
+          className={cn(
+            "text-amber-400",
+            firstPlace && "w-14 h-14",
+            secondPlace && "w-11 h-11",
+            thirdPlace && "w-8 h-8"
+          )}
+        />
+
+        <div className="flex flex-col gap-0">
+          <Text className={reviewStyles}>{user.reviews.length} reviews</Text>
+
+          <div className="flex flex-row gap-1 items-center">
+            <Text className="text-nowrap">by</Text>
+
+            <UserBox small user={user} />
+          </div>
+        </div>
+      </div>
+    );
+
     return (
-      <section className="relative" key={user.username}>
+      <article className="relative" key={user.username}>
         <div
           aria-hidden="true"
           className={cn(
@@ -94,23 +141,9 @@ const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
           )}
         />
 
-        <div className="relative flex flex-row items-center gap-6 px-4 py-2 rounded-lg backdrop-blur-lg">
-          <Icon
-            className={cn(
-              "text-amber-400",
-              firstPlace && "w-16 h-16",
-              secondPlace && "w-13 h-13",
-              thirdPlace && "w-10 h-10"
-            )}
-          />
-
-          <Text className={reviewStyles}>{user.reviews.length} reviews</Text>
-
-          <Text className="text-nowrap">made by</Text>
-
-          <UserBox user={user} />
-        </div>
-      </section>
+        {contentBig}
+        {contentSmall}
+      </article>
     );
   });
 };
@@ -120,28 +153,60 @@ const UserList = (props: { users: Array<LeaderboardUserFragment> }) => {
     return null;
   }
 
+  const contentBig = (
+    <article className="max-sm:hidden flex flex-col gap-4">
+      {props.users.map((user, index) => {
+        return (
+          <div
+            className="flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg"
+            key={user.username}
+          >
+            <Text className="min-w-9 text-right font-bold">{index + 4}.</Text>
+
+            <Text className="text-nowrap text-base tabular-nums dark:text-white">{user.reviews.length} reviews</Text>
+
+            <Text>by</Text>
+
+            <UserBox user={user} />
+          </div>
+        );
+      })}
+    </article>
+  );
+
+  const contentSmall = (
+    <article className="sm:hidden flex flex-col gap-4">
+      {props.users.map((user, index) => {
+        return (
+          <div
+            className="flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg"
+            key={user.username}
+          >
+            <Text className="min-w-7 text-right text-xs font-bold">{index + 4}.</Text>
+
+            <div className="flex flex-col gap-0 flex-1 min-w-0">
+              <Text className="text-nowrap text-base tabular-nums dark:text-white">{user.reviews.length} reviews</Text>
+
+              <div className="flex flex-row gap-1 items-center">
+                <Text>by</Text>
+
+                <UserBox small user={user} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </article>
+  );
+
   return (
     <>
       <Heading className="mt-8 text-lg font-medium" level={2}>
         The other good (but not exceptional) warriors
       </Heading>
 
-      {props.users.map((user, index) => {
-        return (
-          <section
-            className="flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg"
-            key={user.username}
-          >
-            <Text className="min-w-9 text-right font-bold">{index + 4}.</Text>
-
-            <Text className="text-base tabular-nums dark:text-white">{user.reviews.length} reviews</Text>
-
-            <Text>by</Text>
-
-            <UserBox user={user} />
-          </section>
-        );
-      })}
+      {contentBig}
+      {contentSmall}
     </>
   );
 };
