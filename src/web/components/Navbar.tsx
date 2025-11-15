@@ -151,7 +151,7 @@ function SignedInButtons(props: { onLogout?: () => void; session: SessionContext
             <IconUser data-slot="icon" size="1.25rem" />
             <DropdownLabel>My profile</DropdownLabel>
           </DropdownItem>
-          <DropdownItem to="/?favorites=true">
+          <DropdownItem to="/songs/?favorites=true">
             <IconHeart data-slot="icon" size="1.25rem" />
             <DropdownLabel>My favorites</DropdownLabel>
           </DropdownItem>
