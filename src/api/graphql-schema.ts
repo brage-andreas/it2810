@@ -80,6 +80,7 @@ export const typeDefs = `#graphql
     songIds: [ID!]
     orderBy: String
     orderDirection: String
+    isFavorite: Boolean
   }
 
   type ArtistConnection {

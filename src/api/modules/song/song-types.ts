@@ -41,9 +41,9 @@ export const SongInputSchema = z.object({
 });
 
 export const SongFilterInputSchema = SongPageSchema.extend(SongFilterSchema.omit({ favoriteUsernames: true }).shape)
-  .extend({ onlyFavorites: z.boolean().optional() })
+  .extend({ isFavorite: z.boolean().optional() })
   .default({
-    onlyFavorites: false,
+    isFavorite: false,
     ...SongPageSchema.parse({}),
     ...SongFilterSchema.omit({ favoriteUsernames: true }).parse({}),
   });

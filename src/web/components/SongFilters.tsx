@@ -13,7 +13,6 @@ import {
 } from "./SongSort.tsx";
 import { type SongsQueryInput } from "../../types/client.ts";
 import { useSession } from "../session/use-session.ts";
-import { useFavorite } from "../utils/use-favorite.ts";
 import { ArtistCombobox } from "./ArtistCombobox.tsx";
 import { BadgeButton } from "./catalyst-ui/Badge.tsx";
 import { Button } from "./catalyst-ui/Button.tsx";
@@ -24,7 +23,6 @@ interface Props {
 }
 
 function SongFilters({ setFilter }: Props) {
-  const favorite = useFavorite(null);
   const session = useSession();
 
   // SongFilters owns the filter states to allow clearing them from the badges
@@ -46,32 +44,21 @@ function SongFilters({ setFilter }: Props) {
   const showSearchFilter = search.length > 0;
   const showArtistFilter = artist.artistId && artist.artistName;
   const showSortFilter = sort.orderBy !== SongDefaultOrderBy || sort.orderDirection !== SongDefaultSortDir;
-  const [showFavorites, setShowFavorites] = useQueryState("favorites", {
+  const [isFavorite, setIsFavorite] = useQueryState("favorites", {
+    defaultValue: false,
     parse: (value) => {
       return value === "true";
     },
   });
 
-  // Makes sure to update the songs if favorite unselected while filtering
   useEffect(() => {
-    if (showFavorites) {
-      setFilter((prev) => {
-        return {
-          ...prev,
-          songIds: favorite.songIds.map((id) => {
-            return id;
-          }),
-        };
-      });
-    } else {
-      setFilter((prev) => {
-        return {
-          ...prev,
-          songIds: undefined,
-        };
-      });
-    }
-  }, [favorite.songIds, setFilter, showFavorites]);
+    setFilter((prev) => {
+      return {
+        ...prev,
+        isFavorite,
+      };
+    });
+  }, [setFilter, isFavorite]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -128,14 +115,14 @@ function SongFilters({ setFilter }: Props) {
         />
         {session.status === "authenticated" && (
           <Button
-            aria-label={showFavorites ? "Show all songs" : "Show only favorite songs"}
+            aria-label={isFavorite ? "Show all songs" : "Show only favorite songs"}
             className="inline-flex items-center"
             onClick={() => {
-              return void setShowFavorites(!showFavorites);
+              return void setIsFavorite(!isFavorite);
             }}
             outline
           >
-            {showFavorites ? (
+            {isFavorite ? (
               <IconHeartFilled className="text-red-500" size={16} />
             ) : (
               <IconHeart size={16} stroke={2.25} />
@@ -186,12 +173,12 @@ function SongFilters({ setFilter }: Props) {
           </BadgeButton>
         )}
 
-        {showFavorites && (
+        {isFavorite && (
           <BadgeButton
             aria-label="Clear favorites filter"
             color="pink"
             onClick={() => {
-              void setShowFavorites(null);
+              void setIsFavorite(null);
             }}
             title="Clear favorites filter"
           >
@@ -199,14 +186,14 @@ function SongFilters({ setFilter }: Props) {
           </BadgeButton>
         )}
 
-        {(showSearchFilter || showArtistFilter || showSortFilter || showFavorites) && (
+        {(showSearchFilter || showArtistFilter || showSortFilter || isFavorite) && (
           <BadgeButton
             color="red"
             onClick={() => {
               void setSearch("");
               void setArtist(null);
               void setSort(null);
-              void setShowFavorites(null);
+              void setIsFavorite(null);
             }}
             title="Clear all filters"
           >

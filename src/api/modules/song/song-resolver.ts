@@ -31,7 +31,7 @@ export const Query: Resolvers["Query"] = {
 
     let favoriteUsernames: Array<Username> | undefined = undefined;
 
-    if (filter.onlyFavorites) {
+    if (filter.isFavorite) {
       if (!ctx.user) {
         throw new UnauthorizedError("Unauthorized access for this request.");
       }

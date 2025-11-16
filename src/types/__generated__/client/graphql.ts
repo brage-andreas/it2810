@@ -255,6 +255,7 @@ export type SongWriteInput = {
 
 export type SongsQueryInput = {
   artistIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  isFavorite?: InputMaybe<Scalars['Boolean']['input']>;
   orderBy?: InputMaybe<Scalars['String']['input']>;
   orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;
