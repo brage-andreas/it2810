@@ -7,10 +7,9 @@ import express from "express";
 import http from "node:http";
 import getCors from "cors";
 import { createContext, type Ctx } from "./modules/core.ts";
-import { resolvers } from "./modules/resolvers.ts";
+import { resolvers, typeDefs } from "./graphql/index.ts";
 import { formatError } from "./modules/error.ts";
-import { typeDefs } from "./graphql-schema.ts";
-import { CLIENT_ORIGIN_URL } from "../env.ts";
+import { CLIENT_ORIGIN_URL } from "./env.ts";
 
 const PATH = "/graphql";
 const PORT = 4000;

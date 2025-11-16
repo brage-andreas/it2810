@@ -2,8 +2,8 @@ import "@testing-library/jest-dom/vitest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { CreateReviewModal } from "../components/CreateReviewModal";
-import { type Song } from "../../types/client";
+import { CreateReviewModal } from "../pages/SongPage/CreateReviewModal.tsx";
+import { type Song } from "../types/client-graphql-types.ts";
 
 const mockCreateReview = vi.fn();
 const mockOnClose = vi.fn();

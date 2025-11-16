@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { useState } from "react";
-import { MusicSearch } from "../components/MusicSearch";
+import { MusicSearch } from "../components/MusicSearch.tsx";
 
 vi.mock("nuqs", async () => {
   const React = await import("react");

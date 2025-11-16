@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import "@testing-library/jest-dom/vitest";
-import ReviewCard from "../components/ReviewCard";
+import ReviewCard from "../components/ReviewCard.tsx";
 
 describe("ReviewCard", () => {
   it("renders a default card", () => {

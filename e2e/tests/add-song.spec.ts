@@ -1,6 +1,6 @@
 import { test } from "@playwright/test";
-import { registerOrLogin } from "./utils/auth-utils";
-import { createSong } from "./utils/song-utils";
+import { registerOrLogin } from "./utils/auth-utils.ts";
+import { createSong } from "./utils/song-utils.ts";
 
 test("add song", async ({ page }) => {
   // User needs to be logged in to add a song

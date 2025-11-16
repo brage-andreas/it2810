@@ -1,6 +1,6 @@
 import z from "zod";
 import { ReviewIdSchema, SongIdSchema, UsernameSchema } from "../../types/id.ts";
-import { getPageSchema } from "../../../types/pagination.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
 
 export const ReviewPageSchema = getPageSchema(ReviewIdSchema);

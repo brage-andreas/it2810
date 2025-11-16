@@ -1,4 +1,3 @@
-import type z from "zod";
 import {
   type Artist,
   type ArtistsQueryInput,
@@ -7,11 +6,11 @@ import {
   type SongsQueryInput,
   type User,
   type UsersQueryInput,
-} from "../../types/client.ts";
-import { type ReviewsQueryInput } from "../../types/resolvers.ts";
-import { type Page } from "../../types/pagination.ts";
+} from "../types/client-graphql-types.ts";
+import { type ReviewsQueryInput } from "../../api/types/resolver-graphql-types.ts";
+import { type Page } from "../types/pagination.ts";
 
-const songs = (filter: SongsQueryInput, page: Page<z.ZodString>) => {
+const songs = (filter: SongsQueryInput, page: Page) => {
   const query = graphql(`
     query Songs($input: SongsQueryInput!, $first: Int, $after: String) {
       songs(input: $input, first: $first, after: $after) {
@@ -148,7 +147,7 @@ const artist = (artistId: Artist["id"]) => {
   };
 };
 
-const artists = (filter: ArtistsQueryInput, page: Page<z.ZodString>) => {
+const artists = (filter: ArtistsQueryInput, page: Page) => {
   const query = graphql(`
     query Artists($input: ArtistsQueryInput!, $first: Int, $after: String) {
       artists(input: $input, first: $first, after: $after) {
@@ -211,7 +210,7 @@ const user = (username: User["username"]) => {
   };
 };
 
-const reviews = (filter: ReviewsQueryInput, page: Page<z.ZodString>) => {
+const reviews = (filter: ReviewsQueryInput, page: Page) => {
   const query = graphql(`
     query Reviews($input: ReviewsQueryInput!, $first: Int, $after: String) {
       reviews(input: $input, first: $first, after: $after) {
@@ -272,7 +271,7 @@ const usernameExists = (username: string) => {
   };
 };
 
-const leaderboardUsers = (filter: UsersQueryInput, page: Page<z.ZodString>) => {
+const leaderboardUsers = (filter: UsersQueryInput, page: Page) => {
   const query = graphql(`
     query LeaderboardUsers($input: UsersQueryInput!, $first: Int, $after: String) {
       users(input: $input, first: $first, after: $after) {

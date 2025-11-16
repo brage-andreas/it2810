@@ -1,4 +1,4 @@
-import { graphql } from "../../types/client.ts";
+import { graphql } from "../types/client-graphql-types.ts";
 
 export const SongFragment = graphql(`
   fragment Song on Song {

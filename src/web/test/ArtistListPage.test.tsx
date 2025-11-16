@@ -1,10 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import ArtistListPage from "../pages/ArtistListPage";
+import ArtistListPage from "../pages/ArtistListPage/ArtistListPage.tsx";
 
 // Mock ArtistFilters
-vi.mock("../components/ArtistFilters", () => {
+vi.mock("../pages/ArtistListPage/ArtistFilters.tsx", () => {
   return {
     default: ({ setFilter }: { setFilter: (value: unknown) => void }) => {
       return (
@@ -23,7 +23,7 @@ vi.mock("../components/ArtistFilters", () => {
 
 // Mock ArtistList
 const mockArtistList = vi.fn();
-vi.mock("../components/ArtistList", () => {
+vi.mock("../components/ArtistList.tsx", () => {
   return {
     ArtistList: (props: unknown) => {
       mockArtistList(props);

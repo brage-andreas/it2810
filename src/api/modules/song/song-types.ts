@@ -1,7 +1,7 @@
 import z from "zod";
 import { ArtistIdSchema, SongIdSchema, UsernameSchema } from "../../types/id.ts";
 import { ArtistSchema, ArtistWriteSchema } from "../artist/artist-types.ts";
-import { getPageSchema } from "../../../types/pagination.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
 
 export const SongPageSchema = getPageSchema(SongIdSchema);

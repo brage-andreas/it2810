@@ -2,9 +2,9 @@ import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NuqsAdapter } from "nuqs/adapters/react";
-import ArtistFilters from "../components/ArtistFilters";
+import ArtistFilters from "../pages/ArtistListPage/ArtistFilters.tsx";
 
-vi.mock("../components/MusicSearch", () => {
+vi.mock("../components/MusicSearch.tsx", () => {
   return {
     MusicSearch: ({ onChange, setSearch }: { onChange: (s: string) => void; setSearch: (s: string) => void }) => {
       return (
@@ -20,7 +20,7 @@ vi.mock("../components/MusicSearch", () => {
   };
 });
 
-vi.mock("../components/ArtistSort", () => {
+vi.mock("../pages/ArtistListPage/ArtistSort.tsx", () => {
   return {
     ArtistSort: ({ onChange, setSort }: { onChange: (v: unknown) => void; setSort: (v: unknown) => void }) => {
       return (

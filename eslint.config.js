@@ -13,7 +13,13 @@ import { builtinModules } from "node:module";
 import { globalIgnores } from "eslint/config";
 
 export default tseslint.config([
-  globalIgnores(["dist", "node_modules", "src/types/__generated__", "src/web/components/catalyst-ui"]),
+  globalIgnores([
+    "dist",
+    "node_modules",
+    "src/api/types/__generated__",
+    "src/web/types/__generated__",
+    "src/web/components/catalyst-ui",
+  ]),
 
   {
     files: ["**/*.{ts,tsx}", "codegen.ts", "playwright.config.ts"],
@@ -66,6 +72,7 @@ export default tseslint.config([
       "import/consistent-type-specifier-style": ["error", "prefer-inline"],
       "import/no-duplicates": ["error", { "prefer-inline": true }],
       "import/no-useless-path-segments": "error",
+      "import/extensions": ["error", "ignorePackages"],
 
       "@typescript-eslint/array-type": ["error", { default: "generic" }],
       "@typescript-eslint/await-thenable": "error",

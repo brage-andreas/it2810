@@ -1,6 +1,6 @@
 import { SpotifyApi, type Artist as SpotifyArtist, type Track } from "@spotify/web-api-ts-sdk";
 import { type SpotifyTrackUrl, SpotifyTrackUrlSchema } from "./spotify-types.ts";
-import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../../env.ts";
+import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../env.ts";
 import { ArtistIdSchema, SongIdSchema } from "../../types/id.ts";
 import { type Song, SongSchema } from "../song/song-types.ts";
 import { ArtistSchema } from "../artist/artist-types.ts";

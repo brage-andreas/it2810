@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { useParams } from "react-router-dom";
 import { useQuery } from "urql";
-import ArtistPage from "../pages/ArtistPage";
+import ArtistPage from "../pages/ArtistPage/ArtistPage.tsx";
 
 // AI DECLARATION: Mock AI generated
 vi.mock("react-router-dom", () => {
@@ -21,7 +21,7 @@ vi.mock("urql", () => {
   };
 });
 
-vi.mock("../components/SongCard", () => {
+vi.mock("../components/SongCard.tsx", () => {
   return {
     SongCard: ({ song }: { song: { name: string } }) => {
       return <div>SongCard: {song.name}</div>;
@@ -29,7 +29,7 @@ vi.mock("../components/SongCard", () => {
   };
 });
 
-vi.mock("../client/queries", () => {
+vi.mock("../client/queries.ts", () => {
   return {
     queries: {
       artist: (id: string) => {

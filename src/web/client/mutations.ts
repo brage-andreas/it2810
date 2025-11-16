@@ -8,8 +8,8 @@ import {
   graphql,
   type LoginMutation,
   type LogoutMutation,
-} from "../../types/client.ts";
-import { type LoginInput } from "../../types/resolvers.ts";
+} from "../types/client-graphql-types.ts";
+import { type LoginInput } from "../../api/types/resolver-graphql-types.ts";
 
 export const createSong = graphql(`
   mutation CreateSong($input: CreateSongInput!) {

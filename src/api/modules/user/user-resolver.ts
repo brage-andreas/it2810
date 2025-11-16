@@ -1,9 +1,9 @@
 import { SetSongFavoriteInputSchema, UserFilterInputSchema, UserInputSchema } from "./user-types.ts";
 import { InternalServerError, NotFoundError, UnauthorizedError } from "../error.ts";
-import { getPageSchema } from "../../../types/pagination.ts";
-import { type Resolvers } from "../../../types/resolvers.ts";
+import { type Resolvers } from "../../types/resolver-graphql-types.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { UsernameSchema } from "../../types/id.ts";
-import { getCookie } from "../../auth.ts";
+import { getCookie } from "../../auth/index.ts";
 
 export const User: Resolvers["User"] = {
   reviews: async (parent, _, ctx) => {

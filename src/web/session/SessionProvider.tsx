@@ -1,11 +1,11 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { useMutation, useQuery } from "urql";
 import { SessionContext, type SessionStatus, type SessionUser } from "./SessionContext.tsx";
-import { setFavorites } from "../reducers/favorites-slice.ts";
-import { type MeQuery } from "../../types/client.ts";
+import { type MeQuery } from "../types/client-graphql-types.ts";
+import { setFavorites } from "../state/favorites-slice.ts";
 import { mutations } from "../client/mutations.ts";
+import { useAppDispatch } from "../state/hooks.ts";
 import { queries } from "../client/queries.ts";
-import { useAppDispatch } from "../store.ts";
 
 type RelaxedMeResult = Omit<NonNullable<MeQuery["me"]>, "__typename" | "favoriteSongIds">;
 

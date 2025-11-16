@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
+import { type ArtistFragment } from "../types/client-graphql-types.ts";
 import { getPopularityColorScheme } from "../utils/artist-colors.ts";
-import { type ArtistFragment } from "../../types/client.ts";
 import { Subheading } from "./catalyst-ui/Heading.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { cn } from "../utils/cn.ts";

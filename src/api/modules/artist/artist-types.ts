@@ -1,5 +1,5 @@
 import z from "zod";
-import { getPageSchema } from "../../../types/pagination.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
 import { ArtistIdSchema } from "../../types/id.ts";
 

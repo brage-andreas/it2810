@@ -2,10 +2,10 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CombinedError } from "urql";
-import { ArtistList } from "../components/ArtistList";
+import { ArtistList } from "../components/ArtistList.tsx";
 
 // Mock ArtistCard to avoid rendering full component
-vi.mock("../components/ArtistCard", () => {
+vi.mock("../components/ArtistCard.tsx", () => {
   return {
     ArtistCard: ({ artist }: { artist: { id: string } }) => {
       return <div data-testid={`artist-card-${artist.id}`}>{artist.id}</div>;
@@ -13,7 +13,7 @@ vi.mock("../components/ArtistCard", () => {
   };
 });
 
-vi.mock("../components/SongCardSkeleton", () => {
+vi.mock("../components/SongCard.tsx", () => {
   return {
     SongCardSkeleton: () => {
       return <div data-testid="skeleton" />;

@@ -1,7 +1,7 @@
 import { ReviewFilterSchema, ReviewInputSchema } from "./review-types.ts";
+import { type Resolvers } from "../../types/resolver-graphql-types.ts";
 import { ReviewIdSchema, SongIdSchema } from "../../types/id.ts";
-import { getPageSchema } from "../../../types/pagination.ts";
-import { type Resolvers } from "../../../types/resolvers.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { UnauthorizedError } from "../error.ts";
 
 export const Review: Resolvers["Review"] = {

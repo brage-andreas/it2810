@@ -1,7 +1,7 @@
 import { SongFilterInputSchema, SongInputSchema, SongSchema } from "./song-types.ts";
+import { type Resolvers } from "../../types/resolver-graphql-types.ts";
 import { SongIdSchema, type Username } from "../../types/id.ts";
-import { getPageSchema } from "../../../types/pagination.ts";
-import { type Resolvers } from "../../../types/resolvers.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { UnauthorizedError } from "../error.ts";
 
 export const Song: Resolvers["Song"] = {

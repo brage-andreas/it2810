@@ -1,12 +1,12 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
-import { useSession } from "../session/use-session";
-import SignInPage from "../pages/SignInPage";
+import SignInPage from "../pages/SignInPage/SignInPage.tsx";
+import { useSession } from "../session/use-session.ts";
 import "@testing-library/jest-dom/vitest";
 
 // Mock useSession
-vi.mock("../session/use-session", () => {
+vi.mock("../session/use-session.ts", () => {
   return {
     useSession: vi.fn(),
   };

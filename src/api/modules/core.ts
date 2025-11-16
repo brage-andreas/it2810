@@ -1,9 +1,9 @@
 import { type Request, type Response } from "express";
 import { type ArtistRepository, getArtistRepository } from "./artist/artist-repository.ts";
 import { getReviewRepository, type ReviewRepository } from "./review/review-repository.ts";
+import { extractAccessToken, getCookie, verifyAccessToken } from "../auth/index.ts";
 import { getSongRepository, type SongRepository } from "./song/song-repository.ts";
 import { getUserRepository, type UserRepository } from "./user/user-repository.ts";
-import { extractAccessToken, getCookie, verifyAccessToken } from "../auth.ts";
 import { getSpotifyService } from "./spotify/spotify-service.ts";
 import { type UserWithFavorites } from "./user/user-types.ts";
 import { getArtistService } from "./artist/artist-service.ts";

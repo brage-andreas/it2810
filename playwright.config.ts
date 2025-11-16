@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-import { CLIENT_ORIGIN_URL } from "./src/env";
+import { CLIENT_ORIGIN_URL } from "./src/api/env.ts";
 
 const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL;
 

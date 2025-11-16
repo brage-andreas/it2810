@@ -1,9 +1,9 @@
 import { type CombinedError } from "urql";
-import { useInfiniteScroll } from "../use-infinite-scroll.ts";
-import { type ArtistFragment } from "../../types/client.ts";
-import { SongCardSkeleton } from "./SongCardSkeleton.tsx";
-import { ArtistCard } from "./ArtistCard.tsx";
+import { type ArtistFragment } from "../types/client-graphql-types.ts";
+import { useInfiniteScroll } from "../hooks/use-infinite-scroll.ts";
+import { SongCardSkeleton } from "./SongCard.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
+import { ArtistCard } from "./ArtistCard.tsx";
 
 interface Props {
   artists: Array<ArtistFragment>;

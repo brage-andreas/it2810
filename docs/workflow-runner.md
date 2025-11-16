@@ -16,7 +16,6 @@ cd /opt/ci-actions/actions-runner
 ./svc.sh status
 # ./svc.sh start
 # ./svc.sh stop
-# ./svc.sh restart
 
 # You run these commands as root user, but the service itself runs as the `ci-actions` user
 ```

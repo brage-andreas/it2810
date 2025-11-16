@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { type User } from "../../types/client.ts";
+import { type User } from "../types/client-graphql-types.ts";
 
 export interface SessionContextValue {
   login: (username: string, password: string) => Promise<void>;

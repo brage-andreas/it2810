@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { CreateSongModal } from "../components/CreateSongModal";
+import { CreateSongModal } from "../pages/SongListPage/CreateSongModal.tsx";
 
 const mockCreateSong = vi.fn();
 const mockOnClose = vi.fn();

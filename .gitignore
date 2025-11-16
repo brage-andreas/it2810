@@ -1,4 +1,4 @@
-src/scripts/*.json
+scripts/*.json
 
 test-results/
 

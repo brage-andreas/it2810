@@ -1,10 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ArtistSort, SortKeyLabelMap, SortKeySchema } from "../components/ArtistSort";
+import { ArtistSort, SortKeyLabelMap, SortKeySchema } from "../pages/ArtistListPage/ArtistSort.tsx";
 
 // AI DECLARATION: Mock AI generated
-vi.mock("../components/catalyst-ui/Listbox", () => {
+vi.mock("../components/catalyst-ui/Listbox.tsx", () => {
   const Listbox = ({ children, onChange }: { children: React.ReactNode; onChange: (value: null | string) => void }) => {
     return (
       <div>

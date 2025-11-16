@@ -2,7 +2,7 @@ import { IconStarFilled } from "@tabler/icons-react";
 import { format, isThisYear } from "date-fns";
 import { Link } from "react-router-dom";
 import { enGB } from "date-fns/locale";
-import { type ReviewFragment } from "../../types/client.ts";
+import { type ReviewFragment } from "../types/client-graphql-types.ts";
 import { Text } from "./catalyst-ui/Text.tsx";
 
 interface ReviewCardProps {

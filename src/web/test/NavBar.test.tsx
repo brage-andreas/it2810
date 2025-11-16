@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
-import * as SessionHook from "../session/use-session";
-import Navbar from "../components/Navbar";
+import * as SessionHook from "../session/use-session.ts";
+import Navbar from "../components/Navbar.tsx";
 import "@testing-library/jest-dom/vitest";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

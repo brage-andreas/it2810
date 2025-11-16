@@ -6,9 +6,9 @@ import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
 import { SessionProvider } from "./session/SessionProvider.tsx";
 import "./index.css";
-import { persistor, store } from "./store.ts";
+import { persistor, store } from "./state/store.ts";
 import { client } from "./client/client.ts";
-import App from "./pages/App.tsx";
+import App from "./App.tsx";
 
 const element = document.querySelector("#root");
 

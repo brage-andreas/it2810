@@ -41,7 +41,7 @@ export const MockSessionProvider = ({ children }: { children: React.ReactNode })
   );
 };
 
-vi.mock("../utils/use-favorite.ts", () => {
+vi.mock("../state/hooks.ts", () => {
   return {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     useFavorite: (_songId: null | string) => {

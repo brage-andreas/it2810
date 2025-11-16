@@ -1,6 +1,6 @@
 import { useDebounce } from "use-debounce";
 import { useEffect } from "react";
-import { Input } from "./catalyst-ui/Input";
+import { Input } from "./catalyst-ui/Input.tsx";
 
 interface Props {
   onChange: (search: string) => void;

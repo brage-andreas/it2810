@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { useDebounce } from "use-debounce";
 import { useQuery } from "urql";
-import { Combobox, ComboboxLabel, ComboboxOption } from "./catalyst-ui/Combobox";
-import { queries } from "../client/queries";
+import { Combobox, ComboboxLabel, ComboboxOption } from "./catalyst-ui/Combobox.tsx";
+import { queries } from "../client/queries.ts";
 
 interface ArtistOption {
   artistId: null | string;

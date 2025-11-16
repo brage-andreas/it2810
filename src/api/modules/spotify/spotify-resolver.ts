@@ -1,4 +1,4 @@
-import { type Resolvers } from "../../../types/resolvers.ts";
+import { type Resolvers } from "../../types/resolver-graphql-types.ts";
 import { SpotifyTrackUrlSchema } from "./spotify-types.ts";
 
 export const Query: Resolvers["Query"] = {

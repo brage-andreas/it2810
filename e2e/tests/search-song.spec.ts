@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { registerOrLogin } from "./utils/auth-utils";
-import { createSong } from "./utils/song-utils";
+import { registerOrLogin } from "./utils/auth-utils.ts";
+import { createSong } from "./utils/song-utils.ts";
 
 test("search song", async ({ page }) => {
   const songId = "70C4NyhjD5OZUMzvWZ3njJ";

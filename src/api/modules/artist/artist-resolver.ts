@@ -1,6 +1,6 @@
-import { getPageSchema } from "../../../types/pagination.ts";
-import { type Resolvers } from "../../../types/resolvers.ts";
+import { type Resolvers } from "../../types/resolver-graphql-types.ts";
 import { ArtistFilterInputSchema } from "./artist-types.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 import { ArtistIdSchema } from "../../types/id.ts";
 
 export const Query: Resolvers["Query"] = {

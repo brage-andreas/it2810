@@ -11,7 +11,7 @@ import {
   type UserWrite,
 } from "./user-types.ts";
 import { type SongId, SongIdSchema, type Username } from "../../types/id.ts";
-import { type AuthResponse, createAccessToken } from "../../auth.ts";
+import { type AuthResponse, createAccessToken } from "../../auth/index.ts";
 import { type SongRepository } from "../song/song-repository.ts";
 import { type UserRepository } from "./user-repository.ts";
 import { NotFoundError } from "../error.ts";

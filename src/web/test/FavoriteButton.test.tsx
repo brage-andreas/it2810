@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FavoriteButton } from "../components/FavoriteButton";
+import { FavoriteButton } from "../components/FavoriteButton.tsx";
 import "@testing-library/jest-dom/vitest";
 
 vi.mock("@tabler/icons-react", () => {
