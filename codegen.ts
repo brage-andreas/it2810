@@ -1,4 +1,5 @@
 import { type CodegenConfig } from "@graphql-codegen/cli";
+import { API_ORIGIN_URL } from "./src/api/env.ts";
 
 // https://the-guild.dev/graphql/codegen/docs/config-reference/codegen-config
 const config: CodegenConfig = {
@@ -30,7 +31,7 @@ const config: CodegenConfig = {
   },
   ignoreNoDocuments: true,
   schema: {
-    "http://localhost:4000/graphql": {
+    [`${API_ORIGIN_URL}/graphql`]: {
       headers: {
         "content-type": "application/json",
       },

@@ -22,7 +22,7 @@ export default tseslint.config([
   ]),
 
   {
-    files: ["**/*.{ts,tsx}", "codegen.ts", "playwright.config.ts"],
+    files: ["**/*.{ts,tsx}", "codegen.ts", "playwright.config.ts", "tsup.config.ts"],
 
     extends: [
       js.configs.recommended,

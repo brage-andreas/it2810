@@ -1,4 +1,4 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) {
@@ -6,20 +6,24 @@ function assert(condition: unknown, message: string): asserts condition {
   }
 }
 
+dotenv.config({ path: ".env" });
+
+// Use .env.production in prod
+if (process.env.NODE_ENV === "production") {
+  dotenv.config({ override: true, path: ".env.production" });
+}
+
 assert(process.env.SPOTIFY_CLIENT_ID, "Missing SPOTIFY_CLIENT_ID in environment variables.");
 assert(process.env.SPOTIFY_CLIENT_SECRET, "Missing SPOTIFY_CLIENT_SECRET in environment variables.");
 assert(process.env.JWT_SECRET, "Missing JWT_SECRET in environment variables.");
 assert(process.env.CLIENT_ORIGIN_URL, "Missing CLIENT_ORIGIN_URL in environment variables.");
+assert(process.env.VITE_API_ORIGIN_URL, "Missing VITE_API_ORIGIN_URL in environment variables.");
 
 const SPOTIFY_CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
 const SPOTIFY_CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
 const JWT_SECRET = process.env.JWT_SECRET.trim();
 const CLIENT_ORIGIN_URL = process.env.CLIENT_ORIGIN_URL;
+const API_ORIGIN_URL = process.env.VITE_API_ORIGIN_URL;
 
-export {
-  //
-  CLIENT_ORIGIN_URL,
-  JWT_SECRET,
-  SPOTIFY_CLIENT_ID,
-  SPOTIFY_CLIENT_SECRET,
-};
+// eslint-disable-next-line object-curly-newline
+export { API_ORIGIN_URL, CLIENT_ORIGIN_URL, JWT_SECRET, SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET };

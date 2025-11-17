@@ -2,6 +2,12 @@ import { relayPagination } from "@urql/exchange-graphcache/extras";
 import { cacheExchange } from "@urql/exchange-graphcache";
 import { createClient, fetchExchange } from "urql";
 
+const apiOriginUrl = import.meta.env.VITE_API_ORIGIN_URL;
+
+if (!apiOriginUrl) {
+  throw new Error("Missing VITE_API_ORIGIN_URL in environment variables.");
+}
+
 export const client = createClient({
   exchanges: [
     cacheExchange({
@@ -60,5 +66,5 @@ export const client = createClient({
       headers: { "Content-Type": "application/json" },
     };
   },
-  url: "http://localhost:4000/graphql",
+  url: `${apiOriginUrl}/graphql`,
 });

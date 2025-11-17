@@ -93,6 +93,66 @@ npm run dev:api
 npm run codegen # (You can safely stop the API server in terminal A after this is done)
 ```
 
+## Deploy to VM
+
+### Deploy api
+
+First you need the project opened on the VM:
+
+```bash
+## SSH into the VM
+ssh <username>@it2810-29.idi.ntnu.no
+
+# Clone the repository if you haven't already
+git clone https://git.ntnu.no/IT2810-H25/T29-Project-2.git
+
+cd T29-Project-2
+```
+
+Then, you can build and run the backend:
+
+```bash
+# Install dependencies
+npm install
+
+# If the project is already running on the VM, stop and delete the existing prosess first
+npm run vm:stop
+npm run vm:delete
+
+# Build and start the project
+npm run build:api
+npm run vm:start
+
+# The API should now be running at http://it2810-29.idi.ntnu.no:4000
+
+# To make sure the project starts on reboot, you can run:
+npm run vm:save
+```
+
+### Deploy frontend
+
+From your local machine
+
+```bash
+# Install dependencies
+npm install
+
+# Build the frontend
+npm run vite:build
+
+# Copy the frontend to a temp folder on the VM
+scp -r dist/web <username>@it2810-29.idi.ntnu.no:/tmp/
+
+# SSH into the VM
+ssh <username>@it2810-29.idi.ntnu.no
+
+## Delete existing frontend files and move new ones into place
+sudo rm -r /var/www/html/project2
+sudo mv /tmp/web /var/www/html/project2
+
+# The frontend should now be running at http://it2810-29.idi.ntnu.no/project2
+```
+
 ## Project structure
 
 Our project is separated into two main parts: `src/api` and `src/web`. This section will explain the purpose of them and where to find some important code.
