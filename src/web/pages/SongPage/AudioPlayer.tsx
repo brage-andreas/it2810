@@ -4,12 +4,14 @@ import { secondsToMinutes } from "date-fns";
 import { Input } from "@headlessui/react";
 import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
+import { cn } from "../../utils/cn.ts";
 
 interface AudioPlayerProps {
+  className?: string;
   src: string;
 }
 
-export default function AudioPlayer({ src }: AudioPlayerProps) {
+export default function AudioPlayer({ className, src }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -98,7 +100,10 @@ export default function AudioPlayer({ src }: AudioPlayerProps) {
   const totalMinutes = audioRef.current?.duration ? secondsToMinutes(totalSeconds) : 0;
 
   return (
-    <div className="flex flex-row items-center gap-3 bg-white/5 p-2 rounded-lg w-full max-w-md">
+    <div
+      aria-label="Audio player"
+      className={cn("flex flex-row items-center gap-3 bg-white/5 p-2 rounded-lg w-full max-w-md", className)}
+    >
       <Button
         aria-label="Play song preview"
         className="rounded-sm p-[calc(--spacing(2.5)-1px)] sm:p-[calc(--spacing(1.5)-1px)]"

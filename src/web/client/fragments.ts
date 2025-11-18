@@ -17,6 +17,8 @@ export const SongFragment = graphql(`
       imageUrl
       popularity
       genres
+      songCount
+      averageRating
     }
     reviewCount
   }

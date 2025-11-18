@@ -1,23 +1,19 @@
-import { IconArrowLeft, IconCalendarEventFilled, IconPlus, IconStarFilled } from "@tabler/icons-react";
-import { Button as UnstyledButton } from "@headlessui/react";
 import { Link, useParams } from "react-router-dom";
+import { IconPlus } from "@tabler/icons-react";
 import { useMutation, useQuery } from "urql";
-import { enGB } from "date-fns/locale";
-import { format } from "date-fns";
 import { useState } from "react";
-import { Text, TextLink } from "../../components/catalyst-ui/Text.tsx";
 import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
-import { FavoriteButton } from "../../components/FavoriteButton.tsx";
 import { getReviewColorScheme } from "../../utils/review-colors.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Button } from "../../components/catalyst-ui/Button.tsx";
+import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { CreateReviewModal } from "./CreateReviewModal.tsx";
 import { useSession } from "../../session/use-session.ts";
 import ReviewCard from "../../components/ReviewCard.tsx";
 import { mutations } from "../../client/mutations.ts";
 import { useFavorite } from "../../state/hooks.ts";
 import { queries } from "../../client/queries.ts";
-import AudioPlayer from "./AudioPlayer.tsx";
+import { SongBox } from "./SongBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
 function SongPage() {
@@ -69,78 +65,13 @@ function SongPage() {
 
   const colors = getReviewColorScheme(song.averageRating ?? null, reviews.length);
 
-  const released = format(song.releasedAt, "MMMM do yyyy", { locale: enGB });
-
   return (
-    <section className="flex flex-col gap-8">
-      <TextLink className="inline-flex items-center gap-2 text-sm dark:text-zinc-400 data-hover:text-white" to="/songs">
-        <IconArrowLeft size={16} /> Return to songs
-      </TextLink>
+    <div className="flex flex-col gap-8">
+      <article className="relative">
+        <div aria-hidden="true" className={cn("absolute inset-0 rounded-lg blur-lg", colors.bg)} />
 
-      <div
-        className={cn(
-          "bg-white/5 border border-white/10",
-          colors.bg,
-          "flex sm:flex-row flex-col p-4 gap-4 sm:gap-6 rounded-2xl"
-        )}
-      >
-        <img
-          alt={`Album cover for ${song.title}`}
-          className={cn("aspect-square object-cover rounded-md size-60")}
-          src={song.imageUrl}
-        />
-
-        <div className="flex flex-col gap-3">
-          <Heading className="text-2xl">{song.title}</Heading>
-
-          <div className="flex flex-row flex-wrap gap-3">
-            <Text className="text-base">Song by</Text>
-
-            {song.artists.map((artist) => {
-              return (
-                <Link className="group flex flex-row gap-2 items-center" key={artist.id} to={`/artist/${artist.id}`}>
-                  <img
-                    alt={`Artist picture of ${artist.name}`}
-                    className="h-6 w-6 rounded-full bg-zinc-500"
-                    src={artist.imageUrl}
-                  />
-                  <Text className="group-hover:text-white text-base">{artist.name}</Text>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className={cn("flex flex-row items-center gap-2", colors.dimmed)}>
-            <IconCalendarEventFilled className="text-zinc-400" size={16} />
-            <Text>Released {released}</Text>
-          </div>
-
-          {song.averageRating ? (
-            <div className="flex flex-row items-center gap-2">
-              <IconStarFilled className="text-amber-400" size={16} />
-              <Text className={colors.dimmed}>
-                <span className={colors.text}>{song.averageRating.toFixed(1)}</span> of 5 stars
-              </Text>
-            </div>
-          ) : (
-            <Text>No reviews yet</Text>
-          )}
-          {session.status === "authenticated" && (
-            <UnstyledButton
-              className="group flex flex-row w-fit p-1.5 -m-1.5 items-center gap-2 hover:cursor-pointer"
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
-              onClick={favorite.toggle}
-            >
-              <FavoriteButton className="p-0" isFavorite={favorite.isFavorite} size={16} span />
-              <Text className="group-hover:text-white">
-                {favorite.isFavorite ? "Remove from favorites" : "Add to favorites"}
-              </Text>
-            </UnstyledButton>
-          )}
-
-          {song.previewUrl && <AudioPlayer src={song.previewUrl} />}
-        </div>
-      </div>
+        <SongBox className="backdrop-blur-lg" colors={colors} favorite={favorite} session={session} song={song} />
+      </article>
 
       <CreateReviewModal
         createReview={createReview}
@@ -184,7 +115,7 @@ function SongPage() {
           <div ref={loaderRef} />
         </div>
       </section>
-    </section>
+    </div>
   );
 }
 

@@ -33,7 +33,11 @@ vi.mock("../client/queries.ts", () => {
   return {
     queries: {
       artist: (id: string) => {
-        return { id, query: "artist" };
+        return {
+          genres: [],
+          id,
+          query: "artist",
+        };
       },
       songs: () => {
         return { query: "songs" };
@@ -73,6 +77,7 @@ describe("ArtistPage", () => {
           {
             data: {
               artist: {
+                genres: [],
                 id: "123",
                 imageUrl: "http://img",
                 name: "Test Artist",
@@ -126,6 +131,7 @@ describe("ArtistPage", () => {
           {
             data: {
               artist: {
+                genres: [],
                 id: "123",
                 imageUrl: "http://img",
                 name: "Test Artist",

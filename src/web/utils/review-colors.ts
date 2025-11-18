@@ -92,3 +92,5 @@ export const getReviewColorScheme = (averageRating: null | number, reviewCount: 
   // averageRating < 1.6
   return ReviewColors.VeryNegative;
 };
+
+export type ReviewColorScheme = ReturnType<typeof getReviewColorScheme>;

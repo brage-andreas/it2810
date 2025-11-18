@@ -24,6 +24,8 @@ const songs = (filter: SongsQueryInput, page: Page) => {
             imageUrl
             popularity
             genres
+            songCount
+            averageRating
           }
           previewUrl
           imageUrl
@@ -60,6 +62,8 @@ const song = (songId: Song["id"]) => {
           imageUrl
           popularity
           genres
+          songCount
+          averageRating
         }
         previewUrl
         imageUrl

@@ -1,11 +1,12 @@
-import { IconArrowLeft } from "@tabler/icons-react";
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { useQuery } from "urql";
-import { Text, TextLink } from "../../components/catalyst-ui/Text.tsx";
+import { getReviewColorScheme } from "../../utils/review-colors.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
+import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { SongList } from "../../components/SongList.tsx";
 import { queries } from "../../client/queries.ts";
+import { ArtistBox } from "./ArtistBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
 function ArtistPage() {
@@ -36,41 +37,38 @@ function ArtistPage() {
     return <Text>Error loading artist: {artistError.message}</Text>;
   }
 
-  if (artist != null) {
-    return (
-      <section className="flex flex-col gap-8">
-        <TextLink
-          className="inline-flex items-center gap-2 text-sm dark:text-zinc-400 data-hover:text-white"
-          to="/songs"
-        >
-          <IconArrowLeft size={16} /> Return to songs
-        </TextLink>
-        <div className={cn("flex sm:flex-row flex-col gap-4 sm:gap-6 rounded-2xl items-center")}>
-          <img
-            alt={`Image of ${artist.name}`}
-            className={cn("aspect-square object-cover rounded-md size-32")}
-            src={artist.imageUrl}
-          />
-
-          <Heading className="text-6xl">{artist.name}</Heading>
-        </div>
-
-        <div className="flex flex-col gap-4">
-          <Heading className="text-xl dark:text-zinc-400">Discography</Heading>
-          <SongList
-            error={songsError}
-            fetching={songsFetching}
-            hasNextPage={hasNextPage}
-            initialFetching={songsFetching && songsData === undefined}
-            onLoadMore={() => {
-              return setCursor(endCursor);
-            }}
-            songs={songs ?? []}
-          />
-        </div>
-      </section>
-    );
+  if (artist == null) {
+    return <Text>Artist not found.</Text>;
   }
+
+  const colors = getReviewColorScheme(artist.averageRating ?? null, 999);
+
+  return (
+    <div className="flex flex-col gap-8">
+      <article className="relative">
+        <div aria-hidden="true" className={cn("absolute inset-0 rounded-lg blur-lg", colors.bg)} />
+
+        <ArtistBox artist={artist} className="backdrop-blur-lg" colors={colors} />
+      </article>
+
+      <section className="flex flex-col gap-4">
+        <Heading className="text-xl dark:text-zinc-400" level={2}>
+          Discography
+        </Heading>
+
+        <SongList
+          error={songsError}
+          fetching={songsFetching}
+          hasNextPage={hasNextPage}
+          initialFetching={songsFetching && songsData === undefined}
+          onLoadMore={() => {
+            return setCursor(endCursor);
+          }}
+          songs={songs ?? []}
+        />
+      </section>
+    </div>
+  );
 }
 
 export default ArtistPage;

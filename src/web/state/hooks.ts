@@ -11,6 +11,8 @@ export const useAppDispatch = () => {
 
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
 
+export type Favorite = ReturnType<typeof useFavorite>;
+
 export function useFavorite(songId: null | string) {
   const dispatch = useAppDispatch();
 
