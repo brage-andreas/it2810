@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
 import { SessionProvider } from "./session/SessionProvider.tsx";
 import "./index.css";
+import { StarField } from "./components/StarField.tsx";
 import { persistor, store } from "./state/store.ts";
 import { client } from "./client/client.ts";
 import App from "./App.tsx";
@@ -26,6 +27,10 @@ createRoot(element).render(
               <div aria-hidden className="animate-bg-layer backdrop-blur-3xl">
                 <div aria-hidden className="bg-blob bg-blob-a" />
                 <div aria-hidden className="bg-blob bg-blob-b" />
+                <div aria-hidden className="bg-blob bg-blob-c" />
+                <div aria-hidden className="bg-blob bg-blob-d" />
+
+                <StarField className="opacity-2" />
               </div>
 
               <main className="min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">
