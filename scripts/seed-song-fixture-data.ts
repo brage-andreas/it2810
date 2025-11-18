@@ -1,5 +1,6 @@
 import { SpotifyApi } from "@spotify/web-api-ts-sdk";
 import fs from "node:fs/promises";
+import z from "zod";
 import { mapSpotifyTrackToSong } from "../src/api/modules/spotify/spotify-service.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../src/api/env.ts";
 import { type Song } from "../src/api/modules/song/song-types.ts";
@@ -15,6 +16,8 @@ const songs: Array<Song> = [];
 
 let offset = 0;
 let result;
+
+console.log(`Seeding songs from Spotify playlist ${PLAYLIST_ID}...\n`);
 
 do {
   // https://developer.spotify.com/documentation/web-api/reference/get-playlists-tracks
@@ -43,6 +46,25 @@ do {
         })
       );
     });
+
+    process.stdout.write(`Seeding song: ${item.track.name}...  `);
+
+    // This is extremely crude, but this is a script to seed data. This will not be run often or in production.
+    if (!item.track.preview_url) {
+      process.stdout.write("Missing preview, fetching...  ");
+      const res = await fetch(`https://open.spotify.com/embed/track/${item.track.id}`);
+      const text = await res.text();
+
+      const previewMatch = /"audioPreview":\s*{\s*"url":\s*"(.+?)"\s*},?/.exec(text);
+
+      if (previewMatch) {
+        const unsafePreviewUrl = previewMatch[1].replaceAll(String.raw`\u0026`, "&");
+
+        item.track.preview_url = z.url().parse(unsafePreviewUrl);
+      }
+    }
+
+    console.log("Done.");
 
     songs.push(mapSpotifyTrackToSong(item.track, uniqueItemArtists));
   }
