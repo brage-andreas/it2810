@@ -3,6 +3,20 @@ import { ArtistFilterInputSchema } from "./artist-types.ts";
 import { getPageSchema } from "../../types/pagination.ts";
 import { ArtistIdSchema } from "../../types/id.ts";
 
+export const Artist: Resolvers["Artist"] = {
+  averageRating: async (parent, _, ctx) => {
+    const averageRating = await ctx.service.artist.averageRatingByArtistId(parent.id);
+
+    return averageRating;
+  },
+
+  songCount: async (parent, _, ctx) => {
+    const count = await ctx.service.song.countByArtistId(parent.id);
+
+    return count;
+  },
+};
+
 export const Query: Resolvers["Query"] = {
   artist: async (_, { id }, ctx) => {
     const artistId = ArtistIdSchema.parse(id);

@@ -1,9 +1,10 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
 import { type Review, type ReviewFilter, type ReviewPage, ReviewSchema, type ReviewWrite } from "./review-types.ts";
-import { type ReviewId, type SongId, type Username } from "../../types/id.ts";
+import { type ReviewId, type SongId, SongIdSchema, type Username } from "../../types/id.ts";
 
 export interface ReviewRepository {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
+  countsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, number>>;
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
@@ -25,6 +26,30 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       });
 
       return result._avg.rating ?? null;
+    },
+
+    countsBySongIds: async (songIds) => {
+      const result = new Map<SongId, number>();
+
+      const reviews = await prisma.review.groupBy({
+        _count: {
+          songId: true,
+        },
+        by: ["songId"],
+        where: {
+          songId: {
+            in: songIds,
+          },
+        },
+      });
+
+      for (const review of reviews) {
+        const songId = SongIdSchema.parse(review.songId);
+
+        result.set(songId, review._count.songId);
+      }
+
+      return result;
     },
 
     create: async (songId, username, data, createdAt) => {

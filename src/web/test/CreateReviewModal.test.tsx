@@ -18,6 +18,7 @@ const mockSong: Song = {
   imageUrl: "https://example.com/thumbnail.jpg",
   popularity: 50,
   releasedAt: "2023-01-01",
+  reviewCount: 0,
   reviews: [],
   title: "Test Song",
 };

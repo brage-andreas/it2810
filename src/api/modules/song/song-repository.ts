@@ -1,9 +1,10 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
 import { type Song, type SongFilter, type SongPage, SongSchema, type SongWrite } from "./song-types.ts";
-import { type SongId, SongIdSchema, type Username } from "../../types/id.ts";
+import { type ArtistId, type SongId, SongIdSchema, type Username } from "../../types/id.ts";
 import { type ArtistWrite } from "../artist/artist-types.ts";
 
 export interface SongRepository {
+  countByArtistId: (artistId: ArtistId) => Promise<number>;
   create: (songId: SongId, artists: Array<ArtistWrite>, data: SongWrite) => Promise<Song>;
   findById: (songId: SongId) => Promise<null | Song>;
   findFavoriteIdsByUsername: (username: Username) => Promise<Array<SongId>>;
@@ -52,6 +53,16 @@ function parseSong(song: SongWithIncludes): Song {
 
 export const getSongRepository = (prisma: PrismaClient): SongRepository => {
   return {
+    countByArtistId: async (artistId) => {
+      const count = await prisma.songArtist.count({
+        where: {
+          artistId,
+        },
+      });
+
+      return count;
+    },
+
     create: async (id, artists, data) => {
       const uniqueGenres = [
         ...new Set(

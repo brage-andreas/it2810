@@ -5,6 +5,7 @@ import { type Review } from "./review-types.ts";
 
 export interface ReviewLoader {
   averageRatingBySongId: DataLoader<SongId, null | number>;
+  reviewCountBySongId: DataLoader<SongId, number>;
   reviewsBySongId: DataLoader<SongId, Array<Review>>;
   reviewsByUsername: DataLoader<Username, Array<Review>>;
 }
@@ -23,6 +24,16 @@ export function getReviewLoader(reviewService: ReviewService): ReviewLoader {
       });
 
       return reviews;
+    }),
+
+    reviewCountBySongId: new DataLoader(async (songIds) => {
+      const map = await reviewService.countsBySongIds(songIds as Mutable<typeof songIds>);
+
+      const counts = songIds.map((id) => {
+        return map.get(id) ?? 0;
+      });
+
+      return counts;
     }),
 
     reviewsBySongId: new DataLoader(async (songIds) => {

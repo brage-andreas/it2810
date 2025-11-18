@@ -18,21 +18,7 @@ export const SongFragment = graphql(`
       popularity
       genres
     }
-    reviews {
-      id
-      createdAt
-      rating
-      text
-      user {
-        username
-        displayName
-        avatarUri
-        createdAt
-      }
-      song {
-        id
-      }
-    }
+    reviewCount
   }
 `);
 
@@ -57,6 +43,7 @@ export const ReviewFragment = graphql(`
       popularity
       releasedAt
       averageRating
+      reviewCount
     }
     user {
       username

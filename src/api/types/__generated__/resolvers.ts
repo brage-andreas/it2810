@@ -24,12 +24,14 @@ export type Scalars = {
 
 export type Artist = {
   __typename?: 'Artist';
+  averageRating?: Maybe<Scalars['Float']['output']>;
   createdAt: Scalars['String']['output'];
   genres: Array<Scalars['String']['output']>;
   id: Scalars['String']['output'];
   imageUrl: Scalars['String']['output'];
   name: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];
+  songCount: Scalars['Int']['output'];
 };
 
 export type ArtistConnection = {
@@ -241,6 +243,7 @@ export type Song = Track & {
   popularity: Scalars['Int']['output'];
   previewUrl?: Maybe<Scalars['String']['output']>;
   releasedAt: Scalars['String']['output'];
+  reviewCount: Scalars['Int']['output'];
   reviews: Array<Review>;
   title: Scalars['String']['output'];
 };
@@ -460,12 +463,14 @@ export type ResolversParentTypes = {
 };
 
 export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Artist'] = ResolversParentTypes['Artist']> = {
+  averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  songCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 };
 
 export type ArtistConnectionResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['ArtistConnection'] = ResolversParentTypes['ArtistConnection']> = {
@@ -536,6 +541,7 @@ export type SongResolvers<ContextType = Ctx, ParentType extends ResolversParentT
   popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   previewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   releasedAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  reviewCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   reviews?: Resolver<Array<ResolversTypes['Review']>, ParentType, ContextType>;
   title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;

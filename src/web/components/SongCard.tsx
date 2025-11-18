@@ -18,7 +18,7 @@ export const SongCard = ({ className, song }: SongCardProps) => {
   const favorite = useFavorite(song.id);
   const session = useSession();
 
-  const colorScheme = getReviewColorScheme(song.averageRating ?? null, song.reviews.length);
+  const colorScheme = getReviewColorScheme(song.averageRating ?? null, song.reviewCount);
 
   return (
     <section
@@ -70,10 +70,10 @@ export const SongCard = ({ className, song }: SongCardProps) => {
               {song.averageRating == null ? "No rating" : song.averageRating.toFixed(1)}
             </Text>
 
-            {song.reviews.length > 0 && (
+            {song.reviewCount > 0 && (
               <Text className={cn("text-xs text-nowrap", colorScheme.dimmed)}>
-                ({song.reviews.length}
-                <span className="max-[400px]:hidden"> review{song.reviews.length === 1 ? "" : "s"}</span>)
+                ({song.reviewCount}
+                <span className="max-[400px]:hidden"> review{song.reviewCount === 1 ? "" : "s"}</span>)
               </Text>
             )}
           </div>

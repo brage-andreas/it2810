@@ -1,4 +1,4 @@
-import { SongFilterInputSchema, SongInputSchema, SongSchema } from "./song-types.ts";
+import { SongFilterInputSchema, SongInputSchema } from "./song-types.ts";
 import { type Resolvers } from "../../types/resolver-graphql-types.ts";
 import { SongIdSchema, type Username } from "../../types/id.ts";
 import { getPageSchema } from "../../types/pagination.ts";
@@ -6,15 +6,15 @@ import { UnauthorizedError } from "../error.ts";
 
 export const Song: Resolvers["Song"] = {
   averageRating: async (song, _args, ctx) => {
-    const { id: songId } = SongSchema.parse(song);
+    return await ctx.loader.review.averageRatingBySongId.load(song.id);
+  },
 
-    return await ctx.loader.review.averageRatingBySongId.load(songId);
+  reviewCount: async (song, _args, ctx) => {
+    return await ctx.loader.review.reviewCountBySongId.load(song.id);
   },
 
   reviews: async (song, _args, ctx) => {
-    const { id: songId } = SongSchema.parse(song);
-
-    return await ctx.loader.review.reviewsBySongId.load(songId);
+    return await ctx.loader.review.reviewsBySongId.load(song.id);
   },
 };
 

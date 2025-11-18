@@ -1,10 +1,11 @@
 import { type Song, type SongFilter, type SongPage, type SongWrite } from "./song-types.ts";
-import { type SongId, type Username } from "../../types/id.ts";
+import { type ArtistId, type SongId, type Username } from "../../types/id.ts";
 import { type ArtistWrite } from "../artist/artist-types.ts";
 import { type SongRepository } from "./song-repository.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface SongService {
+  countByArtistId: (artistId: ArtistId) => Promise<number>;
   create: (songId: SongId, artists: Array<ArtistWrite>, data: SongWrite) => Promise<Song>;
   findFavoriteIdsByUsername: (username: Username) => Promise<Array<SongId>>;
   findMany: (filter: SongFilter, page: SongPage) => Promise<Array<Song>>;
@@ -13,6 +14,12 @@ export interface SongService {
 
 export const getSongService = (songRepository: SongRepository): SongService => {
   return {
+    countByArtistId: async (artistId) => {
+      const count = await songRepository.countByArtistId(artistId);
+
+      return count;
+    },
+
     create: async (songId, artists, data) => {
       const exists = await songRepository.findById(songId);
 

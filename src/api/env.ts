@@ -6,11 +6,15 @@ function assert(condition: unknown, message: string): asserts condition {
   }
 }
 
-dotenv.config({ path: ".env" });
+dotenv.config({ path: ".env", quiet: true });
 
 // Use .env.production in prod
 if (process.env.NODE_ENV === "production") {
-  dotenv.config({ override: true, path: ".env.production" });
+  dotenv.config({
+    override: true,
+    path: ".env.production",
+    quiet: true,
+  });
 }
 
 assert(process.env.SPOTIFY_CLIENT_ID, "Missing SPOTIFY_CLIENT_ID in environment variables.");

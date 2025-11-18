@@ -30,29 +30,8 @@ const songs = (filter: SongsQueryInput, page: Page) => {
           title
           popularity
           releasedAt
-          reviews {
-            id
-            createdAt
-            song {
-              id
-              createdAt
-              previewUrl
-              imageUrl
-              title
-              popularity
-              releasedAt
-              averageRating
-            }
-            user {
-              username
-              displayName
-              avatarUri
-              createdAt
-            }
-            rating
-            text
-          }
           averageRating
+          reviewCount
         }
         pageInfo {
           endCursor
@@ -88,6 +67,7 @@ const song = (songId: Song["id"]) => {
         popularity
         releasedAt
         averageRating
+        reviewCount
       }
     }
   `);
@@ -137,6 +117,8 @@ const artist = (artistId: Artist["id"]) => {
         imageUrl
         popularity
         genres
+        songCount
+        averageRating
       }
     }
   `);
@@ -158,6 +140,8 @@ const artists = (filter: ArtistsQueryInput, page: Page) => {
           imageUrl
           popularity
           genres
+          songCount
+          averageRating
         }
         pageInfo {
           hasNextPage
@@ -234,6 +218,7 @@ const reviews = (filter: ReviewsQueryInput, page: Page) => {
             popularity
             releasedAt
             averageRating
+            reviewCount
           }
           user {
             username

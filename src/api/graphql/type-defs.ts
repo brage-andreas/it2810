@@ -27,6 +27,9 @@ export const typeDefs = `#graphql
     imageUrl: String!
     popularity: Int!
     genres: [String!]!
+
+    songCount: Int!
+    averageRating: Float
   }
 
   type BaseSong implements Track {
@@ -51,6 +54,7 @@ export const typeDefs = `#graphql
     popularity: Int!
 
     reviews: [Review!]!
+    reviewCount: Int!
     averageRating: Float
   }
 

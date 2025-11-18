@@ -48,6 +48,7 @@ model SongArtist {
     artist   Artist @relation(fields: [artistId], references: [id])
 
     @@id([songId, artistId])
+    @@index([artistId], name: "idx_song_artist_artist_id")
     @@map("song_artist")
 }
 
@@ -89,7 +90,8 @@ model Review {
     username String @map("username")
     user     User   @relation(fields: [username], references: [username])
 
-    @@unique([songId, username])
+    @@unique([songId, username], name: "uq_review_song_username")
+    @@index([username], name: "idx_review_username")
     @@map("review")
 }
 

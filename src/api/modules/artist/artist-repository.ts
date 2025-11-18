@@ -1,4 +1,5 @@
 import { type Prisma, type PrismaClient } from "@prisma/client";
+import z from "zod";
 import { type Artist, type ArtistFilter, type ArtistPage, ArtistSchema } from "./artist-types.ts";
 import { type ArtistId } from "../../types/id.ts";
 
@@ -11,6 +12,7 @@ const ARTIST_INCLUDES = {
 } satisfies Prisma.ArtistInclude;
 
 export interface ArtistRepository {
+  averageRatingByArtistId: (artistId: ArtistId) => Promise<null | number>;
   findById: (artistId: ArtistId) => Promise<Artist | null>;
   findMany: (filter: ArtistFilter, page: ArtistPage) => Promise<Array<Artist>>;
 }
@@ -29,6 +31,25 @@ function parseArtist(artist: ArtistWithIncludes): Artist {
 
 export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
   return {
+    averageRatingByArtistId: async (artistId) => {
+      const result = await prisma.review.aggregate({
+        _avg: {
+          rating: true,
+        },
+        where: {
+          song: {
+            songArtist: {
+              some: {
+                artistId,
+              },
+            },
+          },
+        },
+      });
+
+      return z.number().nullable().parse(result._avg.rating);
+    },
+
     findById: async (id) => {
       const artist = await prisma.artist.findUnique({
         include: ARTIST_INCLUDES,

@@ -31,6 +31,7 @@ describe("ReviewCard", () => {
               popularity: 20,
               previewUrl: null,
               releasedAt: new Date().toISOString(),
+              reviewCount: 1,
               title: "",
             },
             text: "Great song!",

@@ -71,7 +71,7 @@ describe("SongCard", () => {
                   imageUrl: "https://example.com/thumbnail.jpg",
                   popularity: 50,
                   releasedAt: "2023-01-01",
-                  reviews: [],
+                  reviewCount: 0,
                   title: "Test Song",
                 }}
               />
@@ -116,23 +116,7 @@ describe("SongCard", () => {
                   imageUrl: "https://example.com/thumbnail.jpg",
                   popularity: 20,
                   releasedAt: "2023-01-01",
-                  reviews: [
-                    {
-                      createdAt: new Date().toISOString(),
-                      id: "1",
-                      rating: 5,
-                      song: {
-                        id: "123",
-                      },
-                      text: "Great song!",
-                      user: {
-                        avatarUri: "",
-                        createdAt: new Date().toISOString(),
-                        displayName: "Test User",
-                        username: "testuser",
-                      },
-                    },
-                  ],
+                  reviewCount: 1,
                   title: "Test Song 2",
                 }}
               />
@@ -165,38 +149,7 @@ describe("SongCard", () => {
                   imageUrl: "https://example.com/thumbnail.jpg",
                   popularity: 30,
                   releasedAt: "2023-01-01",
-                  reviews: [
-                    {
-                      createdAt: new Date().toISOString(),
-                      id: "1",
-                      rating: 4,
-                      song: {
-                        id: "123",
-                      },
-                      text: "Good song!",
-                      user: {
-                        avatarUri: "",
-                        createdAt: new Date().toISOString(),
-                        displayName: "Test User",
-                        username: "testuser",
-                      },
-                    },
-                    {
-                      createdAt: new Date().toISOString(),
-                      id: "2",
-                      rating: 4,
-                      song: {
-                        id: "123",
-                      },
-                      text: "Nice beat!",
-                      user: {
-                        avatarUri: "",
-                        createdAt: new Date().toISOString(),
-                        displayName: "Test User",
-                        username: "testuser",
-                      },
-                    },
-                  ],
+                  reviewCount: 3,
                   title: "Test Song 3",
                 }}
               />
