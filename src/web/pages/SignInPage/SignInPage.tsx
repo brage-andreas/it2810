@@ -11,8 +11,8 @@ import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { useSession } from "../../session/use-session.ts";
 
 const formSchema = z.object({
-  password: z.string(),
-  username: z.string().trim(),
+  password: z.string().min(1, "Password is required"),
+  username: z.string().trim().min(1, "Username is required"),
 });
 
 type FormResult = z.output<typeof formSchema>;
@@ -33,9 +33,11 @@ export default function SignInPage() {
   }, [session.status, navigate]);
 
   const onSubmit = async (data: FormResult) => {
-    await session.login(data.username, data.password);
-
-    form.reset();
+    try {
+      await session.login(data.username, data.password);
+    } catch {
+      form.setError("password", { message: "Username or password is incorrect" });
+    }
   };
 
   return (
