@@ -46,24 +46,33 @@ function UserPage() {
 
   if (user != null) {
     return (
-      <section className="flex flex-col gap-8">
+      <div className="flex flex-col gap-8">
         <div className="flex flex-row gap-4 items-center">
           <img
             alt={`User avatar for ${user.username}`}
             className="size-16 rounded-full bg-zinc-500"
             src={user.avatarUri}
           />
-          <Heading className="text-4xl">{user.displayName}</Heading>
+          <div className="flex flex-col gap-1 min-w-0">
+            <Heading className="text-2xl font-lacquer truncate" level={1}>
+              {user.displayName}
+            </Heading>
+            <Text className="truncate">@{user.username}</Text>
+          </div>
         </div>
 
-        <Heading className=" dark:text-zinc-400">Reviews</Heading>
-        <div className="flex flex-col gap-10">
-          {reviews.map((review) => {
-            return <ReviewCard displaySong={true} key={review.id} review={review} />;
-          })}
-          <div ref={loaderRef} />
-        </div>
-      </section>
+        <section className="flex flex-col gap-4">
+          <Heading className="dark:text-zinc-400" level={2}>
+            Reviews
+          </Heading>
+          <div className="flex flex-col gap-4">
+            {reviews.map((review) => {
+              return <ReviewCard displaySong={true} key={review.id} review={review} />;
+            })}
+            <div ref={loaderRef} />
+          </div>
+        </section>
+      </div>
     );
   }
 }

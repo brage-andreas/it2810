@@ -12,16 +12,11 @@ const GENRE_DISPLAY_LIMIT = 5;
 export function ArtistBox(props: { artist: Artist; className?: string; colors: ReviewColorScheme }) {
   const { artist, className, colors } = props;
 
-  const genres = artist.genres.length > 0 ? artist.genres : ["No genres available"];
+  const genresToDisplay = artist.genres.slice(0, GENRE_DISPLAY_LIMIT);
+  const moreGenres = artist.genres.length > GENRE_DISPLAY_LIMIT ? artist.genres.length - GENRE_DISPLAY_LIMIT : 0;
 
   return (
-    <section
-      className={cn(
-        "flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl p-3",
-        "bg-white/5 border border-white/10",
-        className
-      )}
-    >
+    <section className={cn("flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl p-3", className)}>
       <img
         alt={`Image of ${artist.name}`}
         className={cn("aspect-square object-cover rounded-md size-48")}
@@ -37,7 +32,7 @@ export function ArtistBox(props: { artist: Artist; className?: string; colors: R
           <Badge aria-label="Type" className="w-fit">
             <IconMicrophone2 className="text-zinc-400" size={14} /> Artist
           </Badge>
-          {genres.slice(0, GENRE_DISPLAY_LIMIT).map((genre, index) => {
+          {genresToDisplay.map((genre, index) => {
             return (
               <Badge aria-label="Artist genre" key={`${genre}-${index}`}>
                 <IconCategory2 className="text-zinc-400" size={14} />
@@ -45,7 +40,7 @@ export function ArtistBox(props: { artist: Artist; className?: string; colors: R
               </Badge>
             );
           })}
-          {genres.length > GENRE_DISPLAY_LIMIT && <Badge>+{genres.length - GENRE_DISPLAY_LIMIT} more</Badge>}
+          {moreGenres > 0 && <Badge>+{moreGenres} more</Badge>}
         </div>
 
         <div className="flex flex-row items-center gap-2">

@@ -183,7 +183,7 @@ function SignedInButtons(props: { session: SessionContextValue }) {
             src={avatarUri}
           />
           <div className="flex flex-col col-start-2 row-start-1">
-            <Text>{displayName}</Text>
+            <Text className="font-lacquer">{displayName}</Text>
             <Text className="text-xs">{username}</Text>
           </div>
 

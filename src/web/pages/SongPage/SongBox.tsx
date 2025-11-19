@@ -28,13 +28,7 @@ export function SongBox(props: {
   const popularityLabel = getSongPopularityLabel(song.popularity);
 
   return (
-    <section
-      className={cn(
-        "flex sm:flex-row flex-col p-3 gap-4 sm:gap-6 rounded-2xl",
-        "bg-white/5 border border-white/10",
-        className
-      )}
-    >
+    <section className={cn("flex sm:flex-row flex-col p-3 gap-4 sm:gap-6 rounded-2xl", className)}>
       <img
         alt={`Album cover for ${song.title}`}
         className={cn("aspect-square object-cover rounded-md size-68")}

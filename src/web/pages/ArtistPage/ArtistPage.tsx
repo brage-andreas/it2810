@@ -6,6 +6,7 @@ import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { SongList } from "../../components/SongList.tsx";
 import { queries } from "../../client/queries.ts";
+import { Glow } from "../../components/Glow.tsx";
 import { ArtistBox } from "./ArtistBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
@@ -45,11 +46,9 @@ function ArtistPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <article className="relative">
-        <div aria-hidden="true" className={cn("absolute inset-0 rounded-lg blur-lg", colors.bg)} />
-
-        <ArtistBox artist={artist} className="backdrop-blur-lg" colors={colors} />
-      </article>
+      <Glow as="article" backgroundClassName={cn(colors.bg)} rounding="rounded-2xl" withBorder>
+        <ArtistBox artist={artist} colors={colors} />
+      </Glow>
 
       <section className="flex flex-col gap-4">
         <Heading className="text-xl dark:text-zinc-400" level={2}>

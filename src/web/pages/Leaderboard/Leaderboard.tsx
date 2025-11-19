@@ -7,6 +7,7 @@ import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Link } from "../../components/catalyst-ui/Link.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { queries } from "../../client/queries.ts";
+import { Glow } from "../../components/Glow.tsx";
 import { cn } from "../../utils/cn.ts";
 
 export function LeaderboardPage() {
@@ -106,7 +107,7 @@ const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
     );
 
     const contentBig = (
-      <div className="max-sm:hidden relative flex flex-row items-center gap-6 px-4 py-2 rounded-lg backdrop-blur-lg border border-white/10">
+      <div className="max-sm:hidden relative flex flex-row items-center gap-6 px-4 py-2 rounded-lg">
         <Icon
           className={cn(
             "text-amber-400",
@@ -125,7 +126,7 @@ const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
     );
 
     const contentSmall = (
-      <div className="sm:hidden relative flex flex-row items-center gap-3 px-4 py-2 rounded-lg backdrop-blur-lg border border-white/10">
+      <div className="sm:hidden relative flex flex-row items-center gap-3 px-4 py-2 rounded-lg">
         <Icon
           className={cn(
             "text-amber-400",
@@ -148,20 +149,19 @@ const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
     );
 
     return (
-      <article className="relative" key={user.username}>
-        <div
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0 rounded-lg blur-lg",
-            firstPlace && "bg-amber-200/20",
-            secondPlace && "bg-amber-200/15",
-            thirdPlace && "bg-amber-200/10"
-          )}
-        />
-
+      <Glow
+        as="article"
+        backgroundClassName={cn(
+          firstPlace && "bg-amber-200/20",
+          secondPlace && "bg-amber-200/15",
+          thirdPlace && "bg-amber-200/10"
+        )}
+        key={user.username}
+        withBorder
+      >
         {contentBig}
         {contentSmall}
-      </article>
+      </Glow>
     );
   });
 };

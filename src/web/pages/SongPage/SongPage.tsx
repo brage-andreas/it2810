@@ -13,6 +13,7 @@ import ReviewCard from "../../components/ReviewCard.tsx";
 import { mutations } from "../../client/mutations.ts";
 import { useFavorite } from "../../state/hooks.ts";
 import { queries } from "../../client/queries.ts";
+import { Glow } from "../../components/Glow.tsx";
 import { SongBox } from "./SongBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
@@ -67,11 +68,9 @@ function SongPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <article className="relative">
-        <div aria-hidden="true" className={cn("absolute inset-0 rounded-lg blur-lg", colors.bg)} />
-
-        <SongBox className="backdrop-blur-lg" colors={colors} favorite={favorite} session={session} song={song} />
-      </article>
+      <Glow as="article" backgroundClassName={cn(colors.bg)} rounding="rounded-2xl" withBorder>
+        <SongBox colors={colors} favorite={favorite} session={session} song={song} />
+      </Glow>
 
       <CreateReviewModal
         createReview={createReview}
