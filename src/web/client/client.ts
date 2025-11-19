@@ -15,6 +15,9 @@ export const client = createClient({
         User: (data) => {
           return data.username?.toString() ?? null;
         },
+        UserWithFavorites: (data) => {
+          return data.username?.toString() ?? null;
+        },
       },
       resolvers: {
         Query: {
