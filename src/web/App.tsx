@@ -1,8 +1,9 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import ArtistListPage from "./pages/ArtistListPage/ArtistListPage.tsx";
 import { LeaderboardPage } from "./pages/Leaderboard/Leaderboard.tsx";
-import SongListPage from "./pages/SongListPage/SongListPage.tsx";
 import RegisterPage from "./pages/RegisterPage/RegisterPage.tsx";
+import SongListPage from "./pages/SongListPage/SongListPage.tsx";
 import ArtistPage from "./pages/ArtistPage/ArtistPage.tsx";
 import SignInPage from "./pages/SignInPage/SignInPage.tsx";
 import { Text } from "./components/catalyst-ui/Text.tsx";
@@ -14,6 +15,8 @@ import Navbar from "./components/Navbar.tsx";
 function App() {
   return (
     <BrowserRouter basename="/project2/">
+      <ScrollToTop />
+
       <Navbar />
 
       <Routes>
@@ -39,5 +42,15 @@ function App() {
     </BrowserRouter>
   );
 }
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 export default App;
