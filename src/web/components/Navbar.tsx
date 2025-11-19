@@ -5,6 +5,7 @@ import {
   IconLoader2,
   IconLogin,
   IconLogout2,
+  IconMenu2,
   IconMicrophone2,
   IconMusic,
   IconUser,
@@ -28,6 +29,29 @@ import { Text } from "./catalyst-ui/Text.tsx";
 import { cn } from "../utils/cn.ts";
 
 const SCROLL_PIXEL_THRESHOLD = 10;
+
+const navigationItems = [
+  {
+    icon: IconHome,
+    name: "Home",
+    to: "/",
+  },
+  {
+    icon: IconMusic,
+    name: "Songs",
+    to: "/songs",
+  },
+  {
+    icon: IconMicrophone2,
+    name: "Artists",
+    to: "/artists",
+  },
+  {
+    icon: IconLaurelWreathFilled,
+    name: "Leaderboard",
+    to: "/leaderboard",
+  },
+] as const;
 
 export default function Navbar() {
   const session = useSession();
@@ -57,47 +81,65 @@ export default function Navbar() {
       <Link aria-label="Home" className="flex flex-row gap-4 items-center" to="/">
         <img
           alt="R☆YS Logo"
-          className={cn("w-12 h-12 rounded-md", scrolled && "drop-shadow-md")}
+          className={cn("size-10 md:size-12 rounded-md", scrolled && "drop-shadow-md")}
           src="/project2/rays.png"
         />
       </Link>
 
-      <NavbarItem aria-label="Songs" current={pathname === "/"} to="/">
-        <IconHome size="1.25rem" />
-        <span className="max-sm:hidden">Home</span>
-      </NavbarItem>
-      <NavbarItem aria-label="Songs" current={pathname === "/songs"} to="/songs">
-        <IconMusic size="1.25rem" />
-        <span className="max-sm:hidden">Songs</span>
-      </NavbarItem>
-
-      <NavbarItem aria-label="Artists" current={pathname === "/artists"} to="/artists">
-        <IconMicrophone2 size="1.25rem" />
-        <span className="max-sm:hidden">Artists</span>
-      </NavbarItem>
-
-      <NavbarItem aria-label="Sign in" current={pathname === "/leaderboard"} to="/leaderboard">
-        <IconLaurelWreathFilled size="1.25rem" />
-        <span className="max-sm:hidden">Leaderboard</span>
-      </NavbarItem>
+      <NavbarSection className="max-[30rem]:hidden">
+        {navigationItems.map(({ icon: Icon, name, to }) => {
+          return (
+            <NavbarItem aria-label={name} current={pathname === to} key={name} to={to}>
+              <Icon size="1.25rem" />
+              <span className="max-[50rem]:hidden">{name}</span>
+            </NavbarItem>
+          );
+        })}
+      </NavbarSection>
 
       <NavbarSpacer />
 
       {session.status === "unauthenticated" && <NotSignedInButtons pathname={pathname} />}
-      {session.status === "authenticated" && (
-        <SignedInButtons
-          onLogout={() => {
-            void session.logout();
-          }}
-          session={session}
-        />
-      )}
+      {session.status === "authenticated" && <SignedInButtons session={session} />}
       {session.status === "loading" && (
         <Text>
           <IconLoader2 className="animate-spin" size="1.5rem" />
         </Text>
       )}
+
+      <NavbarSection className="min-[30rem]:hidden">
+        <MobileDropdown />
+      </NavbarSection>
     </NavbarComponent>
+  );
+}
+
+function MobileDropdown() {
+  return (
+    <Dropdown>
+      <DropdownButton aria-label="Menu" as={NavbarItem} data-testid="mobile-menu">
+        {({ active }) => {
+          return (
+            <IconMenu2 className={cn("transition-transform duration-300", active && "rotate-90")} size="1.25rem" />
+          );
+        }}
+      </DropdownButton>
+      <DropdownMenu
+        anchor="bottom end"
+        // The media query is duped to remove artifacts when resizing the window
+        className="z-11 w-full py-4 gap-2 min-[30rem]:hidden"
+        data-testid="mobile-menu-dropdown"
+      >
+        {navigationItems.map(({ icon: Icon, name, to }) => {
+          return (
+            <DropdownItem key={name} to={to}>
+              <Icon data-slot="icon" size="1.25rem" />
+              <DropdownLabel>{name}</DropdownLabel>
+            </DropdownItem>
+          );
+        })}
+      </DropdownMenu>
+    </Dropdown>
   );
 }
 
@@ -120,7 +162,7 @@ function NotSignedInButtons(props?: { pathname: string }) {
   );
 }
 
-function SignedInButtons(props: { onLogout?: () => void; session: SessionContextValue }) {
+function SignedInButtons(props: { session: SessionContextValue }) {
   if (!props.session.user) {
     return null;
   }
@@ -131,7 +173,7 @@ function SignedInButtons(props: { onLogout?: () => void; session: SessionContext
     <NavbarSection>
       <Dropdown>
         <DropdownButton aria-label="User menu" as={NavbarItem} data-testid="user-menu">
-          <img alt="User avatar" className="size-8 rounded-full" src={avatarUri} />
+          <img alt="User avatar" className="size-8 md:size-10 rounded-full" src={avatarUri} />
         </DropdownButton>
         <DropdownMenu anchor="bottom end" className="z-11" data-testid="user-menu-dropdown">
           <img
@@ -158,7 +200,10 @@ function SignedInButtons(props: { onLogout?: () => void; session: SessionContext
 
           <DropdownDivider />
 
-          <DropdownItem onClick={props.onLogout}>
+          <DropdownItem
+            // eslint-disable-next-line @typescript-eslint/no-misused-promises
+            onClick={props.session.logout}
+          >
             <IconLogout2 data-slot="icon" size="1.25rem" />
             <DropdownLabel>Sign out</DropdownLabel>
           </DropdownItem>
