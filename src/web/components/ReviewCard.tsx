@@ -27,7 +27,7 @@ const ReviewCard = ({ displaySong = false, displayUser = false, review }: Review
   return (
     <div
       aria-label="Review card"
-      className="flex flex-col gap-3 bg-white/5 border border-white/10 rounded-lg p-4"
+      className="flex flex-col gap-3 bg-white/5 border border-white/10 rounded-lg p-4 backdrop-blur-md"
       key={review.id}
     >
       <div className="flex flex-col-reverse sm:flex-row gap-3 justify-between">

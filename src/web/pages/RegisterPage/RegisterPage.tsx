@@ -106,6 +106,7 @@ export default function RegisterPage() {
               autoComplete="username"
               type="text"
               {...form.register("username")}
+              className="backdrop-blur-md"
               data-testid="register-username"
             />
             <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
@@ -116,6 +117,7 @@ export default function RegisterPage() {
               aria-required="true"
               type="text"
               {...form.register("displayName")}
+              className="backdrop-blur-md"
               data-testid="register-display-name"
             />
             <ErrorMessage role="alert">{form.formState.errors.displayName?.message}</ErrorMessage>
@@ -127,6 +129,7 @@ export default function RegisterPage() {
               autoComplete="new-password"
               type="password"
               {...form.register("password")}
+              className="backdrop-blur-md"
               data-testid="register-password"
             />
             <ErrorMessage role="alert">{form.formState.errors.password?.message}</ErrorMessage>

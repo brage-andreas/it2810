@@ -30,7 +30,8 @@ createRoot(element).render(
                 <div aria-hidden className="bg-blob bg-blob-c" />
                 <div aria-hidden className="bg-blob bg-blob-d" />
 
-                <StarField className="opacity-2" />
+                <StarField className="opacity-3" />
+                <StarField className="opacity-15" reducedStarCount />
               </div>
 
               <main className="min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">

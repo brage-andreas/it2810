@@ -176,7 +176,7 @@ const UserList = (props: { users: Array<LeaderboardUserFragment> }) => {
       {props.users.map((user, index) => {
         return (
           <div
-            className="flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg"
+            className="flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg backdrop-blur-lg"
             key={user.username}
           >
             <Text className="min-w-9 text-right font-bold">{index + 4}.</Text>

@@ -98,7 +98,12 @@ interface SongCardSkeletonProps {
 
 export const SongCardSkeleton = ({ className }: SongCardSkeletonProps) => {
   return (
-    <div className={cn("flex flex-col gap-0 w-full bg-white/5 border border-white/10 rounded-lg", className)}>
+    <div
+      className={cn(
+        "flex flex-col gap-0 w-full bg-white/5 border border-white/10 rounded-lg backdrop-blur-md",
+        className
+      )}
+    >
       <div className="relative">
         <div className="aspect-square object-cover rounded-t-lg transition-all animate-pulse bg-[rgba(255,255,255,0.1)]" />
 

@@ -4,16 +4,18 @@ import { cn } from "../utils/cn.ts";
 
 // AI DECLARATION: This file was originally written by ChatGPT then edited by us.
 
-const STAR_COUNT = 24;
+const STAR_COUNT = 18;
+const FEWER_STAR_COUNT = 6;
 
 interface StarFieldProps {
   className?: string;
+  reducedStarCount?: boolean;
 }
 
-export function StarField({ className }: StarFieldProps) {
+export function StarField({ className, reducedStarCount }: StarFieldProps) {
   const stars = useMemo(() => {
-    return createStars();
-  }, []);
+    return createStars(reducedStarCount ? FEWER_STAR_COUNT : STAR_COUNT);
+  }, [reducedStarCount]);
 
   return (
     <div aria-hidden="true" className={cn("star-layer", className)}>
@@ -40,8 +42,8 @@ export function StarField({ className }: StarFieldProps) {
   );
 }
 
-function createStars() {
-  return Array.from({ length: STAR_COUNT }, (_, i) => {
+function createStars(starCount: number) {
+  return Array.from({ length: starCount }, (_, i) => {
     const leftPercentage = Math.random() * 100; // 0-100 %
     const delaySeconds = Math.random() * -48; // -48s..0s, negative = already mid-animation
     const durationSeconds = 24 + Math.random() * 36; // 24s..60s

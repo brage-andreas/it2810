@@ -131,7 +131,7 @@ const Carousel = ({ fetching, songs }: CarouselProps) => {
   const { events } = useDraggable(ref, { applyRubberBandEffect: true });
 
   return (
-    <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
+    <div className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md">
       <div
         className={cn("overflow-x-auto select-none flex flex-row gap-8 no-scrollbar")}
         ref={ref}

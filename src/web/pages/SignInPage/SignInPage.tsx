@@ -48,7 +48,13 @@ export default function SignInPage() {
         <form className="flex flex-col w-full gap-4 max-w-sm" onSubmit={form.handleSubmit(onSubmit)}>
           <Field>
             <Label>Username</Label>
-            <Input aria-required="true" autoComplete="username" type="text" {...form.register("username")} />
+            <Input
+              aria-required="true"
+              autoComplete="username"
+              className="backdrop-blur-md"
+              type="text"
+              {...form.register("username")}
+            />
             <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
           </Field>
           <Field>
@@ -56,6 +62,7 @@ export default function SignInPage() {
             <Input
               aria-required="true"
               autoComplete="current-password"
+              className="backdrop-blur-md"
               type="password"
               {...form.register("password")}
             />

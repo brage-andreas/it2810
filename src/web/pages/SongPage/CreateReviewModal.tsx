@@ -75,11 +75,11 @@ export const CreateReviewModal = ({ createReview, isOpen, onClose, song }: Props
               <Label>Rating</Label>
               <Input
                 data-testid="rating-input"
+                max={5}
+                min={1}
                 placeholder="1-5"
                 type="number"
                 {...form.register("rating", { required: true, valueAsNumber: true })}
-                max={5}
-                min={1}
               />
               <ErrorMessage role="alert">{form.formState.errors.rating?.message}</ErrorMessage>
             </Field>

@@ -32,6 +32,7 @@ export const MusicSearch = ({ onChange, search, setSearch, type = "song" }: Prop
   return (
     <Input
       aria-label={ariaLabel}
+      className="backdrop-blur-md"
       data-testid="music-search-input"
       onChange={(e) => {
         return setSearch(e.target.value);
