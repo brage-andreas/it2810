@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "urql";
 import { type ArtistsQueryInput } from "../../types/client-graphql-types.ts";
+import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { ArtistList } from "../../components/ArtistList.tsx";
+import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { queries } from "../../client/queries.ts";
 import ArtistFilters from "./ArtistFilters.tsx";
 
@@ -24,7 +26,12 @@ function ArtistListPage() {
   const endCursor = data?.artists.pageInfo.endCursor ?? null;
 
   return (
-    <div className="flex flex-col gap-4">
+    <main className="flex flex-col gap-8">
+      <section className="flex flex-col gap-0">
+        <Heading className="text-2xl overflow-hidden font-lacquer">Meet the Makers!</Heading>
+        <Text>Discover great artists you can brag about before they’re mainstream.</Text>
+      </section>
+
       <ArtistFilters setFilter={setFilter} />
       <ArtistList
         artists={artists}
@@ -36,7 +43,7 @@ function ArtistListPage() {
           return setCursor(endCursor);
         }}
       />
-    </div>
+    </main>
   );
 }
 
