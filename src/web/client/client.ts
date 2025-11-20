@@ -30,15 +30,12 @@ export const client = createClient({
       updates: {
         Mutation: {
           createReview: (_result, _args, cache) => {
-            const songId = (_result.createReview as { songId?: number | string }).songId;
-
-            if (!songId) {
-              return;
+            // Invalidates cached users and reviewcounts for updating the leaderboard
+            for (const field of cache.inspectFields("Query").filter((field) => {
+              return field.fieldName === "users";
+            })) {
+              cache.invalidate("Query", field.fieldKey);
             }
-
-            const id = String(songId);
-
-            cache.invalidate({ __typename: "Song", id });
           },
           createSong: (_result, _args, cache) => {
             const all = cache.inspectFields("Query");
