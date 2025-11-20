@@ -4,8 +4,15 @@ import { createClient, fetchExchange } from "urql";
 import {
   type CreateReviewMutation,
   type CreateSongMutation,
+  type SetSongFavoriteMutation,
   type UpdateReviewMutation,
 } from "../types/client-graphql-types.ts";
+
+interface SongsArgs {
+  input?: {
+    isFavorite?: boolean;
+  };
+}
 
 const apiOriginUrl = import.meta.env.VITE_API_ORIGIN_URL;
 
@@ -51,11 +58,11 @@ export const client = createClient({
           },
           createSong: (_result: CreateSongMutation, _args, cache) => {
             const allQueries = cache.inspectFields("Query");
-            const songQueries = allQueries.filter((f) => {
+            const songsQueries = allQueries.filter((f) => {
               return f.fieldName === "songs";
             });
 
-            for (const query of songQueries) {
+            for (const query of songsQueries) {
               cache.invalidate("Query", "songs", query.arguments || {});
             }
 
@@ -65,6 +72,21 @@ export const client = createClient({
 
             for (const query of artistQueries) {
               cache.invalidate("Query", "artists", query.arguments || {});
+            }
+          },
+          setSongFavorite: (_result: SetSongFavoriteMutation, _args, cache) => {
+            const allQueries = cache.inspectFields("Query");
+            const songsQueries = allQueries.filter((f) => {
+              return f.fieldName === "songs";
+            });
+
+            // We only need to invalidate the songs queries that are filtering by isFavorite as those are the only ones affected by this mutation
+            for (const query of songsQueries) {
+              const args = query.arguments as SongsArgs | undefined;
+
+              if (args?.input?.isFavorite === true) {
+                cache.invalidate("Query", "songs", query.arguments);
+              }
             }
           },
           updateReview: (_result: UpdateReviewMutation, _args, cache) => {

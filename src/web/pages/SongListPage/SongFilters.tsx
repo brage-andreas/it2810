@@ -12,8 +12,8 @@ import {
   SongSort,
 } from "./SongSort.tsx";
 import { type SongsQueryInput } from "../../types/client-graphql-types.ts";
-import { BadgeButton } from "../../components/catalyst-ui/Badge.tsx";
 import { ArtistCombobox } from "../../components/ArtistCombobox.tsx";
+import { BadgeButton } from "../../components/catalyst-ui/Badge.tsx";
 import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { MusicSearch } from "../../components/MusicSearch.tsx";
 import { useSession } from "../../session/use-session.ts";
@@ -121,6 +121,7 @@ function SongFilters({ setFilter }: Props) {
               return void setIsFavorite(!isFavorite);
             }}
             outline
+            title={isFavorite ? "Show all songs" : "Show only favorite songs"}
           >
             {isFavorite ? (
               <IconHeartFilled className="text-red-500" size={16} />

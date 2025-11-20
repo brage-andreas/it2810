@@ -73,6 +73,7 @@ export const SongSort = ({ onChange, setSort, sort }: Props) => {
           });
         }}
         outline
+        title={`Sort songs ${sort.orderDirection}`}
       >
         {sort.orderDirection === "desc" ? <IconArrowDown size={16} /> : <IconArrowUp size={16} />}
       </Button>
