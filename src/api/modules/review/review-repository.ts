@@ -7,10 +7,12 @@ export interface ReviewRepository {
   countsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, number>>;
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
+  findById: (id: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
+  findBySongIdAndUsername: (songId: SongId, username: Username) => Promise<null | Review>;
   findByUsername: (username: Username) => Promise<Array<Review>>;
   findMany: (filter: ReviewFilter, page: ReviewPage) => Promise<Array<Review>>;
-  update: (reviewId: ReviewId, data: ReviewWrite) => Promise<Review>;
+  update: (reviewId: ReviewId, data: Partial<ReviewWrite>) => Promise<Review>;
 }
 
 export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
@@ -76,6 +78,16 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       return ReviewSchema.parse(review);
     },
 
+    findById: async (id) => {
+      const review = await prisma.review.findUnique({
+        where: {
+          id,
+        },
+      });
+
+      return ReviewSchema.nullable().parse(review);
+    },
+
     findBySongId: async (songId) => {
       const reviews = await prisma.review.findMany({
         orderBy: {
@@ -87,6 +99,17 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       });
 
       return ReviewSchema.array().parse(reviews);
+    },
+
+    findBySongIdAndUsername: async (songId, username) => {
+      const review = await prisma.review.findFirst({
+        where: {
+          songId,
+          username,
+        },
+      });
+
+      return ReviewSchema.nullable().parse(review);
     },
 
     findByUsername: async (username) => {
@@ -108,9 +131,10 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
 
       let username: Prisma.ReviewWhereInput["username"] | undefined = undefined;
 
-      if (filter.username) {
+      if (filter.username || filter.excludeUsernames) {
         username = {
           equals: filter.username,
+          notIn: filter.excludeUsernames,
         };
       }
 
@@ -140,10 +164,7 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
 
     update: async (id, data) => {
       const review = await prisma.review.update({
-        data: {
-          rating: data.rating,
-          text: data.text,
-        },
+        data,
         where: {
           id,
         },

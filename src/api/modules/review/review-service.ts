@@ -1,7 +1,7 @@
 import { type Review, type ReviewFilter, type ReviewPage, type ReviewWrite } from "./review-types.ts";
+import { type ReviewId, type SongId, type Username } from "../../types/id.ts";
 import { type SongRepository } from "../song/song-repository.ts";
 import { type UserRepository } from "../user/user-repository.ts";
-import { type SongId, type Username } from "../../types/id.ts";
 import { type ReviewRepository } from "./review-repository.ts";
 import { NotFoundError } from "../error.ts";
 
@@ -10,10 +10,13 @@ export interface ReviewService {
   averageRatingsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, null | number>>;
   countsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, number>>;
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
+  findById: (id: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
+  findBySongIdAndUsername: (songId: SongId, username: Username) => Promise<null | Review>;
   findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<Review>>>;
   findByUsernames: (usernames: Array<Username>) => Promise<Map<Username, Array<Review>>>;
   findMany: (filter: ReviewFilter, page: ReviewPage) => Promise<Array<Review>>;
+  update: (reviewId: ReviewId, data: Partial<ReviewWrite>) => Promise<Review>;
 }
 
 export const getReviewService = (
@@ -66,6 +69,10 @@ export const getReviewService = (
       return await reviewRepository.create(songId, username, data, createdAt);
     },
 
+    findById: async (id) => {
+      return await reviewRepository.findById(id);
+    },
+
     findBySongId: async (songId) => {
       const song = await songRepository.findById(songId);
 
@@ -74,6 +81,10 @@ export const getReviewService = (
       }
 
       return await reviewRepository.findBySongId(songId);
+    },
+
+    findBySongIdAndUsername: async (songId, username) => {
+      return await reviewRepository.findBySongIdAndUsername(songId, username);
     },
 
     findBySongIds: async (songIds) => {
@@ -104,6 +115,16 @@ export const getReviewService = (
 
     findMany: async (username, page) => {
       return await reviewRepository.findMany(username, page);
+    },
+
+    update: async (reviewId, data) => {
+      const review = await reviewRepository.findById(reviewId);
+
+      if (!review) {
+        throw new NotFoundError(`Review(ID=${reviewId}) not found`);
+      }
+
+      return await reviewRepository.update(reviewId, data);
     },
   };
 };

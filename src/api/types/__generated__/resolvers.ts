@@ -96,6 +96,7 @@ export type Mutation = {
   logout: Scalars['Boolean']['output'];
   register: User;
   setSongFavorite: Scalars['Boolean']['output'];
+  updateReview: Review;
 };
 
 
@@ -123,6 +124,11 @@ export type MutationSetSongFavoriteArgs = {
   input: SetSongFavoriteInput;
 };
 
+
+export type MutationUpdateReviewArgs = {
+  input: UpdateReviewInput;
+};
+
 export type PageInfo = {
   __typename?: 'PageInfo';
   endCursor?: Maybe<Scalars['String']['output']>;
@@ -135,6 +141,7 @@ export type Query = {
   artists: ArtistConnection;
   averageRating?: Maybe<Scalars['Float']['output']>;
   me?: Maybe<UserWithFavorites>;
+  myReview?: Maybe<Review>;
   reviews: ReviewConnection;
   song?: Maybe<Song>;
   songs: SongConnection;
@@ -159,6 +166,11 @@ export type QueryArtistsArgs = {
 
 export type QueryAverageRatingArgs = {
   songId: Scalars['ID']['input'];
+};
+
+
+export type QueryMyReviewArgs = {
+  input: Scalars['ID']['input'];
 };
 
 
@@ -224,6 +236,7 @@ export type ReviewWriteInput = {
 };
 
 export type ReviewsQueryInput = {
+  excludeUsernames?: InputMaybe<Array<Scalars['String']['input']>>;
   songId?: InputMaybe<Scalars['ID']['input']>;
   username?: InputMaybe<Scalars['String']['input']>;
 };
@@ -280,6 +293,11 @@ export type Track = {
   previewUrl?: Maybe<Scalars['String']['output']>;
   releasedAt: Scalars['String']['output'];
   title: Scalars['String']['output'];
+};
+
+export type UpdateReviewInput = {
+  data: ReviewWriteInput;
+  reviewId: Scalars['ID']['input'];
 };
 
 export type User = {
@@ -421,6 +439,7 @@ export type ResolversTypes = {
   SongsQueryInput: SongsQueryInput;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Track: ResolverTypeWrapper<ResolversInterfaceTypes<ResolversTypes>['Track']>;
+  UpdateReviewInput: UpdateReviewInput;
   User: ResolverTypeWrapper<UserModel>;
   UserConnection: ResolverTypeWrapper<Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversTypes['User']> }>;
   UserWithFavorites: ResolverTypeWrapper<UserWithFavorites>;
@@ -456,6 +475,7 @@ export type ResolversParentTypes = {
   SongsQueryInput: SongsQueryInput;
   String: Scalars['String']['output'];
   Track: ResolversInterfaceTypes<ResolversParentTypes>['Track'];
+  UpdateReviewInput: UpdateReviewInput;
   User: UserModel;
   UserConnection: Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['User']> };
   UserWithFavorites: UserWithFavorites;
@@ -497,6 +517,7 @@ export type MutationResolvers<ContextType = Ctx, ParentType extends ResolversPar
   logout?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   register?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationRegisterArgs, 'input'>>;
   setSongFavorite?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationSetSongFavoriteArgs, 'input'>>;
+  updateReview?: Resolver<ResolversTypes['Review'], ParentType, ContextType, RequireFields<MutationUpdateReviewArgs, 'input'>>;
 };
 
 export type PageInfoResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['PageInfo'] = ResolversParentTypes['PageInfo']> = {
@@ -509,6 +530,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   artists?: Resolver<ResolversTypes['ArtistConnection'], ParentType, ContextType, Partial<QueryArtistsArgs>>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType, RequireFields<QueryAverageRatingArgs, 'songId'>>;
   me?: Resolver<Maybe<ResolversTypes['UserWithFavorites']>, ParentType, ContextType>;
+  myReview?: Resolver<Maybe<ResolversTypes['Review']>, ParentType, ContextType, RequireFields<QueryMyReviewArgs, 'input'>>;
   reviews?: Resolver<ResolversTypes['ReviewConnection'], ParentType, ContextType, RequireFields<QueryReviewsArgs, 'input'>>;
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
   songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;

@@ -4,11 +4,13 @@ import { useQuery } from "urql";
 import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
+import { useSession } from "../../session/use-session.ts";
 import ReviewCard from "../../components/ReviewCard.tsx";
 import { queries } from "../../client/queries.ts";
 
 function UserPage() {
   const [cursor, setCursor] = useState<null | string>(null);
+  const session = useSession();
 
   const { username } = useParams<{ username: string }>();
 
@@ -44,6 +46,8 @@ function UserPage() {
   const user = userData?.user;
   const reviews = reviewsData?.reviews.nodes ?? [];
 
+  const isCurrentUser = session.user?.username === username;
+
   if (user != null) {
     return (
       <div className="flex flex-col gap-8">
@@ -67,7 +71,7 @@ function UserPage() {
           </Heading>
           <div className="flex flex-col gap-4">
             {reviews.map((review) => {
-              return <ReviewCard displaySong={true} key={review.id} review={review} />;
+              return <ReviewCard displaySong={true} editable={isCurrentUser} key={review.id} review={review} />;
             })}
             <div ref={loaderRef} />
           </div>

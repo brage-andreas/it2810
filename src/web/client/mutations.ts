@@ -71,6 +71,45 @@ const createReview = graphql(`
   }
 `);
 
+const updateReview = graphql(`
+  mutation UpdateReview($input: UpdateReviewInput!) {
+    updateReview(input: $input) {
+      id
+      createdAt
+      song {
+        id
+        createdAt
+        artists {
+          id
+          createdAt
+          name
+          imageUrl
+          popularity
+          genres
+        }
+        previewUrl
+        imageUrl
+        title
+        releasedAt
+        reviews {
+          id
+          rating
+          text
+        }
+        averageRating
+      }
+      user {
+        username
+        displayName
+        avatarUri
+        createdAt
+      }
+      rating
+      text
+    }
+  }
+`);
+
 const login = graphql(`
   mutation Login($input: LoginInput!) {
     login(input: $input) {
@@ -143,6 +182,7 @@ export const mutations = {
   logout,
   registerUser,
   setSongFavorite,
+  updateReview,
 } as const;
 
 export type UseCreateReviewMutation = UseMutationExecute<CreateReviewMutation, Exact<{ input: CreateReviewInput }>>;

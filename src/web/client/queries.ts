@@ -2,12 +2,12 @@ import {
   type Artist,
   type ArtistsQueryInput,
   graphql,
+  type ReviewsQueryInput,
   type Song,
   type SongsQueryInput,
   type User,
   type UsersQueryInput,
 } from "../types/client-graphql-types.ts";
-import { type ReviewsQueryInput } from "../../api/types/resolver-graphql-types.ts";
 import { type Page } from "../types/pagination.ts";
 
 const songs = (filter: SongsQueryInput, page: Page) => {
@@ -247,6 +247,49 @@ const reviews = (filter: ReviewsQueryInput, page: Page) => {
   };
 };
 
+const myReview = (songId: Song["id"]) => {
+  const query = graphql(`
+    query MyReview($songId: ID!) {
+      myReview(input: $songId) {
+        id
+        createdAt
+        song {
+          id
+          createdAt
+          artists {
+            id
+            createdAt
+            name
+            imageUrl
+            popularity
+            genres
+          }
+          previewUrl
+          imageUrl
+          title
+          popularity
+          releasedAt
+          averageRating
+          reviewCount
+        }
+        user {
+          username
+          displayName
+          avatarUri
+          createdAt
+        }
+        rating
+        text
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { songId },
+  };
+};
+
 const usernameExists = (username: string) => {
   const query = graphql(`
     query UsernameExists($username: String!) {
@@ -292,6 +335,7 @@ export const queries = {
   artists,
   leaderboardUsers,
   me,
+  myReview,
   reviews,
   song,
   songs,

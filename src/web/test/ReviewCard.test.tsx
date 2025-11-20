@@ -1,8 +1,30 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
 import "@testing-library/jest-dom/vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 import ReviewCard from "../components/ReviewCard.tsx";
+
+const mockUseQuery = vi.fn();
+const mockExecuteMutation = vi.fn();
+const mockUseMutation = vi.fn().mockReturnValue([
+  {
+    data: null,
+    error: null,
+    fetching: false,
+  },
+  mockExecuteMutation,
+]);
+
+vi.mock("urql", () => {
+  return {
+    useMutation: (...args: Array<unknown>) => {
+      return mockUseMutation(...args);
+    },
+    useQuery: (...args: Array<unknown>) => {
+      return mockUseQuery(...args);
+    },
+  };
+});
 
 describe("ReviewCard", () => {
   it("renders a default card", () => {
