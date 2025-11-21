@@ -47,9 +47,13 @@ export function LeaderboardPage() {
         <Loading message="Loading the greatest leaderboard you will ever see..." />
       ) : data ? (
         <div className="flex flex-col gap-4">
-          <Podium users={podium} />
+          <div className="flex flex-col gap-4" data-testid="leaderboard-podium">
+            <Podium users={podium} />
+          </div>
 
-          <UserList users={others} />
+          <div className="flex flex-col gap-4" data-testid="leaderboard-userlist">
+            <UserList users={others} />
+          </div>
           <div ref={loaderRef} />
         </div>
       ) : (
