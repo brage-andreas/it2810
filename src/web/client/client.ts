@@ -24,6 +24,12 @@ export const client = createClient({
   exchanges: [
     cacheExchange({
       keys: {
+        AggregatedStatistics: (data) => {
+          return data.username?.toString() ?? null;
+        },
+        Statistics: () => {
+          return null;
+        },
         User: (data) => {
           return data.username?.toString() ?? null;
         },
