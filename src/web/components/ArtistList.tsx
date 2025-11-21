@@ -1,9 +1,9 @@
 import { type CombinedError } from "urql";
 import { type ArtistFragment } from "../types/client-graphql-types.ts";
 import { useInfiniteScroll } from "../hooks/use-infinite-scroll.ts";
-import { SongCardSkeleton } from "./SongCard.tsx";
-import { Text } from "./catalyst-ui/Text.tsx";
+import { ImageCardSkeleton } from "./ImageCardSkeleton.tsx";
 import { ArtistCard } from "./ArtistCard.tsx";
+import { Text } from "./catalyst-ui/Text.tsx";
 import { ErrorCard } from "./Error.tsx";
 
 interface Props {
@@ -50,9 +50,8 @@ export const ArtistList = ({ artists, error, fetching, hasNextPage, initialFetch
   );
 };
 
-// These are skeletons for songs, but artists are similar enough to use here too.
 const ArtistListSkeleton = () => {
   return Array.from({ length: 9 }).map((_, i) => {
-    return <SongCardSkeleton key={i} />;
+    return <ImageCardSkeleton artistSkeleton key={i} />;
   });
 };

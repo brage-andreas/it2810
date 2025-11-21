@@ -3,20 +3,19 @@ import { IconPlus } from "@tabler/icons-react";
 import { useState } from "react";
 import { useQuery } from "urql";
 import { isNotFoundError, isValidationFailedError } from "../../utils/urql-error.ts";
+import ReviewCard, { ReviewListSkeleton } from "../../components/ReviewCard.tsx";
 import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
 import { getReviewColorScheme } from "../../utils/review-colors.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { useSession } from "../../session/use-session.ts";
-import ReviewCard from "../../components/ReviewCard.tsx";
+import { SongBox, SongBoxSkeleton } from "./SongBox.tsx";
 import { ErrorCard } from "../../components/Error.tsx";
-import { Loading } from "../../components/Loading.tsx";
 import { useFavorite } from "../../state/hooks.ts";
 import { queries } from "../../client/queries.ts";
 import { Glow } from "../../components/Glow.tsx";
 import { NotFoundPage } from "../NotFound.tsx";
-import { SongBox } from "./SongBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
 function SongPage() {
@@ -44,7 +43,9 @@ function SongPage() {
   const hasNextPage = reviewsData?.reviews.pageInfo.hasNextPage ?? false;
   const endCursor = reviewsData?.reviews.pageInfo.endCursor ?? null;
 
-  const initialFetching = fetching && reviewsData === undefined;
+  const songInitialFetching = songFetching && songData === undefined;
+
+  const reviewsInitialFetching = reviewsFetching && reviewsData === undefined;
 
   const loaderRef = useInfiniteScroll({
     hasNextPage,
@@ -53,10 +54,6 @@ function SongPage() {
       setCursor(endCursor);
     },
   });
-
-  if (initialFetching) {
-    return <Loading message="Loading your song..." />;
-  }
 
   if (error) {
     // Validation error would be invalid ID format
@@ -71,11 +68,7 @@ function SongPage() {
   const reviews = reviewsData?.reviews.nodes ?? [];
   const myReview = myReviewData?.myReview;
 
-  if (!song) {
-    return <Text>Song not found.</Text>;
-  }
-
-  const colors = getReviewColorScheme(song.averageRating ?? null, reviews.length);
+  const colors = song ? getReviewColorScheme(song.averageRating ?? null, reviews.length) : undefined;
 
   const userHasReviewed = Boolean(myReview);
 
@@ -83,9 +76,13 @@ function SongPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <Glow as="article" backgroundClassName={cn(colors.bg)} rounding="rounded-2xl" withBorder>
-        <SongBox colors={colors} favorite={favorite} session={session} song={song} />
-      </Glow>
+      {songInitialFetching || !song || !colors ? (
+        <SongBoxSkeleton />
+      ) : (
+        <Glow as="article" backgroundClassName={cn(colors.bg)} rounding="rounded-2xl" withBorder>
+          <SongBox colors={colors} favorite={favorite} session={session} song={song} />
+        </Glow>
+      )}
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-row justify-between items-center">
@@ -116,7 +113,7 @@ function SongPage() {
         </div>
 
         <div className="flex flex-col gap-4">
-          {isCreatingReview && session.user && (
+          {isCreatingReview && session.user && song && (
             <ReviewCard
               displayUser
               isCreate={true}
@@ -133,11 +130,14 @@ function SongPage() {
             {myReview && <ReviewCard displayUser editable={true} highlight review={myReview} />}
           </div>
 
+          {reviewsInitialFetching && <ReviewListSkeleton />}
+
           {reviews.map((review) => {
             const isEditable = review.user.username === session.user?.username;
 
             return <ReviewCard displayUser editable={isEditable} key={review.id} review={review} />;
           })}
+          {reviewsFetching && !reviewsInitialFetching && <ReviewListSkeleton displayUser />}
           <div ref={loaderRef} />
 
           {showFallbackText && <Text>No reviews yet. Be the first to write one!</Text>}

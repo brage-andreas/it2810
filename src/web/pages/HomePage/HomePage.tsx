@@ -2,14 +2,15 @@ import { useDraggable } from "react-use-draggable-scroll";
 import { IconArrowRight } from "@tabler/icons-react";
 import { type CombinedError, useQuery } from "urql";
 import { type ReactNode, useRef } from "react";
-import { SongCard, SongCardSkeleton } from "../../components/SongCard.tsx";
+import { ImageCardSkeleton } from "../../components/ImageCardSkeleton.tsx";
 import { type SongFragment } from "../../types/client-graphql-types.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Link } from "../../components/catalyst-ui/Link.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { HeroTitle } from "../../components/HeroTitle.tsx";
-import { getRandomTagline } from "../../utils/tagline.ts";
 import { useSession } from "../../session/use-session.ts";
+import { getRandomTagline } from "../../utils/tagline.ts";
+import { SongCard } from "../../components/SongCard.tsx";
 import { ErrorCard } from "../../components/Error.tsx";
 import { queries } from "../../client/queries.ts";
 import { Statistics } from "./Statistics.tsx";
@@ -56,7 +57,7 @@ const Carousels = () => {
         orderBy: "popularity",
         orderDirection: "desc",
       },
-      { after: null, first: 5 }
+      { after: null, first: 8 }
     )
   );
 
@@ -66,7 +67,7 @@ const Carousels = () => {
         orderBy: "releasedAt",
         orderDirection: "desc",
       },
-      { after: null, first: 5 }
+      { after: null, first: 8 }
     )
   );
 
@@ -76,7 +77,7 @@ const Carousels = () => {
         orderBy: "createdAt",
         orderDirection: "desc",
       },
-      { after: null, first: 5 }
+      { after: null, first: 8 }
     )
   );
 
@@ -86,7 +87,7 @@ const Carousels = () => {
         orderBy: "reviewCount",
         orderDirection: "desc",
       },
-      { after: null, first: 5 }
+      { after: null, first: 8 }
     )
   );
 
@@ -193,7 +194,7 @@ const Carousel = ({ fetching, link, songs, title }: CarouselProps) => {
 
 const SongCarouselSkeleton = () => {
   return Array.from({ length: 5 }).map((_, i) => {
-    return <SongCardSkeleton className="flex-none w-64" key={i} />;
+    return <ImageCardSkeleton className="flex-none w-64" key={i} />;
   });
 };
 

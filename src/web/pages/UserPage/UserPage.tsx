@@ -3,20 +3,31 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { useQuery } from "urql";
 import { isNotFoundError, isValidationFailedError } from "../../utils/urql-error.ts";
+import ReviewCard, { ReviewListSkeleton } from "../../components/ReviewCard.tsx";
 import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
 import { Divider } from "../../components/catalyst-ui/Divider.tsx";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { useSession } from "../../session/use-session.ts";
-import ReviewCard from "../../components/ReviewCard.tsx";
 import { SongList } from "../../components/SongList.tsx";
 import { Statistics } from "../HomePage/Statistics.tsx";
 import { ErrorCard } from "../../components/Error.tsx";
-import { Loading } from "../../components/Loading.tsx";
 import { queries } from "../../client/queries.ts";
 import { NotFoundPage } from "../NotFound.tsx";
 import { cn } from "../../utils/cn.ts";
+
+const UserHeaderSkeleton = () => {
+  return (
+    <div className="flex flex-row gap-4 items-center">
+      <div className="size-16 rounded-full bg-gray-500 animate-pulse" />
+      <div className="flex flex-col gap-4 min-w-0 flex-1">
+        <div className="h-8 w-32 bg-gray-500 rounded animate-pulse" />
+        <div className="h-4 w-24 bg-gray-500 rounded animate-pulse" />
+      </div>
+    </div>
+  );
+};
 
 type Tab = "reviews" | "songs";
 
@@ -63,6 +74,7 @@ function UserPage() {
   const songsEndCursor = songsData?.songs.pageInfo.endCursor ?? null;
 
   const initialFetching = fetching && reviewsData === undefined;
+  const reviewsInitialFetching = reviewsFetching && reviewsData === undefined;
 
   const loaderRef = useInfiniteScroll({
     hasNextPage: reviewsHasNextPage,
@@ -77,10 +89,6 @@ function UserPage() {
     return <NotFoundPage name="User" />;
   }
 
-  if (initialFetching) {
-    return <Loading message="Loading user profile..." />;
-  }
-
   if (error) {
     return <ErrorCard error={error} />;
   }
@@ -88,7 +96,7 @@ function UserPage() {
   const user = userData?.user;
   const reviews = reviewsData?.reviews.nodes ?? [];
 
-  if (!user) {
+  if (!user && !initialFetching) {
     return <NotFoundPage name="User" />;
   }
 
@@ -96,19 +104,23 @@ function UserPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-row gap-4 items-center">
-        <img
-          alt={`User avatar for ${user.username}`}
-          className="size-16 rounded-full bg-zinc-500"
-          src={user.avatarUri}
-        />
-        <div className="flex flex-col gap-1 min-w-0">
-          <Heading className="text-2xl font-lacquer truncate" level={1}>
-            {user.displayName}
-          </Heading>
-          <Text className="truncate">@{user.username}</Text>
+      {initialFetching || !user ? (
+        <UserHeaderSkeleton />
+      ) : (
+        <div className="flex flex-row gap-4 items-center">
+          <img
+            alt={`User avatar for ${user.username}`}
+            className="size-16 rounded-full bg-zinc-500"
+            src={user.avatarUri}
+          />
+          <div className="flex flex-col gap-1 min-w-0">
+            <Heading className="text-2xl font-lacquer truncate" level={1}>
+              {user.displayName}
+            </Heading>
+            <Text className="truncate">@{user.username}</Text>
+          </div>
         </div>
-      </div>
+      )}
 
       <section className="flex flex-col gap-4">
         <Heading className="dark:text-zinc-400" level={2}>
@@ -137,7 +149,6 @@ function UserPage() {
           <Divider />
         </div>
 
-        {/* TODO: Create ReviewList */}
         <section className="flex flex-col gap-4">
           {activeTab === "songs" ? (
             <div className="flex flex-col gap-4">
@@ -154,9 +165,11 @@ function UserPage() {
             </div>
           ) : (
             <div className="flex flex-col gap-4">
+              {reviewsInitialFetching && <ReviewListSkeleton displaySong isEditable={isCurrentUser} />}
               {reviews.map((review) => {
                 return <ReviewCard displaySong={true} editable={isCurrentUser} key={review.id} review={review} />;
               })}
+              {reviewsFetching && <ReviewListSkeleton displaySong isEditable={isCurrentUser} />}
               <div ref={loaderRef} />
             </div>
           )}

@@ -272,4 +272,57 @@ const ReviewForm = (props: ReviewFormProps) => {
   );
 };
 
+interface ReviewCardSkeletonProps {
+  displaySong?: boolean;
+  displayUser?: boolean;
+  isEditable?: boolean;
+}
+
+export const ReviewCardSkeleton = ({ displaySong, displayUser }: ReviewCardSkeletonProps) => {
+  return (
+    <div
+      aria-label="Review card skeleton"
+      className="flex flex-col gap-3 bg-white/5 border border-white/10 rounded-lg p-4 backdrop-blur-md"
+    >
+      <div className="flex flex-col-reverse sm:flex-row gap-3 justify-between">
+        {displayUser && (
+          <div className="flex flex-row gap-2 items-center mb-auto">
+            <div className="h-6 w-6 rounded-full bg-gray-500 animate-pulse" />
+            <div className="h-4 w-32 bg-gray-500 rounded animate-pulse" />
+          </div>
+        )}
+
+        {displaySong && (
+          <div className="min-w-30 sm:min-w-96 border border-white/10 rounded-lg bg-white/5">
+            <div className="flex flex-row gap-4 items-center p-2 pr-4 rounded-lg">
+              <div className="size-16 bg-gray-500 rounded-md animate-pulse" />
+              <div className="flex flex-col gap-2 flex-1 min-w-0">
+                <div className="h-5 w-40 bg-gray-500 rounded animate-pulse" />
+                <div className="h-4 w-28 bg-gray-500 rounded animate-pulse" />
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="h-4 w-24 bg-gray-500 rounded animate-pulse shrink-0" />
+      </div>
+
+      <div className={cn("flex flex-row items-center justify-between", displayUser && "py-1.5")}>
+        <div className="flex flex-row w-fit items-center gap-2 px-2 py-1 rounded-md bg-white/5">
+          <div className="w-4 h-4 bg-gray-500 rounded animate-pulse" />
+          <div className="h-4 w-16 bg-gray-500 rounded animate-pulse" />
+        </div>
+      </div>
+
+      <div className="h-4 w-3/4 bg-gray-500 rounded animate-pulse" />
+    </div>
+  );
+};
+
+export const ReviewListSkeleton = ({ displaySong, displayUser }: ReviewCardSkeletonProps) => {
+  return Array.from({ length: 10 }).map((_, index) => {
+    return <ReviewCardSkeleton displaySong={displaySong} displayUser={displayUser} key={index} />;
+  });
+};
+
 export default ReviewCard;

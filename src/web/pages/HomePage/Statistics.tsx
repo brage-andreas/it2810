@@ -7,7 +7,6 @@ import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { formatCount } from "../../utils/format-number.ts";
 import { useSession } from "../../session/use-session.ts";
 import { ErrorCard } from "../../components/Error.tsx";
-import { Loading } from "../../components/Loading.tsx";
 import { queries } from "../../client/queries.ts";
 import { cn } from "../../utils/cn.ts";
 
@@ -34,7 +33,11 @@ export const Statistics = ({ username }: Props) => {
   return (
     <div className="flex flex-wrap gap-4">
       {fetching ? (
-        <Loading message="Loading statistics..." />
+        <>
+          <StatSkeletonCard />
+          <StatSkeletonCard />
+          <StatSkeletonCard />
+        </>
       ) : (
         globalStats && (
           <>
@@ -106,7 +109,18 @@ interface Stats {
   value: number;
 }
 
-// TODO: Skeleton card
+export const StatSkeletonCard = () => {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 flex flex-col gap-2 justify-between backdrop-blur-md min-w-64 flex-1 basis-64">
+      <div className="h-5 w-32 bg-gray-500 rounded animate-pulse" />
+
+      <div className="h-9 w-18 bg-gray-500 rounded animate-pulse" />
+      <div className="h-4 w-32 bg-gray-500 rounded animate-pulse" />
+      <div className="mt-2.5 h-4 w-36 bg-gray-500 rounded animate-pulse" />
+    </div>
+  );
+};
+
 export const StatCard = ({ className, communityStats, loggedIn, to, userIsCurrentUser, userStats }: StatCardProps) => {
   const link = loggedIn ? to : "/sign-in";
 
@@ -116,7 +130,7 @@ export const StatCard = ({ className, communityStats, loggedIn, to, userIsCurren
   const description = loggedIn ? userStats.description : communityStats.description;
 
   const sharedClasses = cn(
-    "group rounded-2xl border border-white/10 bg-white/5 p-4 flex flex-col gap-2 justify-between backdrop-blur-md min-w-64 flex-grow",
+    "group rounded-2xl border border-white/10 bg-white/5 p-4 flex flex-col gap-2 justify-between backdrop-blur-md min-w-64 flex-1 basis-64",
     className
   );
 

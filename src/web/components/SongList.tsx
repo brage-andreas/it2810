@@ -1,8 +1,9 @@
 import { type CombinedError } from "urql";
 import { type SongFragment } from "../types/client-graphql-types.ts";
 import { useInfiniteScroll } from "../hooks/use-infinite-scroll.ts";
-import { SongCard, SongCardSkeleton } from "./SongCard.tsx";
+import { ImageCardSkeleton } from "./ImageCardSkeleton.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
+import { SongCard } from "./SongCard.tsx";
 import { ErrorCard } from "./Error.tsx";
 
 interface Props {
@@ -51,6 +52,6 @@ export const SongList = ({ error, fetching, hasNextPage, initialFetching, onLoad
 
 const SongListSkeleton = () => {
   return Array.from({ length: 9 }).map((_, i) => {
-    return <SongCardSkeleton key={i} />;
+    return <ImageCardSkeleton key={i} />;
   });
 };

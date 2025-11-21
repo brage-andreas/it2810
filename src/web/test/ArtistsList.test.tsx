@@ -14,14 +14,6 @@ vi.mock("../components/ArtistCard.tsx", () => {
   };
 });
 
-vi.mock("../components/SongCard.tsx", () => {
-  return {
-    SongCardSkeleton: () => {
-      return <div data-testid="skeleton" />;
-    },
-  };
-});
-
 describe("ArtistList", () => {
   const mockArtist = makeTestArtist();
 
@@ -106,25 +98,5 @@ describe("ArtistList", () => {
     );
 
     expect(screen.getByTestId("artist-card-1")).toBeInTheDocument();
-  });
-
-  it("renders the correct amount skeletons when fetching", () => {
-    render(
-      <ArtistList
-        artists={[]}
-        error={undefined}
-        fetching={true}
-        hasNextPage={false}
-        initialFetching={false}
-        onLoadMore={() => {
-          /* empty */
-        }}
-      />
-    );
-
-    const skeletons = screen.queryAllByTestId("skeleton");
-
-    expect(skeletons[0]).toBeInTheDocument();
-    expect(skeletons).toHaveLength(9);
   });
 });

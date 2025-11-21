@@ -182,7 +182,7 @@ describe("SongList", () => {
       </UrqlProvider>
     );
 
-    const skeletons = screen.getAllByTestId("song-card-skeleton");
+    const skeletons = screen.getAllByTestId("image-card-skeleton");
     expect(skeletons.length).toBe(9);
   });
 
@@ -211,7 +211,7 @@ describe("SongList", () => {
     expect(screen.getByText("First Song")).toBeInTheDocument();
     expect(screen.getByText("Second Song")).toBeInTheDocument();
 
-    const skeletons = screen.getAllByTestId("song-card-skeleton");
+    const skeletons = screen.getAllByTestId("image-card-skeleton");
     expect(skeletons.length).toBe(9);
   });
 });

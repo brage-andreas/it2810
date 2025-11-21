@@ -15,6 +15,17 @@ import { type Favorite } from "../../state/hooks.ts";
 import AudioPlayer from "./AudioPlayer.tsx";
 import { cn } from "../../utils/cn.ts";
 
+export const SongBoxSkeleton = ({ className }: { className?: string }) => {
+  return (
+    <div
+      className={cn(
+        "flex sm:flex-row flex-col p-3 gap-4 sm:gap-6 rounded-2xl border border-zinc-700 md:h-[296px] h-[610px] animate-pulse dark:bg-white/10",
+        className
+      )}
+    />
+  );
+};
+
 export function SongBox(props: {
   className?: string;
   colors: ReviewColorScheme;

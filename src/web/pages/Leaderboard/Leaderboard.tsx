@@ -7,10 +7,70 @@ import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Link } from "../../components/catalyst-ui/Link.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { ErrorCard } from "../../components/Error.tsx";
-import { Loading } from "../../components/Loading.tsx";
 import { queries } from "../../client/queries.ts";
 import { Glow } from "../../components/Glow.tsx";
 import { cn } from "../../utils/cn.ts";
+
+// AI DECLARATION: Skeletons AI generated
+const PodiumItemSkeleton = () => {
+  return (
+    <Glow as="article" backgroundClassName="bg-amber-200/15" withBorder>
+      <div className="max-sm:hidden relative flex flex-row items-center gap-6 px-4 py-2 rounded-lg">
+        <div className="w-16 h-16 bg-gray-500 rounded-full animate-pulse" />
+        <div className="h-6 w-32 bg-gray-500 rounded animate-pulse" />
+        <div className="h-4 w-16 bg-gray-500 rounded animate-pulse" />
+        <div className="flex flex-row items-center gap-3 flex-1 min-w-0">
+          <div className="w-10 h-10 bg-gray-500 rounded-full animate-pulse" />
+          <div className="flex flex-col gap-1 flex-1 min-w-0">
+            <div className="h-5 w-32 bg-gray-500 rounded animate-pulse" />
+            <div className="h-3 w-24 bg-gray-500 rounded animate-pulse" />
+          </div>
+        </div>
+      </div>
+      <div className="sm:hidden relative flex flex-row items-center gap-3 px-4 py-2 rounded-lg">
+        <div className="w-14 h-14 bg-gray-500 rounded-full animate-pulse" />
+        <div className="flex flex-col gap-2">
+          <div className="h-6 w-32 bg-gray-500 rounded animate-pulse" />
+          <div className="flex flex-row gap-1 items-center">
+            <div className="h-3 w-8 bg-gray-500 rounded animate-pulse" />
+            <div className="w-6 h-6 bg-gray-500 rounded-full animate-pulse" />
+            <div className="h-4 w-24 bg-gray-500 rounded animate-pulse" />
+          </div>
+        </div>
+      </div>
+    </Glow>
+  );
+};
+
+const UserListItemSkeleton = () => {
+  return (
+    <>
+      <div className="max-sm:hidden flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg backdrop-blur-lg">
+        <div className="min-w-9 h-5 w-9 bg-gray-500 rounded animate-pulse" />
+        <div className="h-4 w-28 bg-gray-500 rounded animate-pulse" />
+        <div className="h-4 w-8 bg-gray-500 rounded animate-pulse" />
+        <div className="flex flex-row items-center gap-3 flex-1 min-w-0">
+          <div className="w-10 h-10 bg-gray-500 rounded-full animate-pulse" />
+          <div className="flex flex-col gap-1 flex-1 min-w-0">
+            <div className="h-5 w-32 bg-gray-500 rounded animate-pulse" />
+            <div className="h-3 w-24 bg-gray-500 rounded animate-pulse" />
+          </div>
+        </div>
+      </div>
+      <div className="sm:hidden flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg">
+        <div className="min-w-7 h-4 w-7 bg-gray-500 rounded animate-pulse" />
+        <div className="flex flex-col gap-2 flex-1 min-w-0">
+          <div className="h-4 w-28 bg-gray-500 rounded animate-pulse" />
+          <div className="flex flex-row gap-1 items-center">
+            <div className="h-3 w-8 bg-gray-500 rounded animate-pulse" />
+            <div className="w-6 h-6 bg-gray-500 rounded-full animate-pulse" />
+            <div className="h-4 w-24 bg-gray-500 rounded animate-pulse" />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
 
 export function LeaderboardPage() {
   const [cursor, setCursor] = useState<null | string>(null);
@@ -43,21 +103,17 @@ export function LeaderboardPage() {
 
       {error ? (
         <ErrorCard error={error} />
-      ) : initialFetching ? (
-        <Loading message="Loading the greatest leaderboard you will ever see..." />
-      ) : data ? (
+      ) : (
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4" data-testid="leaderboard-podium">
-            <Podium users={podium} />
+            <Podium fetching={fetching} initialFetching={initialFetching} users={podium} />
           </div>
 
           <div className="flex flex-col gap-4" data-testid="leaderboard-userlist">
-            <UserList users={others} />
+            <UserList fetching={fetching} initialFetching={initialFetching} users={others} />
           </div>
           <div ref={loaderRef} />
         </div>
-      ) : (
-        <Text>No data available.</Text>
       )}
     </section>
   );
@@ -88,7 +144,11 @@ const UserBox = (props: { small?: boolean; user: LeaderboardUserFragment }) => {
   );
 };
 
-const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
+const Podium = (props: { fetching: boolean; initialFetching: boolean; users: Array<LeaderboardUserFragment> }) => {
+  if (props.initialFetching) {
+    return <PodiumSkeleton />;
+  }
+
   if (props.users.length === 0) {
     return (
       <div className="flex flex-col gap-1">
@@ -169,16 +229,14 @@ const Podium = (props: { users: Array<LeaderboardUserFragment> }) => {
       >
         {contentBig}
         {contentSmall}
+
+        {props.fetching && <PodiumSkeleton />}
       </Glow>
     );
   });
 };
 
-const UserList = (props: { users: Array<LeaderboardUserFragment> }) => {
-  if (props.users.length === 0) {
-    return null;
-  }
-
+const UserList = (props: { fetching: boolean; initialFetching: boolean; users: Array<LeaderboardUserFragment> }) => {
   const contentBig = (
     <article className="max-sm:hidden flex flex-col gap-4">
       {props.users.map((user, index) => {
@@ -231,8 +289,24 @@ const UserList = (props: { users: Array<LeaderboardUserFragment> }) => {
         The other good (but not exceptional) warriors
       </Heading>
 
+      {props.initialFetching && <UserListSkeleton />}
+
       {contentBig}
       {contentSmall}
+
+      {props.fetching && <UserListSkeleton />}
     </>
   );
+};
+
+const UserListSkeleton = () => {
+  return Array.from({ length: 8 }).map((_, i) => {
+    return <UserListItemSkeleton key={i} />;
+  });
+};
+
+const PodiumSkeleton = () => {
+  return Array.from({ length: 3 }).map((_, i) => {
+    return <PodiumItemSkeleton key={i} />;
+  });
 };
