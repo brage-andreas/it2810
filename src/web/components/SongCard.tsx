@@ -104,6 +104,7 @@ export const SongCardSkeleton = ({ className }: SongCardSkeletonProps) => {
         "flex flex-col gap-0 w-full bg-white/5 border border-white/10 rounded-lg backdrop-blur-md",
         className
       )}
+      data-testid="song-card-skeleton"
     >
       <div className="relative">
         <div className="aspect-square object-cover rounded-t-lg transition-all animate-pulse bg-[rgba(255,255,255,0.1)]" />
