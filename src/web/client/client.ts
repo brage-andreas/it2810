@@ -65,6 +65,14 @@ export const client = createClient({
             for (const query of statisticsQueries) {
               cache.invalidate("Query", "statistics", query.arguments || {});
             }
+
+            const reviewsQueries = allQueries.filter((f) => {
+              return f.fieldName === "reviews";
+            });
+
+            for (const query of reviewsQueries) {
+              cache.invalidate("Query", "reviews", query.arguments || {});
+            }
           },
           createSong: (_result: CreateSongMutation, _args, cache) => {
             const allQueries = cache.inspectFields("Query");

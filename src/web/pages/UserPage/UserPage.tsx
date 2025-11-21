@@ -170,6 +170,8 @@ function UserPage() {
                 return <ReviewCard displaySong={true} editable={isCurrentUser} key={review.id} review={review} />;
               })}
               {reviewsFetching && <ReviewListSkeleton displaySong isEditable={isCurrentUser} />}
+
+              {!reviewsFetching && reviews.length === 0 && <Text>No reviews yet. Be the first to write one!</Text>}
               <div ref={loaderRef} />
             </div>
           )}
