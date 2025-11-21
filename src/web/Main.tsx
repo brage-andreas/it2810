@@ -1,13 +1,13 @@
 import { PersistGate } from "redux-persist/integration/react";
+import { NuqsAdapter } from "nuqs/adapters/react-router/v6";
 import { Provider as ReduxProvider } from "react-redux";
-import { NuqsAdapter } from "nuqs/adapters/react";
 import { Provider as UrqlProvider } from "urql";
 import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
 import { SessionProvider } from "./session/SessionProvider.tsx";
-import "./index.css";
 import { StarField } from "./components/StarField.tsx";
 import { persistor, store } from "./state/store.ts";
+import "./index.css";
 import { client } from "./client/client.ts";
 import App from "./App.tsx";
 

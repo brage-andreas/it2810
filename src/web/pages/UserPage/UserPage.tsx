@@ -100,31 +100,28 @@ function UserPage() {
           <Statistics username={username} />
         </section>
 
-        <div>
-          <div className="flex flex-row">
-            <TabButton
-              activeTab={activeTab}
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
-              setActiveTab={setActiveTab}
-              tab="reviews"
-            />
-            <TabButton
-              activeTab={activeTab}
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
-              setActiveTab={setActiveTab}
-              tab="songs"
-            />
+        <div className="flex flex-col gap-4">
+          <div>
+            <div className="flex flex-row">
+              <TabButton
+                activeTab={activeTab}
+                // eslint-disable-next-line @typescript-eslint/no-misused-promises
+                setActiveTab={setActiveTab}
+                tab="reviews"
+              />
+              <TabButton
+                activeTab={activeTab}
+                // eslint-disable-next-line @typescript-eslint/no-misused-promises
+                setActiveTab={setActiveTab}
+                tab="songs"
+              />
+            </div>
+            <Divider />
           </div>
-          <Divider />
-        </div>
 
-        {/* TODO: Create ReviewList */}
-        <section className="flex flex-col gap-4">
-          {activeTab === "songs" ? (
-            <>
-              <Heading className="dark:text-zinc-400" level={2}>
-                Songs
-              </Heading>
+          {/* TODO: Create ReviewList */}
+          <section className="flex flex-col gap-4">
+            {activeTab === "songs" ? (
               <div className="flex flex-col gap-4">
                 <SongList
                   error={songsError}
@@ -137,21 +134,16 @@ function UserPage() {
                   songs={songsData?.songs.nodes ?? []}
                 />
               </div>
-            </>
-          ) : (
-            <>
-              <Heading className="dark:text-zinc-400" level={2}>
-                Reviews
-              </Heading>
+            ) : (
               <div className="flex flex-col gap-4">
                 {reviews.map((review) => {
                   return <ReviewCard displaySong={true} editable={isCurrentUser} key={review.id} review={review} />;
                 })}
                 <div ref={loaderRef} />
               </div>
-            </>
-          )}
-        </section>
+            )}
+          </section>
+        </div>
       </div>
     );
   }
@@ -161,7 +153,7 @@ const TabButton = (props: TabButtonProps) => {
   return (
     <Button
       className={cn(
-        "rounded-b-none pb-2 border-0 border-b-2 border-transparent",
+        "rounded-b-none pb-2 border-0 border-b-2 border-transparent text-lg!",
         props.activeTab === props.tab && "font-bold !border-zinc-400"
       )}
       onClick={() => {
