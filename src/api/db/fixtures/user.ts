@@ -2,18 +2,14 @@ import { faker } from "@faker-js/faker";
 import { type UserWrite } from "../../modules/user/user-types.ts";
 import { UsernameSchema } from "../../types/id.ts";
 
-const invalidUsername = (fixtures: Array<Omit<UserWrite, "avatarUri">>, username: string): boolean => {
-  const validation = UsernameSchema.safeParse(username);
-
-  if (validation.success === false) {
+const invalidUsername = (usernames: Set<string>, username: string): boolean => {
+  if (usernames.has(username)) {
     return true;
   }
 
-  const conflicts = fixtures.some((user) => {
-    return user.username === username;
-  });
+  const validation = UsernameSchema.safeParse(username);
 
-  if (conflicts) {
+  if (validation.success === false) {
     return true;
   }
 
@@ -21,7 +17,10 @@ const invalidUsername = (fixtures: Array<Omit<UserWrite, "avatarUri">>, username
 };
 
 export const getUserFixtures = (userCount: number): Array<Omit<UserWrite, "avatarUri">> => {
+  const usernames = new Set<string>();
   const userFixtures: Array<Omit<UserWrite, "avatarUri">> = [];
+
+  process.stdout.write(`Generating ${userCount} users...  `);
 
   for (let i = 0; i < userCount; i++) {
     const firstName = faker.person.firstName();
@@ -42,7 +41,7 @@ export const getUserFixtures = (userCount: number): Array<Omit<UserWrite, "avata
 
     do {
       unparsedUsername = faker.internet.username({ firstName, lastName }).toLowerCase();
-    } while (invalidUsername(userFixtures, unparsedUsername));
+    } while (invalidUsername(usernames, unparsedUsername));
 
     const username = UsernameSchema.parse(unparsedUsername);
 
@@ -51,6 +50,8 @@ export const getUserFixtures = (userCount: number): Array<Omit<UserWrite, "avata
       username,
     });
   }
+
+  console.log("Done.");
 
   return userFixtures;
 };

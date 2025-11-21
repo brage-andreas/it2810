@@ -11,6 +11,8 @@ import { ArtistIdSchema, SongIdSchema } from "../../types/id.ts";
 import { ArtistSchema } from "../artist/artist-types.ts";
 import { ValidationFailedError } from "../error.ts";
 
+const PLACEHOLDER_ARTIST_IMAGE_URL = "https://placehold.co/128x128/2b0a4a/ecab3d?text=Artist";
+
 export interface SpotifyService {
   getByTrackUrl: (trackUrl: SpotifyTrackUrl) => Promise<null | SongPreview>;
 }
@@ -54,7 +56,7 @@ export const mapSpotifyTrackToSong = (
   const createdAt = new Date().toISOString();
 
   const artists = spotifyArtists.map((artist) => {
-    const imageUrl = getLargestImage(artist.images);
+    const imageUrl = getLargestImage(artist.images) ?? PLACEHOLDER_ARTIST_IMAGE_URL;
     const id = ArtistIdSchema.parse(artist.id);
 
     return ArtistSchema.parse({

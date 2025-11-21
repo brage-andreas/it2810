@@ -8,6 +8,9 @@ export interface ReviewRepository {
   countsBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, number>>;
   /** This createdAt is featured here to allow for fixture creation with specific timestamps. It should normally be omitted. */
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
+  createMany: (
+    input: Array<{ createdAt?: Date; data: ReviewWrite; songId: SongId; username: Username }>
+  ) => Promise<void>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
   findById: (id: ReviewId) => Promise<null | Review>;
   findBySongId: (songId: SongId) => Promise<Array<Review>>;
@@ -79,6 +82,23 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       });
 
       return ReviewSchema.parse(review);
+    },
+
+    createMany: async (input) => {
+      const createData: Array<Prisma.ReviewCreateManyInput> = input.map((review) => {
+        return {
+          createdAt: review.createdAt,
+          rating: review.data.rating,
+          songId: review.songId,
+          text: review.data.text,
+          username: review.username,
+        };
+      });
+
+      await prisma.review.createMany({
+        data: createData,
+        skipDuplicates: true,
+      });
     },
 
     delete: async (id) => {

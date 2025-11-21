@@ -10,6 +10,9 @@ export interface ReviewService {
   countByUsername: (username?: Username) => Promise<number>;
   countsBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, number>>;
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
+  createMany: (
+    reviews: Array<{ createdAt?: Date; data: ReviewWrite; songId: SongId; username: Username }>
+  ) => Promise<void>;
   findById: (id: ReviewId) => Promise<null | Review>;
   findBySongIdAndUsername: (songId: SongId, username: Username) => Promise<null | Review>;
   findBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, Array<Review>>>;
@@ -60,6 +63,10 @@ export const getReviewService = (
       }
 
       return await reviewRepository.create(songId, username, data, createdAt);
+    },
+
+    createMany: async (reviews) => {
+      return await reviewRepository.createMany(reviews);
     },
 
     findById: async (id) => {

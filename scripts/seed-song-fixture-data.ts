@@ -8,7 +8,8 @@ import { type SongPreview } from "../src/api/modules/song/song-types.ts";
 // This file fetches songs from a public Spotify playlist and writes them to a local JSON file.
 // We then import that JSON file as fixture data.
 
-// https://open.spotify.com/playlist/2NaHU43dwBsMBaSOAf8rv7
+// https://open.spotify.com/playlist/2NaHU43dwBsMBaSOAf8rv7  Brage's playlist
+// https://open.spotify.com/playlist/6R8aNk6HDQ1YDl0ZBTip1f  Deathbrain's playlist
 const PLAYLIST_ID = "2NaHU43dwBsMBaSOAf8rv7";
 const OUTPUT_URL = new URL("songs.json", import.meta.url);
 const LIMIT = 20;

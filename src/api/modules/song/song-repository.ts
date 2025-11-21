@@ -137,6 +137,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
             artistId: artist.id,
           };
         }),
+        skipDuplicates: true,
       };
 
       const song = await prisma.song.create({

@@ -103,7 +103,7 @@ const getRating = (quality: number): number => {
   return Math.round(score);
 };
 
-const getReviewCount = () => {
+const getReviewCount = (maxReviewsPerSong: number) => {
   const randomNumber = Math.random();
 
   if (randomNumber < 0.05) {
@@ -114,15 +114,19 @@ const getReviewCount = () => {
     return 1;
   }
 
-  // Max 50 reviews
-  return Math.floor(Math.random() * 42) + 4;
+  const minimum = Math.min(4, maxReviewsPerSong);
+
+  return Math.floor(Math.random() * (maxReviewsPerSong - minimum)) + minimum;
 };
 
-export const getReviewFixtures = (songIds: Array<SongId>): Map<SongId, Array<ReviewWrite>> => {
+export const getReviewFixtures = (
+  songIds: Array<SongId>,
+  maxReviewsPerSong: number
+): Map<SongId, Array<ReviewWrite>> => {
   const result = new Map<SongId, Array<ReviewWrite>>();
 
   for (const songId of songIds) {
-    const reviewCount = getReviewCount();
+    const reviewCount = getReviewCount(maxReviewsPerSong);
     const songBias = getSongQuality();
 
     const reviews = Array.from({ length: reviewCount }, () => {
