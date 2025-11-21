@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import z from "zod";
 import { mapSpotifyTrackToSong } from "../src/api/modules/spotify/spotify-service.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../src/api/env.ts";
-import { type Song } from "../src/api/modules/song/song-types.ts";
+import { type SongPreview } from "../src/api/modules/song/song-types.ts";
 
 // https://open.spotify.com/playlist/2NaHU43dwBsMBaSOAf8rv7
 const PLAYLIST_ID = "2NaHU43dwBsMBaSOAf8rv7";
@@ -12,7 +12,7 @@ const LIMIT = 20;
 
 const spotify = SpotifyApi.withClientCredentials(SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET);
 
-const songs: Array<Song> = [];
+const songs: Array<SongPreview> = [];
 
 let offset = 0;
 let result;

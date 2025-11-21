@@ -5,6 +5,8 @@ import { type ArtistWrite } from "../artist/artist-types.ts";
 
 export interface SongRepository {
   countByArtistId: (artistId: ArtistId) => Promise<number>;
+  countByUsername: (username?: Username) => Promise<number>;
+  countFavoritedByUsername: (username?: Username) => Promise<number>;
   create: (songId: SongId, artists: Array<ArtistWrite>, data: SongWrite) => Promise<Song>;
   findById: (songId: SongId) => Promise<null | Song>;
   findFavoriteIdsByUsername: (username: Username) => Promise<Array<SongId>>;
@@ -63,6 +65,34 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
       return count;
     },
 
+    countByUsername: async (username) => {
+      let createdBy: Prisma.SongWhereInput["createdBy"] = undefined;
+
+      if (username) {
+        createdBy = {
+          equals: username,
+        };
+      }
+
+      const count = await prisma.song.count({
+        where: {
+          createdBy,
+        },
+      });
+
+      return count;
+    },
+
+    countFavoritedByUsername: async (username) => {
+      const count = await prisma.songFavorite.count({
+        where: {
+          username,
+        },
+      });
+
+      return count;
+    },
+
     create: async (id, artists, data) => {
       const uniqueGenres = [
         ...new Set(
@@ -109,6 +139,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
 
       const song = await prisma.song.create({
         data: {
+          createdBy: data.createdBy,
           id,
           imageUrl: data.imageUrl,
           popularity: data.popularity,
@@ -191,6 +222,14 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         };
       }
 
+      let createdBy: Prisma.SongWhereInput["createdBy"] = undefined;
+
+      if (filter.createdBy) {
+        createdBy = {
+          equals: filter.createdBy,
+        };
+      }
+
       let songFavorites: Prisma.SongWhereInput["songFavorites"] = undefined;
 
       if (filter.favoriteUsernames) {
@@ -252,6 +291,7 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         skip,
         take: page.first,
         where: {
+          createdBy,
           id: songsByIds,
           songArtist,
           songFavorites,

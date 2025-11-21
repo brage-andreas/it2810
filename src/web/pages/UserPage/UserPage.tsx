@@ -1,37 +1,64 @@
+import { parseAsStringEnum, useQueryState } from "nuqs";
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { useQuery } from "urql";
 import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
+import { Divider } from "../../components/catalyst-ui/Divider.tsx";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
+import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { useSession } from "../../session/use-session.ts";
 import ReviewCard from "../../components/ReviewCard.tsx";
+import { SongList } from "../../components/SongList.tsx";
+import { Statistics } from "../HomePage/Statistics.tsx";
 import { queries } from "../../client/queries.ts";
+import { cn } from "../../utils/cn.ts";
+
+type Tab = "reviews" | "songs";
+
+interface TabButtonProps {
+  activeTab: Tab;
+  setActiveTab: (tab: Tab) => void;
+  tab: Tab;
+}
 
 function UserPage() {
-  const [cursor, setCursor] = useState<null | string>(null);
+  const [activeTab, setActiveTab] = useQueryState(
+    "tab",
+    parseAsStringEnum<Tab>(["songs", "reviews"]).withDefault("reviews")
+  );
+
+  const [reviewCursor, setReviewCursor] = useState<null | string>(null);
+  const [songCursor, setSongCursor] = useState<null | string>(null);
   const session = useSession();
 
   const { username } = useParams<{ username: string }>();
 
   const [{ data: userData, error: userError, fetching: userFetching }] = useQuery(queries.user(username ?? ""));
   const [{ data: reviewsData, error: reviewsError, fetching: reviewsFetching }] = useQuery(
-    queries.reviews({ username: username ?? "" }, { after: cursor, first: 10 })
+    queries.reviews({ username: username ?? "" }, { after: reviewCursor, first: 10 })
   );
 
-  const fetching = userFetching || reviewsFetching;
-  const error = userError || reviewsError;
+  const [{ data: songsData, error: songsError, fetching: songsFetching }] = useQuery(
+    queries.songs({ createdBy: username ?? "" }, { after: songCursor, first: 10 })
+  );
 
-  const hasNextPage = reviewsData?.reviews.pageInfo.hasNextPage ?? false;
-  const endCursor = reviewsData?.reviews.pageInfo.endCursor ?? null;
+  const fetching = userFetching || reviewsFetching || songsFetching;
+  const error = userError || reviewsError || songsError;
+
+  const reviewsHasNextPage = reviewsData?.reviews.pageInfo.hasNextPage ?? false;
+  const reviewsEndCursor = reviewsData?.reviews.pageInfo.endCursor ?? null;
+
+  const songsHasNextPage = songsData?.songs.pageInfo.hasNextPage ?? false;
+  const songsEndCursor = songsData?.songs.pageInfo.endCursor ?? null;
 
   const initialFetching = fetching && reviewsData === undefined;
 
   const loaderRef = useInfiniteScroll({
-    hasNextPage,
+    hasNextPage: reviewsHasNextPage,
     isLoading: fetching,
     onLoadMore: () => {
-      setCursor(endCursor);
+      setReviewCursor(reviewsEndCursor);
     },
   });
 
@@ -67,18 +94,84 @@ function UserPage() {
 
         <section className="flex flex-col gap-4">
           <Heading className="dark:text-zinc-400" level={2}>
-            Reviews
+            Statistics
           </Heading>
-          <div className="flex flex-col gap-4">
-            {reviews.map((review) => {
-              return <ReviewCard displaySong={true} editable={isCurrentUser} key={review.id} review={review} />;
-            })}
-            <div ref={loaderRef} />
+
+          <Statistics username={username} />
+        </section>
+
+        <div>
+          <div className="flex flex-row">
+            <TabButton
+              activeTab={activeTab}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
+              setActiveTab={setActiveTab}
+              tab="reviews"
+            />
+            <TabButton
+              activeTab={activeTab}
+              // eslint-disable-next-line @typescript-eslint/no-misused-promises
+              setActiveTab={setActiveTab}
+              tab="songs"
+            />
           </div>
+          <Divider />
+        </div>
+
+        {/* TODO: Create ReviewList */}
+        <section className="flex flex-col gap-4">
+          {activeTab === "songs" ? (
+            <>
+              <Heading className="dark:text-zinc-400" level={2}>
+                Songs
+              </Heading>
+              <div className="flex flex-col gap-4">
+                <SongList
+                  error={songsError}
+                  fetching={songsFetching}
+                  hasNextPage={songsHasNextPage}
+                  initialFetching={fetching && songsData === undefined}
+                  onLoadMore={() => {
+                    return setSongCursor(songsEndCursor);
+                  }}
+                  songs={songsData?.songs.nodes ?? []}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <Heading className="dark:text-zinc-400" level={2}>
+                Reviews
+              </Heading>
+              <div className="flex flex-col gap-4">
+                {reviews.map((review) => {
+                  return <ReviewCard displaySong={true} editable={isCurrentUser} key={review.id} review={review} />;
+                })}
+                <div ref={loaderRef} />
+              </div>
+            </>
+          )}
         </section>
       </div>
     );
   }
 }
+
+const TabButton = (props: TabButtonProps) => {
+  return (
+    <Button
+      className={cn(
+        "rounded-b-none pb-2 border-0 border-b-2 border-transparent",
+        props.activeTab === props.tab && "font-bold !border-zinc-400"
+      )}
+      onClick={() => {
+        return props.setActiveTab(props.tab);
+      }}
+      plain
+    >
+      {props.tab === "songs" ? "Songs" : "Reviews"}
+    </Button>
+  );
+};
 
 export default UserPage;

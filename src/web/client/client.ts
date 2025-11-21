@@ -55,6 +55,16 @@ export const client = createClient({
             })) {
               cache.invalidate("Query", field.fieldKey);
             }
+
+            const allQueries = cache.inspectFields("Query");
+
+            const statisticsQueries = allQueries.filter((f) => {
+              return f.fieldName === "statistics";
+            });
+
+            for (const query of statisticsQueries) {
+              cache.invalidate("Query", "statistics", query.arguments || {});
+            }
           },
           createSong: (_result: CreateSongMutation, _args, cache) => {
             const allQueries = cache.inspectFields("Query");
@@ -73,6 +83,14 @@ export const client = createClient({
             for (const query of artistQueries) {
               cache.invalidate("Query", "artists", query.arguments || {});
             }
+
+            const statisticsQueries = allQueries.filter((f) => {
+              return f.fieldName === "statistics";
+            });
+
+            for (const query of statisticsQueries) {
+              cache.invalidate("Query", "statistics", query.arguments || {});
+            }
           },
           setSongFavorite: (_result: SetSongFavoriteMutation, _args, cache) => {
             const allQueries = cache.inspectFields("Query");
@@ -87,6 +105,14 @@ export const client = createClient({
               if (args?.input?.isFavorite === true) {
                 cache.invalidate("Query", "songs", query.arguments);
               }
+            }
+
+            const statisticsQueries = allQueries.filter((f) => {
+              return f.fieldName === "statistics";
+            });
+
+            for (const query of statisticsQueries) {
+              cache.invalidate("Query", "statistics", query.arguments || {});
             }
           },
           updateReview: (_result: UpdateReviewMutation, _args, cache) => {

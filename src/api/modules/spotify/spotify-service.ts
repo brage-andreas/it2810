@@ -1,13 +1,13 @@
 import { SpotifyApi, type Artist as SpotifyArtist, type Track } from "@spotify/web-api-ts-sdk";
 import { type SpotifyTrackUrl, SpotifyTrackUrlSchema } from "./spotify-types.ts";
+import { type SongPreview, SongPreviewSchema } from "../song/song-types.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../env.ts";
 import { ArtistIdSchema, SongIdSchema } from "../../types/id.ts";
-import { type Song, SongSchema } from "../song/song-types.ts";
 import { ArtistSchema } from "../artist/artist-types.ts";
 import { ValidationFailedError } from "../error.ts";
 
 export interface SpotifyService {
-  getByTrackUrl: (trackUrl: SpotifyTrackUrl) => Promise<null | Song>;
+  getByTrackUrl: (trackUrl: SpotifyTrackUrl) => Promise<null | SongPreview>;
 }
 
 function extractTrackId(input: string): string {
@@ -37,7 +37,7 @@ function getLargestImage(images?: Array<{ height: number; url: string; width: nu
   );
 }
 
-export const mapSpotifyTrackToSong = (spotifyTrack: Track, spotifyArtists: Array<SpotifyArtist>): Song => {
+export const mapSpotifyTrackToSong = (spotifyTrack: Track, spotifyArtists: Array<SpotifyArtist>): SongPreview => {
   const id = SongIdSchema.parse(spotifyTrack.id);
   const releasedAt = new Date(spotifyTrack.album.release_date).toISOString();
   const imageUrl = getLargestImage(spotifyTrack.album.images);
@@ -58,7 +58,7 @@ export const mapSpotifyTrackToSong = (spotifyTrack: Track, spotifyArtists: Array
     });
   });
 
-  return SongSchema.parse({
+  return SongPreviewSchema.parse({
     artists,
     createdAt,
     id,

@@ -4,6 +4,7 @@ import { type ReviewId, type SongId, SongIdSchema, type Username } from "../../t
 
 export interface ReviewRepository {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
+  countByUsername: (username?: Username) => Promise<number>;
   countsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, number>>;
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
@@ -28,6 +29,16 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
       });
 
       return result._avg.rating ?? null;
+    },
+
+    countByUsername: async (username) => {
+      const count = await prisma.review.count({
+        where: {
+          username,
+        },
+      });
+
+      return count;
     },
 
     countsBySongIds: async (songIds) => {

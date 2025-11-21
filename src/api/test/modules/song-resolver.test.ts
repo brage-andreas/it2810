@@ -45,6 +45,7 @@ describe("Song tests", () => {
                 title
                 popularity
                 releasedAt
+                createdBy
               }
               pageInfo {
                 endCursor
@@ -103,6 +104,7 @@ describe("Song tests", () => {
               title
               popularity
               releasedAt
+              createdBy
             }
           }
         `,

@@ -330,6 +330,30 @@ const leaderboardUsers = (filter: UsersQueryInput, page: Page) => {
   };
 };
 
+const statistics = (username?: string) => {
+  const query = graphql(`
+    query Statistics($username: ID) {
+      statistics(username: $username) {
+        communityStats {
+          reviewsWritten
+          songsAdded
+          songsFavorited
+        }
+        userStats {
+          reviewsWritten
+          songsAdded
+          songsFavorited
+        }
+      }
+    }
+  `);
+
+  return {
+    query,
+    variables: { username },
+  };
+};
+
 export const queries = {
   artist,
   artists,
@@ -340,6 +364,7 @@ export const queries = {
   song,
   songs,
   spotifyTrack,
+  statistics,
   user,
   usernameExists,
 };

@@ -46,6 +46,7 @@ export const typeDefs = `#graphql
   type Song implements Track {
     id: String!
     createdAt: String!
+    createdBy: ID!
     artists: [Artist!]!
     previewUrl: String
     imageUrl: String!
@@ -86,6 +87,7 @@ export const typeDefs = `#graphql
     orderBy: String
     orderDirection: String
     isFavorite: Boolean
+    createdBy: ID
   }
 
   type ArtistConnection {
@@ -128,12 +130,24 @@ export const typeDefs = `#graphql
     orderDirection: String
   }
 
+  type Statistics {
+    reviewsWritten: Int!
+    songsFavorited: Int!
+    songsAdded: Int!
+  }
+
+  type AggregatedStatistics {
+    communityStats: Statistics!
+    userStats: Statistics
+  }
+
   type Query {
     artist(id: ID!): Artist
     artists(input: ArtistsQueryInput, first: Int, after: String): ArtistConnection!
     song(id: ID!): Song
     songs(input: SongsQueryInput, first: Int, after: String): SongConnection!
     reviews(input: ReviewsQueryInput!, first: Int, after: String): ReviewConnection!
+    statistics(username: ID): AggregatedStatistics!
     myReview(input: ID!): Review
     averageRating(songId: ID!): Float
     spotifyTrack(trackUrl: String!): BaseSong

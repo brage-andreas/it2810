@@ -6,6 +6,8 @@ import { NotFoundError } from "../error.ts";
 
 export interface SongService {
   countByArtistId: (artistId: ArtistId) => Promise<number>;
+  countByUsername: (username?: Username) => Promise<number>;
+  countFavoritedByUsername: (username?: Username) => Promise<number>;
   create: (songId: SongId, artists: Array<ArtistWrite>, data: SongWrite) => Promise<Song>;
   findFavoriteIdsByUsername: (username: Username) => Promise<Array<SongId>>;
   findMany: (filter: SongFilter, page: SongPage) => Promise<Array<Song>>;
@@ -18,6 +20,14 @@ export const getSongService = (songRepository: SongRepository): SongService => {
       const count = await songRepository.countByArtistId(artistId);
 
       return count;
+    },
+
+    countByUsername: async (username) => {
+      return await songRepository.countByUsername(username);
+    },
+
+    countFavoritedByUsername: async (username) => {
+      return await songRepository.countFavoritedByUsername(username);
     },
 
     create: async (songId, artists, data) => {

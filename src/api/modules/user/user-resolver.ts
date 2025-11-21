@@ -20,6 +20,44 @@ export const Query: Resolvers["Query"] = {
     return ctx.user;
   },
 
+  statistics: async (_, input, ctx) => {
+    const username = UsernameSchema.optional().parse(input.username);
+
+    const totalStatsCalls = [
+      ctx.service.song.countByUsername(),
+      ctx.service.song.countFavoritedByUsername(),
+      ctx.service.review.countByUsername(),
+    ];
+
+    const userStatsCalls = username
+      ? [
+          ctx.service.song.countByUsername(username),
+          ctx.service.song.countFavoritedByUsername(username),
+          ctx.service.review.countByUsername(username),
+        ]
+      : [];
+
+    const [totalSongs, totalFavorited, totalReviews, userSongs, userFavorited, userReviews] = await Promise.all([
+      ...totalStatsCalls,
+      ...userStatsCalls,
+    ]);
+
+    return {
+      communityStats: {
+        reviewsWritten: totalReviews,
+        songsAdded: totalSongs,
+        songsFavorited: totalFavorited,
+      },
+      userStats: username
+        ? {
+            reviewsWritten: userReviews,
+            songsAdded: userSongs,
+            songsFavorited: userFavorited,
+          }
+        : undefined,
+    };
+  },
+
   user: async (_, input, ctx) => {
     const username = UsernameSchema.parse(input.username);
 

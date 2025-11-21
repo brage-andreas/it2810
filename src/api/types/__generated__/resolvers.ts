@@ -22,6 +22,12 @@ export type Scalars = {
   Float: { input: number; output: number; }
 };
 
+export type AggregatedStatistics = {
+  __typename?: 'AggregatedStatistics';
+  communityStats: Statistics;
+  userStats?: Maybe<Statistics>;
+};
+
 export type Artist = {
   __typename?: 'Artist';
   averageRating?: Maybe<Scalars['Float']['output']>;
@@ -146,6 +152,7 @@ export type Query = {
   song?: Maybe<Song>;
   songs: SongConnection;
   spotifyTrack?: Maybe<BaseSong>;
+  statistics: AggregatedStatistics;
   user?: Maybe<User>;
   usernameExists: Scalars['Boolean']['output'];
   users: UserConnection;
@@ -195,6 +202,11 @@ export type QuerySongsArgs = {
 
 export type QuerySpotifyTrackArgs = {
   trackUrl: Scalars['String']['input'];
+};
+
+
+export type QueryStatisticsArgs = {
+  username?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -277,11 +289,19 @@ export type SongWriteInput = {
 
 export type SongsQueryInput = {
   artistIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  createdBy?: InputMaybe<Scalars['ID']['input']>;
   isFavorite?: InputMaybe<Scalars['Boolean']['input']>;
   orderBy?: InputMaybe<Scalars['String']['input']>;
   orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;
   songIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+};
+
+export type Statistics = {
+  __typename?: 'Statistics';
+  reviewsWritten: Scalars['Int']['output'];
+  songsAdded: Scalars['Int']['output'];
+  songsFavorited: Scalars['Int']['output'];
 };
 
 export type Track = {
@@ -412,6 +432,7 @@ export type ResolversInterfaceTypes<_RefType extends Record<string, unknown>> = 
 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = {
+  AggregatedStatistics: ResolverTypeWrapper<AggregatedStatistics>;
   Artist: ResolverTypeWrapper<ArtistModel>;
   ArtistConnection: ResolverTypeWrapper<Omit<ArtistConnection, 'nodes'> & { nodes: Array<ResolversTypes['Artist']> }>;
   ArtistWriteInput: ArtistWriteInput;
@@ -437,6 +458,7 @@ export type ResolversTypes = {
   SongConnection: ResolverTypeWrapper<Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversTypes['Song']> }>;
   SongWriteInput: SongWriteInput;
   SongsQueryInput: SongsQueryInput;
+  Statistics: ResolverTypeWrapper<Statistics>;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   Track: ResolverTypeWrapper<ResolversInterfaceTypes<ResolversTypes>['Track']>;
   UpdateReviewInput: UpdateReviewInput;
@@ -448,6 +470,7 @@ export type ResolversTypes = {
 
 /** Mapping between all available schema types and the resolvers parents */
 export type ResolversParentTypes = {
+  AggregatedStatistics: AggregatedStatistics;
   Artist: ArtistModel;
   ArtistConnection: Omit<ArtistConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Artist']> };
   ArtistWriteInput: ArtistWriteInput;
@@ -473,6 +496,7 @@ export type ResolversParentTypes = {
   SongConnection: Omit<SongConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['Song']> };
   SongWriteInput: SongWriteInput;
   SongsQueryInput: SongsQueryInput;
+  Statistics: Statistics;
   String: Scalars['String']['output'];
   Track: ResolversInterfaceTypes<ResolversParentTypes>['Track'];
   UpdateReviewInput: UpdateReviewInput;
@@ -480,6 +504,11 @@ export type ResolversParentTypes = {
   UserConnection: Omit<UserConnection, 'nodes'> & { nodes: Array<ResolversParentTypes['User']> };
   UserWithFavorites: UserWithFavorites;
   UsersQueryInput: UsersQueryInput;
+};
+
+export type AggregatedStatisticsResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['AggregatedStatistics'] = ResolversParentTypes['AggregatedStatistics']> = {
+  communityStats?: Resolver<ResolversTypes['Statistics'], ParentType, ContextType>;
+  userStats?: Resolver<Maybe<ResolversTypes['Statistics']>, ParentType, ContextType>;
 };
 
 export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Artist'] = ResolversParentTypes['Artist']> = {
@@ -535,6 +564,7 @@ export type QueryResolvers<ContextType = Ctx, ParentType extends ResolversParent
   song?: Resolver<Maybe<ResolversTypes['Song']>, ParentType, ContextType, RequireFields<QuerySongArgs, 'id'>>;
   songs?: Resolver<ResolversTypes['SongConnection'], ParentType, ContextType, Partial<QuerySongsArgs>>;
   spotifyTrack?: Resolver<Maybe<ResolversTypes['BaseSong']>, ParentType, ContextType, RequireFields<QuerySpotifyTrackArgs, 'trackUrl'>>;
+  statistics?: Resolver<ResolversTypes['AggregatedStatistics'], ParentType, ContextType, Partial<QueryStatisticsArgs>>;
   user?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType, RequireFields<QueryUserArgs, 'username'>>;
   usernameExists?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<QueryUsernameExistsArgs, 'username'>>;
   users?: Resolver<ResolversTypes['UserConnection'], ParentType, ContextType, Partial<QueryUsersArgs>>;
@@ -574,6 +604,12 @@ export type SongConnectionResolvers<ContextType = Ctx, ParentType extends Resolv
   pageInfo?: Resolver<ResolversTypes['PageInfo'], ParentType, ContextType>;
 };
 
+export type StatisticsResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Statistics'] = ResolversParentTypes['Statistics']> = {
+  reviewsWritten?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  songsAdded?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  songsFavorited?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+};
+
 export type TrackResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Track'] = ResolversParentTypes['Track']> = {
   __resolveType: TypeResolveFn<'BaseSong' | 'Song', ParentType, ContextType>;
 };
@@ -600,6 +636,7 @@ export type UserWithFavoritesResolvers<ContextType = Ctx, ParentType extends Res
 };
 
 export type Resolvers<ContextType = Ctx> = {
+  AggregatedStatistics?: AggregatedStatisticsResolvers<ContextType>;
   Artist?: ArtistResolvers<ContextType>;
   ArtistConnection?: ArtistConnectionResolvers<ContextType>;
   BaseSong?: BaseSongResolvers<ContextType>;
@@ -610,6 +647,7 @@ export type Resolvers<ContextType = Ctx> = {
   ReviewConnection?: ReviewConnectionResolvers<ContextType>;
   Song?: SongResolvers<ContextType>;
   SongConnection?: SongConnectionResolvers<ContextType>;
+  Statistics?: StatisticsResolvers<ContextType>;
   Track?: TrackResolvers<ContextType>;
   User?: UserResolvers<ContextType>;
   UserConnection?: UserConnectionResolvers<ContextType>;

@@ -63,6 +63,7 @@ export function makeSong(input: Partial<Song> = {}): Song {
   return {
     artists: [],
     createdAt: faker.date.recent().toISOString(),
+    createdBy: UsernameSchema.parse(faker.string.uuid()),
     id: SongIdSchema.parse(faker.string.alphanumeric(22)),
     imageUrl: faker.internet.url(),
     popularity: faker.number.int({ max: 100, min: 0 }),

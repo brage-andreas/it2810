@@ -1,6 +1,6 @@
+import { SongIdSchema, type Username, UsernameSchema } from "../../types/id.ts";
 import { SongFilterInputSchema, SongInputSchema } from "./song-types.ts";
 import { type Resolvers } from "../../types/resolver-graphql-types.ts";
-import { SongIdSchema, type Username } from "../../types/id.ts";
 import { getPageSchema } from "../../types/pagination.ts";
 import { UnauthorizedError } from "../error.ts";
 
@@ -44,6 +44,7 @@ export const Query: Resolvers["Query"] = {
     const data = await ctx.service.song.findMany(
       {
         artistIds: filter.artistIds,
+        createdBy: filter.createdBy,
         favoriteUsernames,
         orderBy: filter.orderBy,
         orderDirection: filter.orderDirection,
@@ -74,7 +75,9 @@ export const Mutation: Resolvers["Mutation"] = {
       throw new UnauthorizedError("Unauthorized access for this request.");
     }
 
-    const { artists, data, id } = SongInputSchema.parse(input);
+    const username = UsernameSchema.parse(ctx.user.username);
+
+    const { artists, data, id } = SongInputSchema.parse({ ...input, data: { ...input.data, createdBy: username } });
 
     return await ctx.service.song.create(id, artists, data);
   },

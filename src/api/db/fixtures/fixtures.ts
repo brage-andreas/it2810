@@ -11,6 +11,18 @@ const context = await createContext();
 const now = new Date();
 const arbitraryPastDate = new Date("2025-01-05T00:00:00Z");
 
+const userFixtures = getUserFixtures(50);
+
+const userCalls = userFixtures.map(async (data) => {
+  const createdAt = faker.date.between({ from: arbitraryPastDate, to: now });
+
+  return context.service.user.create("password", data, createdAt);
+});
+
+process.stdout.write(`Seeding database with fixture data for ${userCalls.length} users...  `);
+await Promise.all(userCalls);
+console.log("Done.");
+
 const released = new Map<SongId, Date>();
 const songIds: Array<SongId> = [];
 
@@ -23,7 +35,12 @@ const songCalls = songFixtures.map(async (data) => {
   released.set(id, new Date(song.releasedAt));
   songIds.push(id);
 
-  return context.service.song.create(id, artists, song);
+  const songWithUser = {
+    ...song,
+    createdBy: userFixtures[faker.number.int({ max: userFixtures.length - 1, min: 0 })].username,
+  };
+
+  return context.service.song.create(id, artists, songWithUser);
 });
 
 process.stdout.write(`Seeding database with fixture data for ${songCalls.length} songs...  `);
@@ -32,18 +49,6 @@ console.log("Done.");
 
 const reviewFixtures = getReviewFixtures(songIds);
 const reviewFixturesArray = [...reviewFixtures.entries()];
-
-const userFixtures = getUserFixtures(50);
-
-const userCalls = userFixtures.map(async (data) => {
-  const createdAt = faker.date.between({ from: arbitraryPastDate, to: now });
-
-  return context.service.user.create("password", data, createdAt);
-});
-
-process.stdout.write(`Seeding database with fixture data for ${userCalls.length} users...  `);
-await Promise.all(userCalls);
-console.log("Done.");
 
 const index = new Map<SongId, number>();
 
