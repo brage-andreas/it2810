@@ -19,10 +19,11 @@ import { MusicSearch } from "../../components/MusicSearch.tsx";
 import { useSession } from "../../session/use-session.ts";
 
 interface Props {
+  filter: SongsQueryInput;
   setFilter: Dispatch<SetStateAction<SongsQueryInput>>;
 }
 
-function SongFilters({ setFilter }: Props) {
+function SongFilters({ filter, setFilter }: Props) {
   const session = useSession();
 
   // SongFilters owns the filter states to allow clearing them from the badges
@@ -79,6 +80,7 @@ function SongFilters({ setFilter }: Props) {
         />
         <ArtistCombobox
           artist={artist}
+          hasFavoritedSong={filter.isFavorite ?? undefined}
           onChange={(artistId) => {
             setFilter((prev) => {
               return {
@@ -91,6 +93,7 @@ function SongFilters({ setFilter }: Props) {
           // eslint-disable-next-line @typescript-eslint/no-misused-promises
           setArtist={setArtist}
           setSearch={setArtistSearch}
+          songSearchTerm={filter.searchTerm ?? undefined}
         />
         <SongSort
           onChange={(orderBy) => {

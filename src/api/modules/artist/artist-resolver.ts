@@ -1,7 +1,8 @@
 import { type Resolvers } from "../../types/resolver-graphql-types.ts";
+import { ArtistIdSchema, type Username } from "../../types/id.ts";
 import { ArtistFilterInputSchema } from "./artist-types.ts";
 import { getPageSchema } from "../../types/pagination.ts";
-import { ArtistIdSchema } from "../../types/id.ts";
+import { UnauthorizedError } from "../error.ts";
 
 export const Artist: Resolvers["Artist"] = {
   averageRating: async (parent, _, ctx) => {
@@ -30,10 +31,24 @@ export const Query: Resolvers["Query"] = {
     const filter = ArtistFilterInputSchema.parse(input);
     const page = getPageSchema(ArtistIdSchema).parse({ after, first });
 
+    let favoriteUsernames: Array<Username> | undefined = undefined;
+
+    if (filter.hasFavoritedSong) {
+      if (!ctx.user) {
+        throw new UnauthorizedError("Unauthorized access for this request.");
+      }
+
+      favoriteUsernames = [ctx.user.username];
+    }
+
     const searchTerm = filter.searchTerm?.trim();
 
     const data = await ctx.service.artist.findMany(
-      { ...filter, searchTerm },
+      {
+        ...filter,
+        favoriteUsernames,
+        searchTerm,
+      },
       { after: page.after, first: page.first + 1 }
     );
 

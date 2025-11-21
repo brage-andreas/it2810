@@ -97,6 +97,8 @@ export const typeDefs = `#graphql
 
   input ArtistsQueryInput {
     searchTerm: String
+    songSearchTerm: String
+    hasFavoritedSong: Boolean
     orderBy: String
     orderDirection: String
   }

@@ -1,7 +1,7 @@
 import z from "zod";
-import { getPageSchema } from "../../types/pagination.ts";
+import { ArtistIdSchema, UsernameSchema } from "../../types/id.ts";
 import { IsoDateTime } from "../../types/iso-datetime.ts";
-import { ArtistIdSchema } from "../../types/id.ts";
+import { getPageSchema } from "../../types/pagination.ts";
 
 export const ArtistPageSchema = getPageSchema(ArtistIdSchema);
 
@@ -23,16 +23,21 @@ export const ArtistWriteSchema = ArtistSchema.pick({
 });
 
 export const ArtistFilterSchema = z.object({
+  favoriteUsernames: UsernameSchema.array().optional(),
   orderBy: z.enum(["name", "popularity"]).optional(),
   orderDirection: z.enum(["asc", "desc"]).optional(),
   searchTerm: z.string().optional(),
+  songSearchTerm: z.string().optional(),
 });
 
-export const ArtistFilterInputSchema = ArtistPageSchema.extend(ArtistFilterSchema.shape)
+export const ArtistFilterInputSchema = ArtistPageSchema.extend(
+  ArtistFilterSchema.omit({ favoriteUsernames: true }).shape
+)
+  .extend({ hasFavoritedSong: z.boolean().optional() })
   .optional()
   .default({
     ...ArtistPageSchema.parse({}),
-    ...ArtistFilterSchema.parse({}),
+    ...ArtistFilterSchema.omit({ favoriteUsernames: true }).parse({}),
   });
 
 export type Artist = z.infer<typeof ArtistSchema>;

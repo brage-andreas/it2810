@@ -49,9 +49,11 @@ export type ArtistWriteInput = {
 };
 
 export type ArtistsQueryInput = {
+  hasFavoritedSong?: InputMaybe<Scalars['Boolean']['input']>;
   orderBy?: InputMaybe<Scalars['String']['input']>;
   orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;
+  songSearchTerm?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type BaseSong = Track & {
@@ -257,6 +259,7 @@ export type Song = Track & {
   artists: Array<Artist>;
   averageRating?: Maybe<Scalars['Float']['output']>;
   createdAt: Scalars['String']['output'];
+  createdBy: Scalars['ID']['output'];
   id: Scalars['String']['output'];
   imageUrl: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];

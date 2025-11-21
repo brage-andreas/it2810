@@ -55,9 +55,11 @@ export type ArtistWriteInput = {
 };
 
 export type ArtistsQueryInput = {
+  hasFavoritedSong?: InputMaybe<Scalars['Boolean']['input']>;
   orderBy?: InputMaybe<Scalars['String']['input']>;
   orderDirection?: InputMaybe<Scalars['String']['input']>;
   searchTerm?: InputMaybe<Scalars['String']['input']>;
+  songSearchTerm?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type BaseSong = Track & {
@@ -263,6 +265,7 @@ export type Song = Track & {
   artists: Array<Artist>;
   averageRating?: Maybe<Scalars['Float']['output']>;
   createdAt: Scalars['String']['output'];
+  createdBy: Scalars['ID']['output'];
   id: Scalars['String']['output'];
   imageUrl: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];
@@ -588,6 +591,7 @@ export type SongResolvers<ContextType = Ctx, ParentType extends ResolversParentT
   artists?: Resolver<Array<ResolversTypes['Artist']>, ParentType, ContextType>;
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  createdBy?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;

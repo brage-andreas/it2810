@@ -77,7 +77,7 @@ function Page() {
       </div>
 
       <div className="flex flex-col gap-4">
-        <SongFilters setFilter={setFilter} />
+        <SongFilters filter={filter} setFilter={setFilter} />
 
         <SongList
           error={error}

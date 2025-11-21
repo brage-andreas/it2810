@@ -11,20 +11,39 @@ interface ArtistOption {
 
 interface Props {
   artist: ArtistOption | null;
+  hasFavoritedSong?: boolean;
   onChange: (artistId: null | string) => void;
   search: string;
   setArtist: (artist: ArtistOption | null) => void;
   setSearch: (search: string) => void;
+  songSearchTerm?: string;
 }
 
-export const ArtistCombobox = ({ artist, onChange, search, setArtist, setSearch }: Props) => {
+export const ArtistCombobox = ({
+  artist,
+  hasFavoritedSong,
+  onChange,
+  search,
+  setArtist,
+  setSearch,
+  songSearchTerm,
+}: Props) => {
   const [debouncedSearch] = useDebounce(search, 300);
 
   useEffect(() => {
     onChange(artist?.artistId ?? null);
   }, [artist, onChange]);
 
-  const [{ data }] = useQuery(queries.artists({ searchTerm: debouncedSearch }, { after: null, first: 10 }));
+  const [{ data }] = useQuery(
+    queries.artists(
+      {
+        hasFavoritedSong,
+        searchTerm: debouncedSearch,
+        songSearchTerm,
+      },
+      { after: null, first: 10 }
+    )
+  );
 
   const artists = useMemo(() => {
     return (

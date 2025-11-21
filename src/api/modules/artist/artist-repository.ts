@@ -79,6 +79,47 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
         };
       }
 
+      const songSearchTerm = filter.songSearchTerm?.trim();
+      let songArtist: Prisma.ArtistWhereInput["songArtist"] | undefined = undefined;
+
+      if (songSearchTerm || filter.favoriteUsernames) {
+        let songSearch: Prisma.SongWhereInput["title"] | undefined = undefined;
+
+        if (songSearchTerm) {
+          songSearch = {
+            contains: songSearchTerm,
+            mode: "insensitive",
+          };
+        }
+
+        let songFavorites: Prisma.SongWhereInput["songFavorites"] = undefined;
+
+        if (filter.favoriteUsernames) {
+          songFavorites = {
+            some: {
+              username: {
+                in: filter.favoriteUsernames,
+              },
+            },
+          };
+        }
+
+        songArtist = {
+          some: {
+            song: {
+              AND: [
+                {
+                  title: songSearch,
+                },
+                {
+                  songFavorites,
+                },
+              ],
+            },
+          },
+        };
+      }
+
       let orderBy: Prisma.ArtistOrderByWithRelationInput | undefined = undefined;
 
       if (filter.orderBy) {
@@ -113,6 +154,7 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
         take: page.first + 1,
         where: {
           name,
+          songArtist,
         },
       });
 
