@@ -96,7 +96,7 @@ const ReviewCard = (props: ReviewCardProps) => {
   };
 
   return (
-    <div
+    <article
       aria-label="Review card"
       className={cn(
         "flex flex-col gap-3 bg-white/5 border border-white/10 rounded-lg p-4 backdrop-blur-md",
@@ -157,7 +157,7 @@ const ReviewCard = (props: ReviewCardProps) => {
           </div>
         </>
       )}
-    </div>
+    </article>
   );
 };
 

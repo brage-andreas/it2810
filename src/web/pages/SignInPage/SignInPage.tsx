@@ -43,7 +43,7 @@ export default function SignInPage() {
   };
 
   return (
-    <main className="flex grow items-center justify-center">
+    <div className="flex grow items-center justify-center">
       <section className="max-w-md w-full p-10 rounded-3xl bg-white/5 border border-white/10 flex flex-col gap-8 items-center">
         <Heading>Sign in to RAYS</Heading>
         {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
@@ -81,6 +81,6 @@ export default function SignInPage() {
           </Link>
         </Text>
       </section>
-    </main>
+    </div>
   );
 }

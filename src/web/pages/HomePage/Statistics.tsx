@@ -31,7 +31,7 @@ export const Statistics = ({ username }: Props) => {
   }
 
   return (
-    <div className="flex flex-wrap gap-4">
+    <article className="flex flex-wrap gap-4">
       {fetching ? (
         <>
           <StatSkeletonCard />
@@ -90,7 +90,7 @@ export const Statistics = ({ username }: Props) => {
           </>
         )
       )}
-    </div>
+    </article>
   );
 };
 
@@ -150,7 +150,7 @@ export const StatCard = ({ className, communityStats, loggedIn, to, userIsCurren
   }
 
   return (
-    <div className={sharedClasses}>
+    <section className={sharedClasses}>
       <StatCardContent
         description={description}
         label={label}
@@ -158,7 +158,7 @@ export const StatCard = ({ className, communityStats, loggedIn, to, userIsCurren
         totalValue={communityStats.value}
         value={value}
       />
-    </div>
+    </section>
   );
 };
 

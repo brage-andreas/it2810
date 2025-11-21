@@ -38,9 +38,9 @@ function HomePage() {
 
       <section className="flex flex-col gap-4">
         {session.status === "authenticated" ? (
-          <SectionHeading>Your statistics</SectionHeading>
+          <Heading className="dark:text-zinc-400">Your statistics</Heading>
         ) : (
-          <SectionHeading>Global statistics</SectionHeading>
+          <Heading className="dark:text-zinc-400">Global statistics</Heading>
         )}
         <Statistics />
       </section>
@@ -135,7 +135,7 @@ const CarouselSection = ({ error, fallback, fetching, link, songs, title }: Caro
   return (
     <section className={cn("flex flex-col", noSongs ? "gap-2" : "gap-4")}>
       <div className="flex items-center justify-between">
-        <SectionHeading>{title}</SectionHeading>
+        <Heading className="dark:text-zinc-400">{title}</Heading>
 
         <Link aria-label={`See more ${title.toLowerCase()} songs`} className="dark:text-white" to={link}>
           See more
@@ -151,10 +151,6 @@ const CarouselSection = ({ error, fallback, fetching, link, songs, title }: Caro
       )}
     </section>
   );
-};
-
-const SectionHeading = ({ children }: { children: ReactNode }) => {
-  return <Heading className="dark:text-zinc-400">{children}</Heading>;
 };
 
 interface CarouselProps {

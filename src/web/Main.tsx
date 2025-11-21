@@ -34,11 +34,11 @@ createRoot(element).render(
                 <StarField className="opacity-15" reducedStarCount />
               </div>
 
-              <main className="min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">
+              <div className="min-h-screen w-full px-4 sm:px-6 lg:px-8 py-8">
                 <div className="relative container flex flex-col gap-8 max-w-5xl mx-auto">
                   <App />
                 </div>
-              </main>
+              </div>
             </NuqsAdapter>
           </SessionProvider>
         </UrqlProvider>

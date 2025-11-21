@@ -19,19 +19,20 @@ function App() {
       <ScrollToTop />
 
       <Navbar />
-
-      <Routes>
-        <Route element={<NotFoundPage name="Page" />} path="*" />
-        <Route element={<HomePage />} path="/" />
-        <Route element={<SongListPage />} path="/songs" />
-        <Route element={<SongPage />} path="/song/:id" />
-        <Route element={<ArtistPage />} path="/artist/:id" />
-        <Route element={<ArtistListPage />} path="artists" />
-        <Route element={<SignInPage />} path="/sign-in" />
-        <Route element={<RegisterPage />} path="/register" />
-        <Route element={<UserPage />} path="/user/:username" />
-        <Route element={<LeaderboardPage />} path="/leaderboard" />
-      </Routes>
+      <main className="h-full">
+        <Routes>
+          <Route element={<NotFoundPage name="Page" />} path="*" />
+          <Route element={<HomePage />} path="/" />
+          <Route element={<SongListPage />} path="/songs" />
+          <Route element={<SongPage />} path="/song/:id" />
+          <Route element={<ArtistPage />} path="/artist/:id" />
+          <Route element={<ArtistListPage />} path="artists" />
+          <Route element={<SignInPage />} path="/sign-in" />
+          <Route element={<RegisterPage />} path="/register" />
+          <Route element={<UserPage />} path="/user/:username" />
+          <Route element={<LeaderboardPage />} path="/leaderboard" />
+        </Routes>
+      </main>
 
       <footer className="flex flex-row gap-4 mt-16 mb-4">
         <img alt="R☆YS Logo" className="w-12 h-12 rounded-md" src="/project2/rays.png" />

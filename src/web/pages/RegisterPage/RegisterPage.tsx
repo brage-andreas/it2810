@@ -95,7 +95,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex grow items-center justify-center">
+    <div className="flex grow items-center justify-center">
       <section className="max-w-md w-full p-10 rounded-3xl bg-white/5 border border-white/10 flex flex-col gap-8 items-center">
         <Heading>Become a RAYS member</Heading>
         {error ? (
@@ -151,6 +151,6 @@ export default function RegisterPage() {
           </Link>
         </Text>
       </section>
-    </main>
+    </div>
   );
 }

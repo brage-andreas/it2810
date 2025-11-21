@@ -26,7 +26,7 @@ function ArtistListPage() {
   const endCursor = data?.artists.pageInfo.endCursor ?? null;
 
   return (
-    <main className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8">
       <section className="flex flex-col gap-0">
         <Heading className="text-2xl overflow-hidden font-lacquer">Meet the Makers!</Heading>
         <Text>Discover great artists you can brag about before they're mainstream.</Text>
@@ -43,7 +43,7 @@ function ArtistListPage() {
           return setCursor(endCursor);
         }}
       />
-    </main>
+    </div>
   );
 }
 

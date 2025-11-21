@@ -36,7 +36,7 @@ export const ArtistList = ({ artists, error, fetching, hasNextPage, initialFetch
   }
 
   return (
-    <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3" role="list">
+    <article className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3" role="list">
       {initialFetching ? (
         <ArtistListSkeleton />
       ) : (
@@ -46,7 +46,7 @@ export const ArtistList = ({ artists, error, fetching, hasNextPage, initialFetch
       )}
       {fetching && <ArtistListSkeleton />}
       <div ref={loaderRef} />
-    </div>
+    </article>
   );
 };
 

@@ -53,7 +53,7 @@ function ArtistFilters({ setFilter }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
+      <div aria-label="search and sorting" className="flex flex-row gap-3 flex-wrap sm:flex-nowrap">
         <MusicSearch
           onChange={handleSearchChange}
           search={search}
@@ -69,7 +69,7 @@ function ArtistFilters({ setFilter }: Props) {
         />
       </div>
 
-      <div className="flex flex-row gap-2 flex-wrap">
+      <div aria-label="badges" className="flex flex-row gap-2 flex-wrap">
         {showSearchFilter && (
           <BadgeButton
             color="cyan"

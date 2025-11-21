@@ -63,7 +63,7 @@ function SongFilters({ filter, setFilter }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-row gap-4 flex-wrap sm:flex-nowrap">
+      <section aria-label="search and sorting" className="flex flex-row gap-4 flex-wrap sm:flex-nowrap">
         <MusicSearch
           onChange={(values) => {
             setFilter((prev) => {
@@ -134,9 +134,9 @@ function SongFilters({ filter, setFilter }: Props) {
             )}
           </Button>
         )}
-      </div>
+      </section>
 
-      <div className="flex flex-row gap-2 flex-wrap min-h-6">
+      <section aria-label="badges" className="flex flex-row gap-2 flex-wrap min-h-6">
         {showSearchFilter && (
           <BadgeButton
             color="cyan"
@@ -207,7 +207,7 @@ function SongFilters({ filter, setFilter }: Props) {
             <IconX size={16} />
           </BadgeButton>
         )}
-      </div>
+      </section>
     </div>
   );
 }

@@ -238,10 +238,10 @@ const Podium = (props: { fetching: boolean; initialFetching: boolean; users: Arr
 
 const UserList = (props: { fetching: boolean; initialFetching: boolean; users: Array<LeaderboardUserFragment> }) => {
   const contentBig = (
-    <article className="max-sm:hidden flex flex-col gap-4">
+    <div className="max-sm:hidden flex flex-col gap-4">
       {props.users.map((user, index) => {
         return (
-          <div
+          <article
             className="flex flex-row items-center gap-3 p-3 border bg-white/5 border-white/10 rounded-lg backdrop-blur-lg"
             key={user.username}
           >
@@ -252,10 +252,10 @@ const UserList = (props: { fetching: boolean; initialFetching: boolean; users: A
             <Text>by</Text>
 
             <UserBox user={user} />
-          </div>
+          </article>
         );
       })}
-    </article>
+    </div>
   );
 
   const contentSmall = (

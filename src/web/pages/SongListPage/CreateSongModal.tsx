@@ -111,10 +111,10 @@ export const CreateSongModal = ({ createSong, isOpen, onClose, onSuccess }: Prop
 
   return (
     <Dialog onClose={close} open={isOpen} size="4xl">
-      <div className="flex flex-row justify-between">
+      <header className="flex flex-row justify-between">
         <DialogTitle>Add a song</DialogTitle>
         <DialogCloseButton onClick={close} />
-      </div>
+      </header>
 
       <DialogBody className="grid gap-6 md:grid-cols-2">
         {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}

@@ -21,7 +21,7 @@ export const SongCard = ({ className, song }: SongCardProps) => {
   const colorScheme = getReviewColorScheme(song.averageRating ?? null, song.reviewCount);
 
   return (
-    <section
+    <article
       className={cn("flex flex-col gap-0 w-full bg-white/5 border border-white/10 rounded-lg", className)}
       data-testid="song-card"
       role="listitem"
@@ -36,7 +36,7 @@ export const SongCard = ({ className, song }: SongCardProps) => {
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-20 rounded-t-sm bg-linear-to-t from-black/75 via-black/45 to-transparent"
         />
-        <div className="absolute inset-x-2 bottom-2 flex flex-col gap-0 overflow-hidden">
+        <section className="absolute inset-x-2 bottom-2 flex flex-col gap-0 overflow-hidden">
           <Subheading
             className="text-white text-lg/5 truncate drop-shadow-lg"
             data-testid="song-card-title"
@@ -53,14 +53,14 @@ export const SongCard = ({ className, song }: SongCardProps) => {
               return `${artist.name}${isLast ? "" : ", "}`;
             })}
           </Text>
-        </div>
+        </section>
       </Link>
 
       <div
         className={cn("flex rounded-b-lg justify-between items-center px-2 py-1 gap-2", colorScheme.bg)}
         data-testid="song-card-bottom-section"
       >
-        <section className="flex flex-row gap-2 items-center">
+        <div className="flex flex-row gap-2 items-center">
           <IconStarFilled
             aria-label="star"
             className={cn("drop-shadow", song.averageRating == null ? "text-amber-600/50" : "text-amber-400")}
@@ -78,7 +78,7 @@ export const SongCard = ({ className, song }: SongCardProps) => {
               </Text>
             )}
           </div>
-        </section>
+        </div>
 
         {session.status === "authenticated" && (
           <FavoriteButton
@@ -89,6 +89,6 @@ export const SongCard = ({ className, song }: SongCardProps) => {
           />
         )}
       </div>
-    </section>
+    </article>
   );
 };

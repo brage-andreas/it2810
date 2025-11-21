@@ -63,7 +63,7 @@ function ArtistPage() {
         <ArtistBox artist={artist} colors={colors} />
       </Glow>
 
-      <section className="flex flex-col gap-4">
+      <section aria-label="discography" className="flex flex-col gap-4">
         <Heading className="text-xl dark:text-zinc-400" level={2}>
           Discography
         </Heading>
