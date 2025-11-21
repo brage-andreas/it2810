@@ -151,8 +151,14 @@ const ReviewCard = (props: ReviewCardProps) => {
             {props.editable && <UpdateButton className="max-sm:hidden" setIsUpdate={setIsEditing} />}
           </div>
 
-          <div className="flex flex-row items-center justify-between">
-            {props.review.text ? <Text>{props.review.text}</Text> : <Text className="italic">No review comment.</Text>}
+          <div className="flex flex-row items-center justify-between grow min-w-0">
+            {props.review.text ? (
+              <Text className="truncate" title={props.review.text}>
+                {props.review.text}
+              </Text>
+            ) : (
+              <Text className="italic">No review comment.</Text>
+            )}
             {props.editable && <UpdateButton className="sm:hidden" setIsUpdate={setIsEditing} />}
           </div>
         </>
