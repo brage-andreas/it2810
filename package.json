@@ -25,6 +25,7 @@
     "migrate": "prisma migrate dev --schema=./src/api/db/schema.prisma",
     "migrate:reset": "prisma migrate reset --schema=./src/api/db/schema.prisma",
     "migrate:reset-force": "prisma migrate reset --schema=./src/api/db/schema.prisma --force --skip-generate",
+    "migrate:reset-force-with-fixtures": "prisma migrate reset --schema=./src/api/db/schema.prisma --force --skip-generate && tsx src/api/db/fixtures/fixtures.ts",
     "migrate:fixtures": "prisma migrate dev --schema=./src/api/db/schema.prisma && tsx src/api/db/fixtures/fixtures.ts",
     "seed": "tsx scripts/seed-song-fixture-data.ts",
     "test": "vitest",

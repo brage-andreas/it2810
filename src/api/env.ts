@@ -6,7 +6,11 @@ function assert(condition: unknown, message: string): asserts condition {
   }
 }
 
-dotenv.config({ path: ".env", quiet: true });
+dotenv.config({
+  override: false,
+  path: ".env",
+  quiet: true,
+});
 
 // Use .env.production in prod
 if (process.env.NODE_ENV === "production") {

@@ -16,13 +16,14 @@ export const FavoriteButton = ({ className, isFavorite, onClick, size = "1.2em",
   return (
     <Element
       className={cn("p-1 text-amber-700 cursor-pointer", className)}
+      data-testid="toggle-favorite-button"
       onClick={onClick}
       title={isFavorite ? "Remove from favorites" : "Add to favorites"}
     >
       {isFavorite ? (
-        <IconHeartFilled className="text-red-500" size={size} />
+        <IconHeartFilled className="text-red-500" data-testid="icon-heart-filled" size={size} />
       ) : (
-        <IconHeart className="text-zinc-500" size={size} stroke={2.25} />
+        <IconHeart className="text-zinc-500" data-testid="icon-heart" size={size} stroke={2.25} />
       )}
     </Element>
   );

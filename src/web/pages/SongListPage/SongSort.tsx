@@ -45,6 +45,7 @@ export const SongSort = ({ onChange, setSort, sort }: Props) => {
     <div className="flex flex-row gap-2">
       <Listbox
         anchor="bottom"
+        aria-label="Sort songs by"
         defaultValue={SongDefaultOrderBy}
         onChange={(val) => {
           setSort({
@@ -65,6 +66,7 @@ export const SongSort = ({ onChange, setSort, sort }: Props) => {
       <Button
         aria-label={`Sort songs ${sort.orderDirection}`}
         className="inline-flex items-center"
+        data-testid="song-sort-direction-toggle"
         onClick={() => {
           const newDir = sort.orderDirection === "asc" ? "desc" : "asc";
           setSort({

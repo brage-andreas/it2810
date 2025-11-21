@@ -7,7 +7,7 @@ function globalSetup() {
     throw new Error("TEST_DATABASE_URL is not set in environment variables");
   }
 
-  if (URL.canParse(process.env.TEST_DATABASE_URL)) {
+  if (!URL.canParse(process.env.TEST_DATABASE_URL)) {
     throw new Error("Invalid TEST_DATABASE_URL set in environment variables");
   }
 
@@ -19,7 +19,8 @@ function globalSetup() {
 
   process.stdout.write("Resetting test database...  ");
 
-  execSync("npm run migrate:reset-force", {
+  // Start every round of e2e tests with a clear database with seeded data to avoid using tainted data from previous runs
+  execSync("npm run migrate:reset-force-with-fixtures", {
     env: { ...process.env, DATABASE_URL: testDatabaseUrl.toString() },
     stdio: "inherit",
   });

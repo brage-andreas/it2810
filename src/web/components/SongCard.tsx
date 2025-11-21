@@ -23,6 +23,7 @@ export const SongCard = ({ className, song }: SongCardProps) => {
   return (
     <section
       className={cn("flex flex-col gap-0 w-full bg-white/5 border border-white/10 rounded-lg", className)}
+      data-testid="song-card"
       role="listitem"
     >
       <Link className="relative" draggable={false} to={`/song/${song.id}`}>

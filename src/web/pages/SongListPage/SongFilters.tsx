@@ -120,6 +120,7 @@ function SongFilters({ filter, setFilter }: Props) {
           <Button
             aria-label={isFavorite ? "Show all songs" : "Show only favorite songs"}
             className="inline-flex items-center"
+            data-testid="toggle-favorite-filter-button"
             onClick={() => {
               return void setIsFavorite(!isFavorite);
             }}
@@ -192,6 +193,7 @@ function SongFilters({ filter, setFilter }: Props) {
 
         {(showSearchFilter || showArtistFilter || showSortFilter || isFavorite) && (
           <BadgeButton
+            aria-label="Clear all filters"
             color="red"
             onClick={() => {
               void setSearch("");

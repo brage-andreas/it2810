@@ -222,6 +222,7 @@ const ReviewForm = (props: ReviewFormProps) => {
                 return (
                   <Button
                     className="p-1!"
+                    data-testid="rating-start-input-button"
                     key={`star-button-${index}`}
                     onClick={() => {
                       return form.setValue("rating", index + 1);
@@ -253,8 +254,13 @@ const ReviewForm = (props: ReviewFormProps) => {
       </Fieldset>
 
       <div className="flex flex-row gap-4">
-        {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
-        <Button className="w-fit" color="blue" onClick={form.handleSubmit(props.onSubmit)}>
+        <Button
+          className="w-fit"
+          color="blue"
+          data-testid="submit-review-button"
+          // eslint-disable-next-line @typescript-eslint/no-misused-promises
+          onClick={form.handleSubmit(props.onSubmit)}
+        >
           Save
         </Button>
 

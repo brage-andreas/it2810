@@ -62,6 +62,7 @@ export const ArtistCombobox = ({
       displayValue={(artist) => {
         return artist?.artistName ?? "";
       }}
+      immediate
       name="artist"
       onChange={(value) => {
         setArtist(value);
