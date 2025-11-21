@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CombinedError } from "urql";
 import { ArtistList } from "../components/ArtistList.tsx";
+import { makeTestArtist } from "./test-helpers.ts";
 
 // Mock ArtistCard to avoid rendering full component
 vi.mock("../components/ArtistCard.tsx", () => {
@@ -22,14 +23,7 @@ vi.mock("../components/SongCard.tsx", () => {
 });
 
 describe("ArtistList", () => {
-  const mockArtist = {
-    createdAt: new Date().toISOString(),
-    genres: ["rock"],
-    id: "1",
-    imageUrl: "https://example.com",
-    name: "Test Artist",
-    popularity: 42,
-  };
+  const mockArtist = makeTestArtist();
 
   it("renders error state", () => {
     const error = new CombinedError({
