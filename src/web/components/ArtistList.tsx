@@ -4,6 +4,7 @@ import { useInfiniteScroll } from "../hooks/use-infinite-scroll.ts";
 import { SongCardSkeleton } from "./SongCard.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
 import { ArtistCard } from "./ArtistCard.tsx";
+import { ErrorCard } from "./Error.tsx";
 
 interface Props {
   artists: Array<ArtistFragment>;
@@ -22,7 +23,7 @@ export const ArtistList = ({ artists, error, fetching, hasNextPage, initialFetch
   });
 
   if (error) {
-    return <Text>Error: {error.message}</Text>;
+    return <ErrorCard error={error} />;
   }
 
   if (artists.length === 0 && !fetching) {

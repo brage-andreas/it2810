@@ -3,6 +3,7 @@ import { type SongFragment } from "../types/client-graphql-types.ts";
 import { useInfiniteScroll } from "../hooks/use-infinite-scroll.ts";
 import { SongCard, SongCardSkeleton } from "./SongCard.tsx";
 import { Text } from "./catalyst-ui/Text.tsx";
+import { ErrorCard } from "./Error.tsx";
 
 interface Props {
   error: CombinedError | undefined;
@@ -21,7 +22,7 @@ export const SongList = ({ error, fetching, hasNextPage, initialFetching, onLoad
   });
 
   if (error) {
-    return <Text>Error: {error.message}</Text>;
+    return ErrorCard({ error });
   }
 
   if (songs.length === 0 && !initialFetching) {

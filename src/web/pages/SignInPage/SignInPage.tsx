@@ -36,7 +36,9 @@ export default function SignInPage() {
     try {
       await session.login(data.username, data.password);
     } catch {
-      form.setError("password", { message: "Username or password is incorrect" });
+      form.setError("password", {
+        message: "Could not log in. Double-check that your username and password is correct.",
+      });
     }
   };
 

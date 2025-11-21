@@ -1,9 +1,17 @@
 import "@testing-library/jest-dom/vitest";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { type CombinedError, useQuery } from "urql";
 import { useParams } from "react-router-dom";
-import { useQuery } from "urql";
 import ArtistPage from "../pages/ArtistPage/ArtistPage.tsx";
+
+const FAKE_ERROR: Partial<CombinedError["graphQLErrors"][number]> = {
+  extensions: {
+    code: "FAKE_CODE",
+    httpStatus: 500,
+  },
+  message: "Error message",
+};
 
 // AI DECLARATION: Mock AI generated
 vi.mock("react-router-dom", () => {
@@ -59,15 +67,16 @@ describe("ArtistPage", () => {
 
     render(<ArtistPage />);
 
-    expect(screen.getByText("Loading artist...")).toBeInTheDocument();
+    expect(screen.getByText("Loading your artist...")).toBeInTheDocument();
   });
 
   it("renders error state", () => {
-    mockedUseQuery.mockReturnValueOnce([{ error: { message: "Oops" }, fetching: false }]);
+    mockedUseQuery.mockReturnValueOnce([{ error: { graphQLErrors: [FAKE_ERROR] }, fetching: false }]);
 
     render(<ArtistPage />);
 
-    expect(screen.getByText("Error loading artist: Oops")).toBeInTheDocument();
+    expect(screen.getByText("Something went wrong...")).toBeInTheDocument();
+    expect(screen.getByText("Oopsie. Try again later.")).toBeInTheDocument();
   });
 
   it("renders artist and songs", () => {

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { IconPlus } from "@tabler/icons-react";
 import { useState } from "react";
 import { useQuery } from "urql";
+import { isNotFoundError, isValidationFailedError } from "../../utils/urql-error.ts";
 import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
 import { getReviewColorScheme } from "../../utils/review-colors.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
@@ -9,9 +10,12 @@ import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { useSession } from "../../session/use-session.ts";
 import ReviewCard from "../../components/ReviewCard.tsx";
+import { ErrorCard } from "../../components/Error.tsx";
+import { Loading } from "../../components/Loading.tsx";
 import { useFavorite } from "../../state/hooks.ts";
 import { queries } from "../../client/queries.ts";
 import { Glow } from "../../components/Glow.tsx";
+import { NotFoundPage } from "../NotFound.tsx";
 import { SongBox } from "./SongBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
@@ -51,11 +55,16 @@ function SongPage() {
   });
 
   if (initialFetching) {
-    return <Text>Loading...</Text>;
+    return <Loading message="Loading your song..." />;
   }
 
   if (error) {
-    return <Text>Error: {error.message}</Text>;
+    // Validation error would be invalid ID format
+    if (isNotFoundError(error) || isValidationFailedError(error)) {
+      return <NotFoundPage name="Song" />;
+    }
+
+    return <ErrorCard error={error} />;
   }
 
   const song = songData?.song;

@@ -6,6 +6,8 @@ import { Link } from "../../components/catalyst-ui/Link.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { formatCount } from "../../utils/format-number.ts";
 import { useSession } from "../../session/use-session.ts";
+import { ErrorCard } from "../../components/Error.tsx";
+import { Loading } from "../../components/Loading.tsx";
 import { queries } from "../../client/queries.ts";
 import { cn } from "../../utils/cn.ts";
 
@@ -16,21 +18,23 @@ interface Props {
 export const Statistics = ({ username }: Props) => {
   const session = useSession();
 
-  const [{ data: statisticsData, fetching: statisticsFetching }] = useQuery(
-    queries.statistics(username ?? session.user?.username)
-  );
+  const [{ data, error, fetching }] = useQuery(queries.statistics(username ?? session.user?.username));
 
-  const globalStats = statisticsData?.statistics.global;
-  const userStats = statisticsData?.statistics.user;
+  const globalStats = data?.statistics.global;
+  const userStats = data?.statistics.user;
 
   const loggedIn = session.status === "authenticated";
 
   const userIsCurrentUser = username == null || username === session.user?.username;
 
+  if (error) {
+    return <ErrorCard error={error} />;
+  }
+
   return (
     <div className="flex flex-wrap gap-4">
-      {statisticsFetching ? (
-        <Text>loading...</Text>
+      {fetching ? (
+        <Loading message="Loading statistics..." />
       ) : (
         globalStats && (
           <>

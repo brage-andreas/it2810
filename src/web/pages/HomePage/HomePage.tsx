@@ -1,7 +1,7 @@
 import { useDraggable } from "react-use-draggable-scroll";
 import { IconArrowRight } from "@tabler/icons-react";
+import { type CombinedError, useQuery } from "urql";
 import { type ReactNode, useRef } from "react";
-import { useQuery } from "urql";
 import { SongCard, SongCardSkeleton } from "../../components/SongCard.tsx";
 import { type SongFragment } from "../../types/client-graphql-types.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
@@ -10,11 +10,13 @@ import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { HeroTitle } from "../../components/HeroTitle.tsx";
 import { getRandomTagline } from "../../utils/tagline.ts";
 import { useSession } from "../../session/use-session.ts";
+import { ErrorCard } from "../../components/Error.tsx";
 import { queries } from "../../client/queries.ts";
 import { Statistics } from "./Statistics.tsx";
 import { cn } from "../../utils/cn.ts";
 
 interface CarouselSectionProps {
+  error: CombinedError | undefined;
   fallback: ReactNode;
   fetching: boolean;
   link: string;
@@ -48,7 +50,7 @@ function HomePage() {
 }
 
 const Carousels = () => {
-  const [{ data: popularSongs, fetching: popularFetching }] = useQuery(
+  const [{ data: popularSongs, error: popularError, fetching: popularFetching }] = useQuery(
     queries.songs(
       {
         orderBy: "popularity",
@@ -58,7 +60,7 @@ const Carousels = () => {
     )
   );
 
-  const [{ data: newlyReleasedSongs, fetching: newlyReleasedFetching }] = useQuery(
+  const [{ data: newlyReleasedSongs, error: newlyReleasedError, fetching: newlyReleasedFetching }] = useQuery(
     queries.songs(
       {
         orderBy: "releasedAt",
@@ -68,7 +70,7 @@ const Carousels = () => {
     )
   );
 
-  const [{ data: newlyAddedSongs, fetching: newlyAddedFetching }] = useQuery(
+  const [{ data: newlyAddedSongs, error: newlyAddedError, fetching: newlyAddedFetching }] = useQuery(
     queries.songs(
       {
         orderBy: "createdAt",
@@ -78,7 +80,7 @@ const Carousels = () => {
     )
   );
 
-  const [{ data: mostReviewedSongs, fetching: mostReviewedFetching }] = useQuery(
+  const [{ data: mostReviewedSongs, error: mostReviewedError, fetching: mostReviewedFetching }] = useQuery(
     queries.songs(
       {
         orderBy: "reviewCount",
@@ -91,6 +93,7 @@ const Carousels = () => {
   return (
     <div className="flex flex-col gap-12">
       <CarouselSection
+        error={popularError}
         fallback={<NoSongsFallback text="Maybe your masterpiece will be the first?" title="No popular songs yet." />}
         fetching={popularFetching}
         link="/songs?orderBy=popularity"
@@ -98,6 +101,7 @@ const Carousels = () => {
         title="Popular"
       />
       <CarouselSection
+        error={mostReviewedError}
         fallback={<NoSongsFallback text="Be the first to judge. Harshly, preferably." title="No reviews yet." />}
         fetching={mostReviewedFetching}
         link="/songs?orderBy=reviewCount"
@@ -105,6 +109,7 @@ const Carousels = () => {
         title="Most reviewed"
       />
       <CarouselSection
+        error={newlyAddedError}
         fallback={<NoSongsFallback text="Someone should add a banger. Just saying." title="Nothing new here." />}
         fetching={newlyAddedFetching}
         link="/songs?orderBy=createdAt"
@@ -112,6 +117,7 @@ const Carousels = () => {
         title="Newly added"
       />
       <CarouselSection
+        error={newlyReleasedError}
         fallback={<NoSongsFallback text="The music industry is sleeping on you." title="No fresh releases." />}
         fetching={newlyReleasedFetching}
         link="/songs?orderBy=releasedAt"
@@ -122,7 +128,7 @@ const Carousels = () => {
   );
 };
 
-const CarouselSection = ({ fallback, fetching, link, songs, title }: CarouselSectionProps) => {
+const CarouselSection = ({ error, fallback, fetching, link, songs, title }: CarouselSectionProps) => {
   const noSongs = songs.length === 0 && !fetching;
 
   return (
@@ -135,7 +141,13 @@ const CarouselSection = ({ fallback, fetching, link, songs, title }: CarouselSec
         </Link>
       </div>
 
-      {noSongs ? fallback : <Carousel fetching={fetching} link={link} songs={songs} title={title} />}
+      {error ? (
+        <ErrorCard error={error} />
+      ) : noSongs ? (
+        fallback
+      ) : (
+        <Carousel fetching={fetching} link={link} songs={songs} title={title} />
+      )}
     </section>
   );
 };

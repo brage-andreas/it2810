@@ -6,6 +6,8 @@ import { useInfiniteScroll } from "../../hooks/use-infinite-scroll.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Link } from "../../components/catalyst-ui/Link.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
+import { ErrorCard } from "../../components/Error.tsx";
+import { Loading } from "../../components/Loading.tsx";
 import { queries } from "../../client/queries.ts";
 import { Glow } from "../../components/Glow.tsx";
 import { cn } from "../../utils/cn.ts";
@@ -13,7 +15,7 @@ import { cn } from "../../utils/cn.ts";
 export function LeaderboardPage() {
   const [cursor, setCursor] = useState<null | string>(null);
 
-  const [{ data, fetching }] = useQuery(
+  const [{ data, error, fetching }] = useQuery(
     queries.leaderboardUsers({ orderBy: "reviewCount", orderDirection: "desc" }, { after: cursor, first: 25 })
   );
 
@@ -39,8 +41,10 @@ export function LeaderboardPage() {
         The Great Podium of Honor and Glory
       </Heading>
 
-      {initialFetching ? (
-        <Text>Loading...</Text>
+      {error ? (
+        <ErrorCard error={error} />
+      ) : initialFetching ? (
+        <Loading message="Loading the greatest leaderboard you will ever see..." />
       ) : data ? (
         <div className="flex flex-col gap-4">
           <Podium users={podium} />

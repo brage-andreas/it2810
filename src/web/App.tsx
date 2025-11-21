@@ -10,6 +10,7 @@ import { Text } from "./components/catalyst-ui/Text.tsx";
 import HomePage from "./pages/HomePage/HomePage.tsx";
 import SongPage from "./pages/SongPage/SongPage.tsx";
 import UserPage from "./pages/UserPage/UserPage.tsx";
+import { NotFoundPage } from "./pages/NotFound.tsx";
 import Navbar from "./components/Navbar.tsx";
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
       <Navbar />
 
       <Routes>
+        <Route element={<NotFoundPage name="Page" />} path="*" />
         <Route element={<HomePage />} path="/" />
         <Route element={<SongListPage />} path="/songs" />
         <Route element={<SongPage />} path="/song/:id" />

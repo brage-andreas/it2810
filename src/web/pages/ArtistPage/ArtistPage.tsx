@@ -4,9 +4,13 @@ import { useQuery } from "urql";
 import { getReviewColorScheme } from "../../utils/review-colors.ts";
 import { Heading } from "../../components/catalyst-ui/Heading.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
+import { isNotFoundError } from "../../utils/urql-error.ts";
 import { SongList } from "../../components/SongList.tsx";
+import { ErrorCard } from "../../components/Error.tsx";
+import { Loading } from "../../components/Loading.tsx";
 import { queries } from "../../client/queries.ts";
 import { Glow } from "../../components/Glow.tsx";
+import { NotFoundPage } from "../NotFound.tsx";
 import { ArtistBox } from "./ArtistBox.tsx";
 import { cn } from "../../utils/cn.ts";
 
@@ -30,16 +34,25 @@ function ArtistPage() {
   const artist = data.artist;
   const songs = data.songs?.nodes;
 
-  if (artistFetching) {
-    return <Text>Loading artist...</Text>;
-  }
-
   if (artistError) {
-    return <Text>Error loading artist: {artistError.message}</Text>;
+    if (isNotFoundError(artistError)) {
+      return <NotFoundPage name="Artist" />;
+    }
+
+    return ErrorCard({ error: artistError });
   }
 
-  if (artist == null) {
-    return <Text>Artist not found.</Text>;
+  if (artistFetching || artist === undefined) {
+    return <Loading message="Loading your artist..." />;
+  }
+
+  if (artist === null) {
+    return (
+      <div className="flex flex-col gap-1">
+        <Text>No artist found.</Text>
+        <Text className="text-xs">Try checking your URL or add a song with the artist you are looking for.</Text>
+      </div>
+    );
   }
 
   const colors = getReviewColorScheme(artist.averageRating ?? null, 999);

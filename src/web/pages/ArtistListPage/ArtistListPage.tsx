@@ -29,7 +29,7 @@ function ArtistListPage() {
     <main className="flex flex-col gap-8">
       <section className="flex flex-col gap-0">
         <Heading className="text-2xl overflow-hidden font-lacquer">Meet the Makers!</Heading>
-        <Text>Discover great artists you can brag about before they’re mainstream.</Text>
+        <Text>Discover great artists you can brag about before they're mainstream.</Text>
       </section>
 
       <ArtistFilters setFilter={setFilter} />

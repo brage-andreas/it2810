@@ -25,10 +25,10 @@ vi.mock("../components/SongCard.tsx", () => {
 describe("ArtistList", () => {
   const mockArtist = makeTestArtist();
 
-  it("renders error state", () => {
+  it("renders network error state", () => {
     const error = new CombinedError({
       graphQLErrors: [],
-      networkError: new Error("Oops"),
+      networkError: new Error("Error"),
       response: null,
     });
 
@@ -45,8 +45,32 @@ describe("ArtistList", () => {
       />
     );
 
-    expect(screen.getByText(/Error: /i)).toBeInTheDocument();
-    expect(screen.getByText(/Oops/i)).toBeInTheDocument();
+    expect(screen.getByText("Failed to connect to our outstandingly awesome server.")).toBeInTheDocument();
+    expect(screen.getByText("Check your internet connection and try again.")).toBeInTheDocument();
+  });
+
+  it("renders generic error state", () => {
+    const error = new CombinedError({
+      graphQLErrors: [new Error("Error")],
+      networkError: undefined,
+      response: null,
+    });
+
+    render(
+      <ArtistList
+        artists={[]}
+        error={error}
+        fetching={false}
+        hasNextPage={false}
+        initialFetching={false}
+        onLoadMore={() => {
+          /* empty */
+        }}
+      />
+    );
+
+    expect(screen.getByText("Something went wrong...")).toBeInTheDocument();
+    expect(screen.getByText("Oopsie. Try again later.")).toBeInTheDocument();
   });
 
   it("renders empty state when no artists and not fetching", () => {

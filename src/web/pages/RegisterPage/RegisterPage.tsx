@@ -11,6 +11,7 @@ import { Button } from "../../components/catalyst-ui/Button.tsx";
 import { Input } from "../../components/catalyst-ui/Input.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { useSession } from "../../session/use-session.ts";
+import { ErrorCard } from "../../components/Error.tsx";
 import { mutations } from "../../client/mutations.ts";
 import { queries } from "../../client/queries.ts";
 
@@ -51,7 +52,7 @@ export default function RegisterPage() {
 
   const [debouncedUsername] = useDebounce(username, 300);
 
-  const [{ data, fetching }] = useQuery({
+  const [{ data, error, fetching }] = useQuery({
     ...queries.usernameExists(debouncedUsername),
     pause: !debouncedUsername || form.formState.errors.username != null,
   });
@@ -97,47 +98,52 @@ export default function RegisterPage() {
     <main className="flex grow items-center justify-center">
       <section className="max-w-md w-full p-10 rounded-3xl bg-white/5 border border-white/10 flex flex-col gap-8 items-center">
         <Heading>Become a RAYS member</Heading>
-        {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
-        <form className="flex flex-col w-full gap-4 max-w-sm" onSubmit={form.handleSubmit(onSubmit)}>
-          <Field>
-            <Label>Username</Label>
-            <Input
-              aria-required="true"
-              autoComplete="username"
-              type="text"
-              {...form.register("username")}
-              className="backdrop-blur-md"
-              data-testid="register-username"
-            />
-            <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
-          </Field>
-          <Field>
-            <Label>Display name</Label>
-            <Input
-              aria-required="true"
-              type="text"
-              {...form.register("displayName")}
-              className="backdrop-blur-md"
-              data-testid="register-display-name"
-            />
-            <ErrorMessage role="alert">{form.formState.errors.displayName?.message}</ErrorMessage>
-          </Field>
-          <Field>
-            <Label>Password</Label>
-            <Input
-              aria-required="true"
-              autoComplete="new-password"
-              type="password"
-              {...form.register("password")}
-              className="backdrop-blur-md"
-              data-testid="register-password"
-            />
-            <ErrorMessage role="alert">{form.formState.errors.password?.message}</ErrorMessage>
-          </Field>
-          <Button color="violet" data-testid="register-submit" type="submit">
-            Register
-          </Button>
-        </form>
+        {error ? (
+          <ErrorCard error={error} />
+        ) : (
+          // eslint-disable-next-line @typescript-eslint/no-misused-promises
+          <form className="flex flex-col w-full gap-4 max-w-sm" onSubmit={form.handleSubmit(onSubmit)}>
+            <Field>
+              <Label>Username</Label>
+              <Input
+                aria-required="true"
+                autoComplete="username"
+                type="text"
+                {...form.register("username")}
+                className="backdrop-blur-md"
+                data-testid="register-username"
+              />
+              <ErrorMessage role="alert">{form.formState.errors.username?.message}</ErrorMessage>
+            </Field>
+            <Field>
+              <Label>Display name</Label>
+              <Input
+                aria-required="true"
+                type="text"
+                {...form.register("displayName")}
+                className="backdrop-blur-md"
+                data-testid="register-display-name"
+              />
+              <ErrorMessage role="alert">{form.formState.errors.displayName?.message}</ErrorMessage>
+            </Field>
+            <Field>
+              <Label>Password</Label>
+              <Input
+                aria-required="true"
+                autoComplete="new-password"
+                type="password"
+                {...form.register("password")}
+                className="backdrop-blur-md"
+                data-testid="register-password"
+              />
+              <ErrorMessage role="alert">{form.formState.errors.password?.message}</ErrorMessage>
+            </Field>
+            <Button color="violet" data-testid="register-submit" type="submit">
+              Register
+            </Button>
+          </form>
+        )}
+
         <Text>
           Already have an account?{" "}
           <Link className="text-white underline" to="/sign-in">
