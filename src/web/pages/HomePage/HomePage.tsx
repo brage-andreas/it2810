@@ -9,6 +9,7 @@ import { Link } from "../../components/catalyst-ui/Link.tsx";
 import { Text } from "../../components/catalyst-ui/Text.tsx";
 import { HeroTitle } from "../../components/HeroTitle.tsx";
 import { getRandomTagline } from "../../utils/tagline.ts";
+import { useSession } from "../../session/use-session.ts";
 import { queries } from "../../client/queries.ts";
 import { Statistics } from "./Statistics.tsx";
 import { cn } from "../../utils/cn.ts";
@@ -23,6 +24,7 @@ interface CarouselSectionProps {
 
 function HomePage() {
   const tagline = getRandomTagline();
+  const session = useSession();
 
   return (
     <div className="flex flex-col gap-8">
@@ -32,7 +34,11 @@ function HomePage() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <SectionHeading>Your statistics</SectionHeading>
+        {session.status === "authenticated" ? (
+          <SectionHeading>Your statistics</SectionHeading>
+        ) : (
+          <SectionHeading>Global statistics</SectionHeading>
+        )}
         <Statistics />
       </section>
 
