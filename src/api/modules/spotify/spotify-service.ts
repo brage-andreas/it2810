@@ -1,4 +1,9 @@
-import { SpotifyApi, type Artist as SpotifyArtist, type Track } from "@spotify/web-api-ts-sdk";
+import {
+  SpotifyApi,
+  type Artist as SpotifyArtist,
+  type Image as SpotifyImage,
+  type Track as SpotifyTrack,
+} from "@spotify/web-api-ts-sdk";
 import { type SpotifyTrackUrl, SpotifyTrackUrlSchema } from "./spotify-types.ts";
 import { type SongPreview, SongPreviewSchema } from "../song/song-types.ts";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../../env.ts";
@@ -24,20 +29,24 @@ function extractTrackId(input: string): string {
   return trackId;
 }
 
-function getLargestImage(images?: Array<{ height: number; url: string; width: number }>) {
-  if (!images?.length) {
+function getLargestImage(images: Array<SpotifyImage>) {
+  if (!images.length) {
     return null;
   }
 
-  return (
-    // eslint-disable-next-line unicorn/no-array-sort
-    [...images].sort((a, b) => {
-      return b.height * b.width - a.height * a.width;
-    })[0]?.url ?? null
-  );
+  // eslint-disable-next-line unicorn/no-array-sort
+  [...images].sort((a, b) => {
+    // Pixel count descending
+    return b.height * b.width - a.height * a.width;
+  });
+
+  return images[0]?.url ?? null;
 }
 
-export const mapSpotifyTrackToSong = (spotifyTrack: Track, spotifyArtists: Array<SpotifyArtist>): SongPreview => {
+export const mapSpotifyTrackToSong = (
+  spotifyTrack: SpotifyTrack,
+  spotifyArtists: Array<SpotifyArtist>
+): SongPreview => {
   const id = SongIdSchema.parse(spotifyTrack.id);
   const releasedAt = new Date(spotifyTrack.album.release_date).toISOString();
   const imageUrl = getLargestImage(spotifyTrack.album.images);
@@ -79,11 +88,11 @@ export const getSpotifyService = (): SpotifyService => {
 
       const track = await spotify.tracks.get(trackId);
 
-      const spotifyArtists = await spotify.artists.get(
-        track.artists.map((artist) => {
-          return artist.id;
-        })
-      );
+      const artistIds = track.artists.map((artist) => {
+        return artist.id;
+      });
+
+      const spotifyArtists = await spotify.artists.get(artistIds);
 
       return mapSpotifyTrackToSong(track, spotifyArtists);
     },

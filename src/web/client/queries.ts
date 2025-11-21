@@ -332,17 +332,17 @@ const leaderboardUsers = (filter: UsersQueryInput, page: Page) => {
 
 const statistics = (username?: string) => {
   const query = graphql(`
-    query Statistics($username: ID) {
+    query Statistics($username: String) {
       statistics(username: $username) {
-        communityStats {
-          reviewsWritten
-          songsAdded
-          songsFavorited
+        global {
+          reviewCount
+          favoriteCount
+          songCount
         }
-        userStats {
-          reviewsWritten
-          songsAdded
-          songsFavorited
+        user {
+          reviewCount
+          favoriteCount
+          songCount
         }
       }
     }

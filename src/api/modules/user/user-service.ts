@@ -48,7 +48,7 @@ export const getUserService = (userRepository: UserRepository, songRepository: S
       const avatarUri = generateAvatarUri(data.displayName);
       const hashedPassword = await hashPassword(unhashedPassword);
 
-      return userRepository.create(
+      const user = await userRepository.create(
         hashedPassword,
         {
           ...data,
@@ -56,10 +56,14 @@ export const getUserService = (userRepository: UserRepository, songRepository: S
         },
         createdAt
       );
+
+      return user;
     },
 
     findMany: async (filter, page) => {
-      return userRepository.findMany(filter, page);
+      const users = await userRepository.findMany(filter, page);
+
+      return users;
     },
 
     getByUsername: async (username) => {
@@ -132,7 +136,9 @@ export const getUserService = (userRepository: UserRepository, songRepository: S
     },
 
     usernameExists: async (username) => {
-      return userRepository.usernameExists(username);
+      const exists = await userRepository.usernameExists(username);
+
+      return exists;
     },
   };
 };

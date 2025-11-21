@@ -24,8 +24,8 @@ export type Scalars = {
 
 export type AggregatedStatistics = {
   __typename?: 'AggregatedStatistics';
-  communityStats: Statistics;
-  userStats?: Maybe<Statistics>;
+  global: Statistics;
+  user?: Maybe<Statistics>;
 };
 
 export type Artist = {
@@ -33,7 +33,7 @@ export type Artist = {
   averageRating?: Maybe<Scalars['Float']['output']>;
   createdAt: Scalars['String']['output'];
   genres: Array<Scalars['String']['output']>;
-  id: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
   imageUrl: Scalars['String']['output'];
   name: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];
@@ -48,7 +48,7 @@ export type ArtistConnection = {
 
 export type ArtistWriteInput = {
   genres: Array<Scalars['String']['input']>;
-  id: Scalars['String']['input'];
+  id: Scalars['ID']['input'];
   imageUrl: Scalars['String']['input'];
   name: Scalars['String']['input'];
   popularity: Scalars['Int']['input'];
@@ -66,7 +66,7 @@ export type BaseSong = Track & {
   __typename?: 'BaseSong';
   artists: Array<Artist>;
   createdAt: Scalars['String']['output'];
-  id: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
   imageUrl: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];
   previewUrl?: Maybe<Scalars['String']['output']>;
@@ -208,7 +208,7 @@ export type QuerySpotifyTrackArgs = {
 
 
 export type QueryStatisticsArgs = {
-  username?: InputMaybe<Scalars['ID']['input']>;
+  username?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -266,7 +266,7 @@ export type Song = Track & {
   averageRating?: Maybe<Scalars['Float']['output']>;
   createdAt: Scalars['String']['output'];
   createdBy: Scalars['ID']['output'];
-  id: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
   imageUrl: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];
   previewUrl?: Maybe<Scalars['String']['output']>;
@@ -302,15 +302,15 @@ export type SongsQueryInput = {
 
 export type Statistics = {
   __typename?: 'Statistics';
-  reviewsWritten: Scalars['Int']['output'];
-  songsAdded: Scalars['Int']['output'];
-  songsFavorited: Scalars['Int']['output'];
+  favoriteCount: Scalars['Int']['output'];
+  reviewCount: Scalars['Int']['output'];
+  songCount: Scalars['Int']['output'];
 };
 
 export type Track = {
   artists: Array<Artist>;
   createdAt: Scalars['String']['output'];
-  id: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
   imageUrl: Scalars['String']['output'];
   popularity: Scalars['Int']['output'];
   previewUrl?: Maybe<Scalars['String']['output']>;
@@ -510,15 +510,15 @@ export type ResolversParentTypes = {
 };
 
 export type AggregatedStatisticsResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['AggregatedStatistics'] = ResolversParentTypes['AggregatedStatistics']> = {
-  communityStats?: Resolver<ResolversTypes['Statistics'], ParentType, ContextType>;
-  userStats?: Resolver<Maybe<ResolversTypes['Statistics']>, ParentType, ContextType>;
+  global?: Resolver<ResolversTypes['Statistics'], ParentType, ContextType>;
+  user?: Resolver<Maybe<ResolversTypes['Statistics']>, ParentType, ContextType>;
 };
 
 export type ArtistResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Artist'] = ResolversParentTypes['Artist']> = {
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   genres?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
-  id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
@@ -533,7 +533,7 @@ export type ArtistConnectionResolvers<ContextType = Ctx, ParentType extends Reso
 export type BaseSongResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['BaseSong'] = ResolversParentTypes['BaseSong']> = {
   artists?: Resolver<Array<ResolversTypes['Artist']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   previewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -592,7 +592,7 @@ export type SongResolvers<ContextType = Ctx, ParentType extends ResolversParentT
   averageRating?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   createdBy?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   imageUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   popularity?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   previewUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -609,9 +609,9 @@ export type SongConnectionResolvers<ContextType = Ctx, ParentType extends Resolv
 };
 
 export type StatisticsResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Statistics'] = ResolversParentTypes['Statistics']> = {
-  reviewsWritten?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
-  songsAdded?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
-  songsFavorited?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  favoriteCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  reviewCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  songCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 };
 
 export type TrackResolvers<ContextType = Ctx, ParentType extends ResolversParentTypes['Track'] = ResolversParentTypes['Track']> = {

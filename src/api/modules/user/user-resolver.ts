@@ -1,13 +1,16 @@
 import { SetSongFavoriteInputSchema, UserFilterInputSchema, UserInputSchema } from "./user-types.ts";
 import { InternalServerError, NotFoundError, UnauthorizedError } from "../error.ts";
 import { type Resolvers } from "../../types/resolver-graphql-types.ts";
+import { StatisticsSchema } from "../../types/statistics.ts";
 import { getPageSchema } from "../../types/pagination.ts";
 import { UsernameSchema } from "../../types/id.ts";
 import { getCookie } from "../../auth/index.ts";
 
 export const User: Resolvers["User"] = {
   reviews: async (parent, _, ctx) => {
-    return await ctx.loader.review.reviewsByUsername.load(parent.username);
+    const reviews = await ctx.loader.review.reviewsByUsername.load(parent.username);
+
+    return reviews;
   },
 };
 
@@ -23,51 +26,55 @@ export const Query: Resolvers["Query"] = {
   statistics: async (_, input, ctx) => {
     const username = UsernameSchema.optional().parse(input.username);
 
-    const totalStatsCalls = [
+    const calls = [
+      // Global statistics
       ctx.service.song.countByUsername(),
       ctx.service.song.countFavoritedByUsername(),
       ctx.service.review.countByUsername(),
     ];
 
-    const userStatsCalls = username
-      ? [
-          ctx.service.song.countByUsername(username),
-          ctx.service.song.countFavoritedByUsername(username),
-          ctx.service.review.countByUsername(username),
-        ]
-      : [];
+    if (username) {
+      calls.push(
+        // User-specific statistics
+        ctx.service.song.countByUsername(username),
+        ctx.service.song.countFavoritedByUsername(username),
+        ctx.service.review.countByUsername(username)
+      );
+    }
 
-    const [totalSongs, totalFavorited, totalReviews, userSongs, userFavorited, userReviews] = await Promise.all([
-      ...totalStatsCalls,
-      ...userStatsCalls,
-    ]);
+    const [totalSongs, totalFavorited, totalReviews, userSongs, userFavorited, userReviews] = await Promise.all(calls);
 
-    return {
-      communityStats: {
-        reviewsWritten: totalReviews,
-        songsAdded: totalSongs,
-        songsFavorited: totalFavorited,
-      },
-      userStats: username
-        ? {
-            reviewsWritten: userReviews,
-            songsAdded: userSongs,
-            songsFavorited: userFavorited,
-          }
-        : undefined,
-    };
+    const global = StatisticsSchema.parse({
+      favoriteCount: totalFavorited,
+      reviewCount: totalReviews,
+      songCount: totalSongs,
+    });
+
+    const user = username
+      ? StatisticsSchema.parse({
+          favoriteCount: userFavorited,
+          reviewCount: userReviews,
+          songCount: userSongs,
+        })
+      : undefined;
+
+    return { global, user };
   },
 
   user: async (_, input, ctx) => {
     const username = UsernameSchema.parse(input.username);
 
-    return await ctx.service.user.getByUsername(username);
+    const user = await ctx.service.user.getByUsername(username);
+
+    return user;
   },
 
   usernameExists: async (_, { username }, ctx) => {
     const parsedUsername = UsernameSchema.parse(username);
 
-    return await ctx.service.user.usernameExists(parsedUsername);
+    const exists = await ctx.service.user.usernameExists(parsedUsername);
+
+    return exists;
   },
 
   users: async (_, { after, first, input }, ctx) => {

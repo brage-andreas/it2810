@@ -10,14 +10,10 @@ export interface ReviewLoader {
   reviewsByUsername: DataLoader<Username, Array<Review>>;
 }
 
-type Mutable<T> = {
-  -readonly [P in keyof T]: T[P];
-};
-
 export function getReviewLoader(reviewService: ReviewService): ReviewLoader {
   return {
     averageRatingBySongId: new DataLoader(async (songIds) => {
-      const map = await reviewService.averageRatingsBySongIds(songIds as Mutable<typeof songIds>);
+      const map = await reviewService.averageRatingsBySongIds(songIds);
 
       const reviews = songIds.map((id) => {
         return map.get(id) ?? null;
@@ -27,7 +23,7 @@ export function getReviewLoader(reviewService: ReviewService): ReviewLoader {
     }),
 
     reviewCountBySongId: new DataLoader(async (songIds) => {
-      const map = await reviewService.countsBySongIds(songIds as Mutable<typeof songIds>);
+      const map = await reviewService.countsBySongIds(songIds);
 
       const counts = songIds.map((id) => {
         return map.get(id) ?? 0;
@@ -37,7 +33,7 @@ export function getReviewLoader(reviewService: ReviewService): ReviewLoader {
     }),
 
     reviewsBySongId: new DataLoader(async (songIds) => {
-      const map = await reviewService.findBySongIds(songIds as Mutable<typeof songIds>);
+      const map = await reviewService.findBySongIds(songIds);
 
       const reviews = songIds.map((id) => {
         return map.get(id) ?? [];
@@ -47,7 +43,7 @@ export function getReviewLoader(reviewService: ReviewService): ReviewLoader {
     }),
 
     reviewsByUsername: new DataLoader(async (usernames) => {
-      const map = await reviewService.findByUsernames(usernames as Mutable<typeof usernames>);
+      const map = await reviewService.findByUsernames(usernames);
 
       const reviews = usernames.map((username) => {
         return map.get(username) ?? [];

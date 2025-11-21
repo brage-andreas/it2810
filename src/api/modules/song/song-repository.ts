@@ -31,14 +31,15 @@ const SONG_INCLUDES = {
 
 type SongWithIncludes = Prisma.SongGetPayload<{ include: typeof SONG_INCLUDES }>;
 
+/** Flattens nested song data, including flattening artist and genre relationships */
 function parseSong(song: SongWithIncludes): Song {
   const { songArtist, ...data } = song;
 
-  const artists = songArtist.map((sa) => {
-    const { artistGenre, ...artistData } = sa.artist;
+  const artists = songArtist.map(({ artist }) => {
+    const { artistGenre, ...artistData } = artist;
 
-    const genres = artistGenre.map((ag) => {
-      return ag.genre.name;
+    const genres = artistGenre.map(({ genre }) => {
+      return genre.name;
     });
 
     return {
@@ -94,22 +95,21 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
     },
 
     create: async (id, artists, data) => {
-      const uniqueGenres = [
-        ...new Set(
-          artists.flatMap((artist) => {
-            return artist.genres;
-          })
-        ),
-      ];
+      const allGenres = artists.flatMap((artist) => {
+        return artist.genres;
+      });
+
+      const uniqueGenres: Array<Prisma.GenreCreateManyInput> = [...new Set(allGenres)].map((name) => {
+        return { name };
+      });
 
       await prisma.genre.createMany({
-        data: uniqueGenres.map((name) => {
-          return { name };
-        }),
+        data: uniqueGenres,
         skipDuplicates: true,
       });
 
       await prisma.artist.createMany({
+        // We don't want to include genres here
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         data: artists.map(({ genres, ...artistData }) => {
           return artistData;
@@ -117,15 +117,17 @@ export const getSongRepository = (prisma: PrismaClient): SongRepository => {
         skipDuplicates: true,
       });
 
+      const createArtistGenresArgs: Array<Prisma.ArtistGenreCreateManyInput> = artists.flatMap((artist) => {
+        return artist.genres.map((genre) => {
+          return {
+            artistId: artist.id,
+            genreName: genre,
+          };
+        });
+      });
+
       await prisma.artistGenre.createMany({
-        data: artists.flatMap((artist) => {
-          return artist.genres.map((genre) => {
-            return {
-              artistId: artist.id,
-              genreName: genre,
-            };
-          });
-        }),
+        data: createArtistGenresArgs,
         skipDuplicates: true,
       });
 

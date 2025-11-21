@@ -5,7 +5,8 @@ import { type ReviewId, type SongId, SongIdSchema, type Username } from "../../t
 export interface ReviewRepository {
   averageRatingBySongId: (songId: SongId) => Promise<null | number>;
   countByUsername: (username?: Username) => Promise<number>;
-  countsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, number>>;
+  countsBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, number>>;
+  /** This createdAt is featured here to allow for fixture creation with specific timestamps. It should normally be omitted. */
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   delete: (reviewId: ReviewId) => Promise<null | Review>;
   findById: (id: ReviewId) => Promise<null | Review>;
@@ -42,6 +43,7 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
     },
 
     countsBySongIds: async (songIds) => {
+      const mutableSongIds = [...songIds];
       const result = new Map<SongId, number>();
 
       const reviews = await prisma.review.groupBy({
@@ -51,7 +53,7 @@ export const getReviewRepository = (prisma: PrismaClient): ReviewRepository => {
         by: ["songId"],
         where: {
           songId: {
-            in: songIds,
+            in: mutableSongIds,
           },
         },
       });

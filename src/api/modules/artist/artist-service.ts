@@ -4,15 +4,15 @@ import { type ArtistId } from "../../types/id.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface ArtistService {
-  averageRatingByArtistId: (artistId: ArtistId) => Promise<null | number>;
+  averageRatingById: (artistId: ArtistId) => Promise<null | number>;
   findById: (artistId: ArtistId) => Promise<Artist>;
   findMany: (filter: ArtistFilter, page: ArtistPage) => Promise<Array<Artist>>;
 }
 
 export const getArtistService = (artistRepository: ArtistRepository): ArtistService => {
   return {
-    averageRatingByArtistId: async (artistId) => {
-      const averageRating = await artistRepository.averageRatingByArtistId(artistId);
+    averageRatingById: async (artistId) => {
+      const averageRating = await artistRepository.averageRatingById(artistId);
 
       return averageRating;
     },
@@ -28,7 +28,9 @@ export const getArtistService = (artistRepository: ArtistRepository): ArtistServ
     },
 
     findMany: async (filter, page) => {
-      return await artistRepository.findMany(filter, page);
+      const artists = await artistRepository.findMany(filter, page);
+
+      return artists;
     },
   };
 };

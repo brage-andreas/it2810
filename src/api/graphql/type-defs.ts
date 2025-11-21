@@ -1,6 +1,6 @@
 export const typeDefs = `#graphql
   interface Track {
-    id: String!
+    id: ID!
     createdAt: String!
     artists: [Artist!]!
     previewUrl: String
@@ -21,7 +21,7 @@ export const typeDefs = `#graphql
   }
 
   type Artist {
-    id: String!
+    id: ID!
     createdAt: String!
     name: String!
     imageUrl: String!
@@ -33,7 +33,7 @@ export const typeDefs = `#graphql
   }
 
   type BaseSong implements Track {
-    id: String!
+    id: ID!
     createdAt: String!
     artists: [Artist!]!
     previewUrl: String
@@ -44,7 +44,7 @@ export const typeDefs = `#graphql
   }
 
   type Song implements Track {
-    id: String!
+    id: ID!
     createdAt: String!
     createdBy: ID!
     artists: [Artist!]!
@@ -133,14 +133,14 @@ export const typeDefs = `#graphql
   }
 
   type Statistics {
-    reviewsWritten: Int!
-    songsFavorited: Int!
-    songsAdded: Int!
+    reviewCount: Int!
+    favoriteCount: Int!
+    songCount: Int!
   }
 
   type AggregatedStatistics {
-    communityStats: Statistics!
-    userStats: Statistics
+    global: Statistics!
+    user: Statistics
   }
 
   type Query {
@@ -149,7 +149,7 @@ export const typeDefs = `#graphql
     song(id: ID!): Song
     songs(input: SongsQueryInput, first: Int, after: String): SongConnection!
     reviews(input: ReviewsQueryInput!, first: Int, after: String): ReviewConnection!
-    statistics(username: ID): AggregatedStatistics!
+    statistics(username: String): AggregatedStatistics!
     myReview(input: ID!): Review
     averageRating(songId: ID!): Float
     spotifyTrack(trackUrl: String!): BaseSong
@@ -161,7 +161,7 @@ export const typeDefs = `#graphql
 
   # Mutations
   input ArtistWriteInput {
-    id: String!
+    id: ID!
     name: String!
     imageUrl: String!
     popularity: Int!

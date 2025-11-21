@@ -6,7 +6,7 @@ import { UnauthorizedError } from "../error.ts";
 
 export const Artist: Resolvers["Artist"] = {
   averageRating: async (parent, _, ctx) => {
-    const averageRating = await ctx.service.artist.averageRatingByArtistId(parent.id);
+    const averageRating = await ctx.service.artist.averageRatingById(parent.id);
 
     return averageRating;
   },
@@ -41,17 +41,19 @@ export const Query: Resolvers["Query"] = {
       favoriteUsernames = [ctx.user.username];
     }
 
-    const searchTerm = filter.searchTerm?.trim();
-
     const data = await ctx.service.artist.findMany(
       {
-        ...filter,
         favoriteUsernames,
-        searchTerm,
+        orderBy: filter.orderBy,
+        orderDirection: filter.orderDirection,
+        searchTerm: filter.searchTerm?.trim(),
+        songSearchTerm: filter.songSearchTerm?.trim(),
       },
+      // We fetch one extra to determine if there's a next page
       { after: page.after, first: page.first + 1 }
     );
 
+    // We slice off the extra item before returning
     const artists = data.slice(0, page.first);
 
     const endCursor = artists.at(-1)?.id ?? null;

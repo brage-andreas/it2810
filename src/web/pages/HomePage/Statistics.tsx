@@ -15,12 +15,13 @@ interface Props {
 
 export const Statistics = ({ username }: Props) => {
   const session = useSession();
+
   const [{ data: statisticsData, fetching: statisticsFetching }] = useQuery(
     queries.statistics(username ?? session.user?.username)
   );
 
-  const communityStats = statisticsData?.statistics.communityStats;
-  const userStats = statisticsData?.statistics.userStats;
+  const globalStats = statisticsData?.statistics.global;
+  const userStats = statisticsData?.statistics.user;
 
   const loggedIn = session.status === "authenticated";
 
@@ -31,13 +32,13 @@ export const Statistics = ({ username }: Props) => {
       {statisticsFetching ? (
         <Text>loading...</Text>
       ) : (
-        communityStats && (
+        globalStats && (
           <>
             <StatCard
               communityStats={{
                 description: "Total reviews written",
                 label: "Reviews written",
-                value: communityStats.reviewsWritten,
+                value: globalStats.reviewCount,
               }}
               loggedIn={loggedIn}
               to={`/user/${session.user?.username}?tab=reviews`}
@@ -45,14 +46,14 @@ export const Statistics = ({ username }: Props) => {
               userStats={{
                 description: userIsCurrentUser ? "Reviews you've written" : `Reviews ${username} has written`,
                 label: "Reviews written",
-                value: userStats?.reviewsWritten ?? 0,
+                value: userStats?.reviewCount ?? 0,
               }}
             />
             <StatCard
               communityStats={{
                 description: "Songs favorited by users",
                 label: "Favorites",
-                value: communityStats.songsFavorited,
+                value: globalStats.favoriteCount,
               }}
               loggedIn={loggedIn}
               to="/songs?favorites=true"
@@ -60,7 +61,7 @@ export const Statistics = ({ username }: Props) => {
               userStats={{
                 description: userIsCurrentUser ? "Songs you've favorited" : `Songs ${username} has favorited`,
                 label: "Favorites",
-                value: userStats?.songsFavorited ?? 0,
+                value: userStats?.favoriteCount ?? 0,
               }}
             />
 
@@ -68,7 +69,7 @@ export const Statistics = ({ username }: Props) => {
               communityStats={{
                 description: "Songs in the catalog",
                 label: "Songs added",
-                value: communityStats.songsAdded,
+                value: globalStats.songCount,
               }}
               loggedIn={loggedIn}
               to={`/user/${session.user?.username}?tab=songs`}
@@ -76,7 +77,7 @@ export const Statistics = ({ username }: Props) => {
               userStats={{
                 description: userIsCurrentUser ? "Songs you've added" : `Songs ${username} has added`,
                 label: "Songs added",
-                value: userStats?.songsAdded ?? 0,
+                value: userStats?.songCount ?? 0,
               }}
             />
           </>

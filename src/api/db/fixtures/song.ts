@@ -2,10 +2,13 @@ import { type Artist } from "../../modules/artist/artist-types.ts";
 import { type Song } from "../../modules/song/song-types.ts";
 
 type ArtistWithStringId = Omit<Artist, "id"> & { id: string };
-type SongWithStringId = Omit<Song, "artists" | "createdBy" | "id"> & { artists: Array<ArtistWithStringId>; id: string };
+type SongWithStringIdWithoutCreatedBy = Omit<Song, "artists" | "createdBy" | "id"> & {
+  artists: Array<ArtistWithStringId>;
+  id: string;
+};
 
-// Seeded with src/scripts/seed-song-fixture-data.ts
-export const songFixtures: Array<SongWithStringId> = [
+// Seeded with scripts/seed-song-fixture-data.ts
+export const songFixtures: Array<SongWithStringIdWithoutCreatedBy> = [
   {
     artists: [
       {

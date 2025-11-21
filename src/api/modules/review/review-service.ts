@@ -6,16 +6,14 @@ import { type ReviewRepository } from "./review-repository.ts";
 import { NotFoundError } from "../error.ts";
 
 export interface ReviewService {
-  averageRatingBySongId: (songId: SongId) => Promise<null | number>;
-  averageRatingsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, null | number>>;
+  averageRatingsBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, null | number>>;
   countByUsername: (username?: Username) => Promise<number>;
-  countsBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, number>>;
+  countsBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, number>>;
   create: (songId: SongId, username: Username, data: ReviewWrite, createdAt?: Date) => Promise<Review>;
   findById: (id: ReviewId) => Promise<null | Review>;
-  findBySongId: (songId: SongId) => Promise<Array<Review>>;
   findBySongIdAndUsername: (songId: SongId, username: Username) => Promise<null | Review>;
-  findBySongIds: (songIds: Array<SongId>) => Promise<Map<SongId, Array<Review>>>;
-  findByUsernames: (usernames: Array<Username>) => Promise<Map<Username, Array<Review>>>;
+  findBySongIds: (songIds: Readonly<Array<SongId>>) => Promise<Map<SongId, Array<Review>>>;
+  findByUsernames: (usernames: Readonly<Array<Username>>) => Promise<Map<Username, Array<Review>>>;
   findMany: (filter: ReviewFilter, page: ReviewPage) => Promise<Array<Review>>;
   update: (reviewId: ReviewId, data: Partial<ReviewWrite>) => Promise<Review>;
 }
@@ -26,16 +24,6 @@ export const getReviewService = (
   userRepository: UserRepository
 ): ReviewService => {
   return {
-    averageRatingBySongId: async (songId) => {
-      const song = await songRepository.findById(songId);
-
-      if (!song) {
-        throw new NotFoundError(`Song(ID=${songId}) not found`);
-      }
-
-      return await reviewRepository.averageRatingBySongId(songId);
-    },
-
     averageRatingsBySongIds: async (songIds) => {
       // A better approach would be to bulk this in the repository layer.
       // But for simplicity, we'll do it here. This works just fine for 99 % of applications.
@@ -76,16 +64,6 @@ export const getReviewService = (
 
     findById: async (id) => {
       return await reviewRepository.findById(id);
-    },
-
-    findBySongId: async (songId) => {
-      const song = await songRepository.findById(songId);
-
-      if (!song) {
-        throw new NotFoundError(`Song(ID=${songId}) not found`);
-      }
-
-      return await reviewRepository.findBySongId(songId);
     },
 
     findBySongIdAndUsername: async (songId, username) => {

@@ -5,6 +5,8 @@ export const Query: Resolvers["Query"] = {
   async spotifyTrack(_, input, ctx) {
     const trackUrl = SpotifyTrackUrlSchema.parse(input.trackUrl);
 
-    return await ctx.service.spotify.getByTrackUrl(trackUrl);
+    const track = await ctx.service.spotify.getByTrackUrl(trackUrl);
+
+    return track;
   },
 };

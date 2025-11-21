@@ -23,11 +23,15 @@ export const getSongService = (songRepository: SongRepository): SongService => {
     },
 
     countByUsername: async (username) => {
-      return await songRepository.countByUsername(username);
+      const count = await songRepository.countByUsername(username);
+
+      return count;
     },
 
     countFavoritedByUsername: async (username) => {
-      return await songRepository.countFavoritedByUsername(username);
+      const count = await songRepository.countFavoritedByUsername(username);
+
+      return count;
     },
 
     create: async (songId, artists, data) => {
@@ -37,15 +41,21 @@ export const getSongService = (songRepository: SongRepository): SongService => {
         return exists;
       }
 
-      return await songRepository.create(songId, artists, data);
+      const song = await songRepository.create(songId, artists, data);
+
+      return song;
     },
 
     findFavoriteIdsByUsername: async (username) => {
-      return await songRepository.findFavoriteIdsByUsername(username);
+      const favoriteIds = await songRepository.findFavoriteIdsByUsername(username);
+
+      return favoriteIds;
     },
 
     findMany: async (filter, page) => {
-      return await songRepository.findMany(filter, page);
+      const songs = await songRepository.findMany(filter, page);
+
+      return songs;
     },
 
     getById: async (songId) => {

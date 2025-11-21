@@ -43,7 +43,7 @@ export const SongFilterSchema = z.object({
 
 export const SongInputSchema = z.object({
   artists: ArtistWriteSchema.array(),
-  data: SongWriteSchema,
+  data: SongWriteSchema.omit({ createdBy: true }),
   id: SongIdSchema,
 });
 

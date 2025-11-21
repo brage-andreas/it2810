@@ -1,28 +1,30 @@
 import { execSync } from "node:child_process";
 
-function globalSetup() {
-  const testDatabaseUrl = process.env.TEST_DATABASE_URL;
+const ALLOWED_HOSTS = new Set(["127.0.0.1", "localhost"]);
 
-  if (!testDatabaseUrl) {
+function globalSetup() {
+  if (!process.env.TEST_DATABASE_URL) {
     throw new Error("TEST_DATABASE_URL is not set in environment variables");
   }
 
-  const allowedHosts = new Set(["127.0.0.1", "localhost"]);
+  if (URL.canParse(process.env.TEST_DATABASE_URL)) {
+    throw new Error("Invalid TEST_DATABASE_URL set in environment variables");
+  }
 
-  if (
-    ![...allowedHosts].some((host) => {
-      return testDatabaseUrl.includes(host);
-    })
-  ) {
+  const testDatabaseUrl = new URL(process.env.TEST_DATABASE_URL);
+
+  if (!ALLOWED_HOSTS.has(testDatabaseUrl.hostname)) {
     throw new Error("Tests tried to run against a non-local database. Aborting");
   }
 
-  console.log("Resetting test database...");
+  process.stdout.write("Resetting test database...  ");
 
   execSync("npm run migrate:reset-force", {
-    env: { ...process.env, DATABASE_URL: testDatabaseUrl },
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl.toString() },
     stdio: "inherit",
   });
+
+  console.log("Done");
 }
 
 export default globalSetup;

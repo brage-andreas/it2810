@@ -5,6 +5,9 @@ import { mapSpotifyTrackToSong } from "../src/api/modules/spotify/spotify-servic
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "../src/api/env.ts";
 import { type SongPreview } from "../src/api/modules/song/song-types.ts";
 
+// This file fetches songs from a public Spotify playlist and writes them to a local JSON file.
+// We then import that JSON file as fixture data.
+
 // https://open.spotify.com/playlist/2NaHU43dwBsMBaSOAf8rv7
 const PLAYLIST_ID = "2NaHU43dwBsMBaSOAf8rv7";
 const OUTPUT_URL = new URL("songs.json", import.meta.url);
@@ -23,36 +26,27 @@ do {
   // https://developer.spotify.com/documentation/web-api/reference/get-playlists-tracks
   result = await spotify.playlists.getPlaylistItems(PLAYLIST_ID, undefined, undefined, LIMIT, offset);
 
-  const artists = await spotify.artists.get(
-    result.items.flatMap((item) => {
-      return item.track.artists.map((artist) => {
-        return artist.id;
-      });
-    })
-  );
+  const artistIds = result.items.flatMap((item) => {
+    return item.track.artists.map((artist) => {
+      return artist.id;
+    });
+  });
 
-  for (const item of result.items) {
-    const itemArtists = artists.filter((artist) => {
-      return item.track.artists.some((trackArtist) => {
+  const artists = await spotify.artists.get(artistIds);
+
+  for (const track of result.items) {
+    const artistsForTrack = artists.filter((artist) => {
+      return track.track.artists.some((trackArtist) => {
         return trackArtist.id === artist.id;
       });
     });
 
-    const uniqueItemArtists = itemArtists.filter((artist, index, self) => {
-      return (
-        index ===
-        self.findIndex((a) => {
-          return a.id === artist.id;
-        })
-      );
-    });
-
-    process.stdout.write(`Seeding song: ${item.track.name}...  `);
+    process.stdout.write(`Seeding song: ${track.track.name}...  `);
 
     // This is extremely crude, but this is a script to seed data. This will not be run often or in production.
-    if (!item.track.preview_url) {
+    if (!track.track.preview_url) {
       process.stdout.write("Missing preview, fetching...  ");
-      const res = await fetch(`https://open.spotify.com/embed/track/${item.track.id}`);
+      const res = await fetch(`https://open.spotify.com/embed/track/${track.track.id}`);
       const text = await res.text();
 
       const previewMatch = /"audioPreview":\s*{\s*"url":\s*"(.+?)"\s*},?/.exec(text);
@@ -60,13 +54,13 @@ do {
       if (previewMatch) {
         const unsafePreviewUrl = previewMatch[1].replaceAll(String.raw`\u0026`, "&");
 
-        item.track.preview_url = z.url().parse(unsafePreviewUrl);
+        track.track.preview_url = z.url().parse(unsafePreviewUrl);
       }
     }
 
     console.log("Done.");
 
-    songs.push(mapSpotifyTrackToSong(item.track, uniqueItemArtists));
+    songs.push(mapSpotifyTrackToSong(track.track, artistsForTrack));
   }
 
   offset += LIMIT;

@@ -12,18 +12,19 @@ const ARTIST_INCLUDES = {
 } satisfies Prisma.ArtistInclude;
 
 export interface ArtistRepository {
-  averageRatingByArtistId: (artistId: ArtistId) => Promise<null | number>;
+  averageRatingById: (artistId: ArtistId) => Promise<null | number>;
   findById: (artistId: ArtistId) => Promise<Artist | null>;
   findMany: (filter: ArtistFilter, page: ArtistPage) => Promise<Array<Artist>>;
 }
 
 type ArtistWithIncludes = Prisma.ArtistGetPayload<{ include: typeof ARTIST_INCLUDES }>;
 
+/** Flattens nested artist data */
 function parseArtist(artist: ArtistWithIncludes): Artist {
   const { artistGenre, ...data } = artist;
 
-  const genres = artistGenre.map((ag) => {
-    return ag.genre.name;
+  const genres = artistGenre.map(({ genre }) => {
+    return genre.name;
   });
 
   return ArtistSchema.parse({ ...data, genres });
@@ -31,7 +32,7 @@ function parseArtist(artist: ArtistWithIncludes): Artist {
 
 export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
   return {
-    averageRatingByArtistId: async (artistId) => {
+    averageRatingById: async (artistId) => {
       const result = await prisma.review.aggregate({
         _avg: {
           rating: true,
@@ -68,6 +69,7 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
     findMany: async (filter, page) => {
       const cursor = page.after ? { id: page.after } : undefined;
       const skip = page.after ? 1 : 0;
+      const take = page.first + 1;
 
       const search = filter.searchTerm?.trim();
       let name: Prisma.ArtistWhereInput["name"] | undefined = undefined;
@@ -127,11 +129,9 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
 
         switch (filter.orderBy) {
           case "name": {
-            {
-              orderBy = {
-                name: "asc",
-              };
-            }
+            orderBy = {
+              name: direction,
+            };
 
             break;
           }
@@ -151,7 +151,7 @@ export const getArtistRepository = (prisma: PrismaClient): ArtistRepository => {
         include: ARTIST_INCLUDES,
         orderBy,
         skip,
-        take: page.first + 1,
+        take,
         where: {
           name,
           songArtist,

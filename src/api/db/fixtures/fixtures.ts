@@ -6,11 +6,16 @@ import { getReviewFixtures } from "./review.ts";
 import { getUserFixtures } from "./user.ts";
 import { songFixtures } from "./song.ts";
 
+// This file takes fixture data (statically created) and seeds it into the database.
+// We have static song and artist data from our fixtures, and we generate user and review data dynamically.
+// We have put in effort to make everything plausible and as realistic as possible.
+
 const context = await createContext();
 
 const now = new Date();
 const arbitraryPastDate = new Date("2025-01-05T00:00:00Z");
 
+// Seed users -----
 const userFixtures = getUserFixtures(50);
 
 const userCalls = userFixtures.map(async (data) => {
@@ -23,6 +28,7 @@ process.stdout.write(`Seeding database with fixture data for ${userCalls.length}
 await Promise.all(userCalls);
 console.log("Done.");
 
+// Seed songs and artists -----
 const released = new Map<SongId, Date>();
 const songIds: Array<SongId> = [];
 
@@ -47,6 +53,7 @@ process.stdout.write(`Seeding database with fixture data for ${songCalls.length}
 await Promise.all(songCalls);
 console.log("Done.");
 
+// Seed reviews -----
 const reviewFixtures = getReviewFixtures(songIds);
 const reviewFixturesArray = [...reviewFixtures.entries()];
 

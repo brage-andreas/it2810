@@ -13,6 +13,7 @@ import { type SongId, type Username } from "../../types/id.ts";
 
 export interface UserRepository {
   addSongFavorite: (username: Username, songId: SongId) => Promise<void>;
+  /** This createdAt is featured here to allow for fixture creation with specific timestamps. It should normally be omitted. */
   create: (hashedPassword: UserPassword, data: UserWrite, createdAt?: Date) => Promise<User>;
   findByUsername: (username: Username) => Promise<null | User>;
   findByUsernameWithFavoritesAndPasswordHash: (username: Username) => Promise<null | UserWithFavoritesAndPasswordHash>;
@@ -83,6 +84,7 @@ export const getUserRepository = (prisma: PrismaClient): UserRepository => {
 
       const { favorites, ...userWithoutFavorites } = user;
 
+      // Flattens the favorites relation
       const favoriteSongIds = favorites.map((favorite) => {
         return favorite.songId;
       });
@@ -182,6 +184,9 @@ export const getUserRepository = (prisma: PrismaClient): UserRepository => {
 
     usernameExists: async (username) => {
       const user = await prisma.user.findUnique({
+        select: {
+          username: true,
+        },
         where: {
           username,
         },
